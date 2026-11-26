@@ -1,0 +1,969 @@
+/* ==========================================================================
+   GradeWise AI — Career & Placement Ecosystem Stylesheet
+   Designed to maintain exact visual identity, colors, gradients, and typography
+   while providing clean, balanced layout, spacing, and responsive alignment.
+   ========================================================================== */
+
+:root {
+    --career-primary: #15803d;
+    --career-primary-light: #f0fdf4;
+    --career-primary-border: #bbf7d0;
+    --career-accent: #6b21a8;
+    --career-accent-light: #faf5ff;
+    --career-accent-border: #e9d5ff;
+    --career-blue: #0284c7;
+    --career-blue-light: #f0f9ff;
+    --career-blue-border: #bae6fd;
+    --career-amber: #d97706;
+    --career-amber-light: #fffbeb;
+    --career-amber-border: #fde68a;
+    --career-red: #dc2626;
+    --career-red-light: #fef2f2;
+    --career-red-border: #fecaca;
+}
+
+/* ==========================================================================
+   1. Consistent Navigation & Subnav
+   ========================================================================== */
+
+.career-subnav-bar {
+    background: #ffffff;
+    border-bottom: 2px solid var(--color-cloud-gray, #e5e5e5);
+    position: sticky;
+    top: 72px;
+    z-index: 90;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.career-subnav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-sizing: border-box;
+}
+
+.career-subnav-container::-webkit-scrollbar {
+    display: none;
+}
+
+.career-subnav-links {
+    display: flex;
+    gap: 8px;
+    padding: 10px 0;
+}
+
+.career-nav-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--color-almost-black, #3c3c3c);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    white-space: nowrap;
+}
+
+.career-nav-item:hover {
+    background: #f8fafc;
+    color: var(--career-primary);
+}
+
+.career-nav-item.active {
+    background: var(--career-primary-light);
+    color: var(--career-primary);
+    border-color: var(--career-primary-border);
+}
+
+.career-subnav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   2. Main Layout Container & Section Flow
+   ========================================================================== */
+
+.career-main-container {
+    max-width: 1200px;
+    margin: 24px auto 80px auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    box-sizing: border-box;
+}
+
+.career-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.career-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 2px;
+}
+
+.career-section-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.career-section-title {
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-almost-black, #0f172a);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.career-section-subtitle {
+    font-size: 12.5px;
+    color: var(--color-graphite, #64748b);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.career-section-link {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--career-primary, #15803d);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.career-section-link:hover {
+    transform: translateX(3px);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   3. Section 1: Placement Overview & Eligibility Summary
+   ========================================================================== */
+
+.placement-overview-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.copilot-stat-card {
+    background: var(--color-snow-white, #ffffff);
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.copilot-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--color-cloud-gray, #cbd5e1);
+}
+
+.stat-icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.stat-icon-wrapper.green { background: #dcfce7; color: #15803d; }
+.stat-icon-wrapper.blue { background: #e0f2fe; color: #0284c7; }
+.stat-icon-wrapper.purple { background: #f3e8ff; color: #7e22ce; }
+.stat-icon-wrapper.yellow { background: #fef3c7; color: #d97706; }
+
+.stat-info-title {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.stat-info-value {
+    display: block;
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-almost-black, #0f172a);
+    line-height: 1.1;
+    margin-bottom: 2px;
+}
+
+.stat-info-sub {
+    display: block;
+    font-size: 11.5px;
+    color: var(--color-graphite, #64748b);
+}
+
+/* Eligibility Summary Banner */
+.eligibility-summary-card {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%, #faf5ff 100%);
+    border: 2px solid var(--career-primary-border, #bbf7d0);
+    border-radius: 20px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-sizing: border-box;
+}
+
+.eligibility-summary-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.eligibility-shield-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: #dcfce7;
+    color: #15803d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.eligibility-summary-text h4 {
+    margin: 0 0 4px 0;
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 16px;
+    color: var(--career-primary, #15803d);
+}
+
+.eligibility-summary-text p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--color-graphite, #64748b);
+    line-height: 1.4;
+}
+
+.eligibility-metrics-pills {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.eligibility-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
+}
+
+.eligibility-pill.success {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #bbf7d0;
+}
+
+.eligibility-pill.accent {
+    background: #f3e8ff;
+    color: #7e22ce;
+    border-color: #e9d5ff;
+}
+
+/* 4 Career Module Cards */
+.career-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.career-module-card {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    box-sizing: border-box;
+}
+
+.career-module-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--career-primary);
+    box-shadow: 0 8px 0 rgba(21, 128, 61, 0.15);
+}
+
+.module-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+
+.module-card-icon.green { background: #dcfce7; color: #15803d; }
+.module-card-icon.blue { background: #e0f2fe; color: #0369a1; }
+.module-card-icon.purple { background: #f3e8ff; color: #7e22ce; }
+.module-card-icon.amber { background: #fef3c7; color: #b45309; }
+
+.career-module-card h3 {
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 16.5px;
+    margin: 0 0 6px 0;
+    color: var(--color-almost-black, #0f172a);
+}
+
+.career-module-card p {
+    font-size: 12.5px;
+    color: var(--color-graphite, #64748b);
+    margin: 0 0 16px 0;
+    line-height: 1.45;
+}
+
+.module-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--career-primary);
+    border-top: 1.5px solid #f1f5f9;
+    padding-top: 12px;
+}
+
+/* ==========================================================================
+   4. Section 2: Student Profile & Placement Readiness
+   ========================================================================== */
+
+.student-readiness-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.student-profile-card {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    width: fit-content;
+}
+
+.student-profile-card h2 {
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 26px;
+    color: var(--career-primary, #15803d);
+    margin: 8px 0;
+}
+
+.student-profile-card p {
+    color: var(--color-graphite, #64748b);
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 0;
+}
+
+.career-hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.career-pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    background: #ffffff;
+    border: 1.5px solid var(--color-cloud-gray, #cbd5e1);
+    color: var(--color-almost-black, #334155);
+}
+
+.career-pill-badge.green {
+    background: var(--career-primary-light, #f0fdf4);
+    color: var(--career-primary, #15803d);
+    border-color: var(--career-primary-border, #bbf7d0);
+}
+
+.career-pill-badge.purple {
+    background: var(--career-accent-light, #faf5ff);
+    color: var(--career-accent, #6b21a8);
+    border-color: var(--career-accent-border, #e9d5ff);
+}
+
+/* Circular Readiness Meter Box */
+.readiness-meter-box {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.readiness-circular-wrap {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 12px auto;
+}
+
+.readiness-circular-wrap svg {
+    transform: rotate(-90deg);
+}
+
+.readiness-center-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 28px;
+    color: var(--career-primary, #15803d);
+    line-height: 1;
+}
+
+.readiness-sublabel {
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 700;
+}
+
+.readiness-band-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #dcfce7;
+    color: #15803d;
+    margin-top: 8px;
+}
+
+.readiness-factor-bars {
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1.5px solid #f1f5f9;
+    padding-top: 12px;
+}
+
+.readiness-factor-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+}
+
+.readiness-factor-name {
+    color: #64748b;
+    font-weight: 700;
+}
+
+.readiness-factor-status {
+    font-weight: 800;
+    color: #0f172a;
+}
+
+/* ==========================================================================
+   5. Section 3: Job and Internship Opportunities
+   ========================================================================== */
+
+.career-panel {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 20px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.career-panel-header {
+    padding: 18px 24px;
+    border-bottom: 2px solid var(--color-cloud-gray, #e2e8f0);
+    background: #fafafa;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.career-panel-header h3 {
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    font-size: 17px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-almost-black, #0f172a);
+}
+
+.career-panel-body {
+    padding: 22px 24px;
+    box-sizing: border-box;
+}
+
+/* Job Cards List (Generated by career.js) */
+.career-jobs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.career-job-item {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 0 #f1f5f9;
+    box-sizing: border-box;
+}
+
+.career-job-item:hover {
+    border-color: var(--career-primary, #15803d);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.08);
+    transform: translateY(-1px);
+}
+
+.career-company-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: contain;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.career-job-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.career-job-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-almost-black, #0f172a);
+}
+
+.career-job-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #64748b;
+    margin: 4px 0 8px 0;
+}
+
+.career-job-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.career-job-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.career-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.career-tag.blue { background: #e0f2fe; color: #0369a1; }
+.career-tag.purple { background: #f3e8ff; color: #7e22ce; }
+
+.career-job-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. Section 4: Resume Builder and ATS Score
+   ========================================================================== */
+
+.resume-ats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.resume-detail-card {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 20px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.resume-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resume-checklist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.resume-checklist-item i {
+    color: var(--career-primary, #15803d);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. Section 5: Company Eligibility & Requirements
+   ========================================================================== */
+
+.company-eligibility-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.company-req-card {
+    background: #ffffff;
+    border: 2px solid var(--color-cloud-gray, #e2e8f0);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 0 var(--color-cloud-gray, #e2e8f0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+}
+
+.company-req-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--career-primary, #15803d);
+    box-shadow: 0 6px 0 var(--color-cloud-gray, #cbd5e1);
+}
+
+.company-req-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.company-avatar-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    overflow: hidden;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.company-avatar-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.company-req-title h4 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--color-almost-black, #0f172a);
+}
+
+.company-req-title span {
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.company-criteria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: #475569;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.company-criteria-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.company-criteria-label {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.company-criteria-val {
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.company-elig-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    justify-content: center;
+}
+
+.company-elig-pill.eligible {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.company-elig-pill.target {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
+}
+
+/* ==========================================================================
+   8. Section 6: Application Tracking & Interview Preparation
+   ========================================================================== */
+
+.app-tracking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Recommendation Cards */
+.rec-item-card {
+    border-left: 4px solid var(--career-primary);
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+}
+
+.rec-item-icon {
+    font-size: 18px;
+    color: var(--career-primary);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.rec-item-content h4 {
+    margin: 0 0 3px 0;
+    font-size: 13.5px;
+    font-weight: 800;
+}
+
+.rec-item-content p {
+    margin: 0 0 6px 0;
+    font-size: 12px;
+    color: var(--color-graphite, #64748b);
+    line-height: 1.4;
+}
+
+.rec-item-link {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--career-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.rec-item-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   9. Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    .placement-overview-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .career-modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .company-eligibility-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .student-readiness-grid {
+        grid-template-columns: 1fr;
+    }
+    .resume-ats-grid {
+        grid-template-columns: 1fr;
+    }
+    .app-tracking-grid {
+        grid-template-columns: 1fr;
+    }
+    .readiness-meter-box {
+        max-width: 320px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .career-main-container {
+        padding: 0 16px;
+        margin-top: 16px;
+        gap: 24px;
+    }
+    .placement-overview-stats {
+        grid-template-columns: 1fr;
+    }
+    .career-modules-grid {
+        grid-template-columns: 1fr;
+    }
+    .company-eligibility-grid {
+        grid-template-columns: 1fr;
+    }
+    .career-job-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .career-job-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .eligibility-summary-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

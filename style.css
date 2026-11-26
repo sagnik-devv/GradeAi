@@ -947,3 +947,235 @@ footer {
         padding: var(--spacing-32) 0;
     }
 }
+
+
+/* Career Hub Nav Pill */
+.nav-pill-career {
+    background-color: #f0fdf4;
+    color: var(--color-duo-green);
+    border: 2px solid #86efac;
+    font-weight: 800;
+}
+
+.nav-pill-career:hover {
+    background-color: var(--color-duo-green);
+    color: #ffffff;
+}
+
+/* ========================================================================== */
+/* Weekly Calendar Strip & Planner Toolbar (Universal Fallback)               */
+/* ========================================================================== */
+.weekly-calendar-strip {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    margin: 20px 0 24px 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+    .weekly-calendar-strip {
+        display: flex !important;
+        overflow-x: auto !important;
+        padding-bottom: 12px !important;
+        gap: 12px !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .calendar-day-cell {
+        min-width: 110px !important;
+        flex: 1 0 auto !important;
+    }
+}
+
+.calendar-day-cell {
+    background: #ffffff !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 16px !important;
+    padding: 14px 10px 12px 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 0 #e2e8f0 !important;
+    user-select: none !important;
+    position: relative !important;
+    min-height: 120px !important;
+    box-sizing: border-box !important;
+}
+
+.calendar-day-cell:hover {
+    transform: translateY(-2px) !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 6px 0 #cbd5e1 !important;
+}
+
+.calendar-day-cell:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 1px 0 #cbd5e1 !important;
+}
+
+/* Today indicator */
+.calendar-day-cell.active-day {
+    border-color: var(--color-duo-green, #58cc02) !important;
+    background: #f0fdf4 !important;
+    box-shadow: 0 4px 0 #86efac !important;
+}
+
+.calendar-day-cell.active-day::after {
+    content: "TODAY" !important;
+    position: absolute !important;
+    top: -10px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: var(--color-duo-green, #58cc02) !important;
+    color: #ffffff !important;
+    font-size: 8.5px !important;
+    font-weight: 900 !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.6px !important;
+    box-shadow: 0 2px 4px rgba(88, 204, 2, 0.25) !important;
+    white-space: nowrap !important;
+}
+
+/* Selected Filter Day */
+.calendar-day-cell.selected-filter-day {
+    border-color: var(--color-duo-green, #58cc02) !important;
+    background: #ecfdf5 !important;
+    box-shadow: 0 4px 0 #10b981 !important;
+    transform: translateY(-2px) !important;
+}
+
+.calendar-day-cell .day-name {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    color: #64748b !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    margin-bottom: 2px !important;
+    display: block !important;
+}
+
+.calendar-day-cell.selected-filter-day .day-name {
+    color: #047857 !important;
+}
+
+.calendar-day-cell .day-date,
+.calendar-day-cell .day-number {
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    color: #0f172a !important;
+    line-height: 1.1 !important;
+    margin-bottom: 4px !important;
+    font-family: 'Baloo 2', var(--font-feather, sans-serif) !important;
+    display: block !important;
+}
+
+.calendar-day-cell.selected-filter-day .day-date,
+.calendar-day-cell.selected-filter-day .day-number {
+    color: #065f46 !important;
+}
+
+.calendar-day-cell .day-tasks-badge {
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    color: #475569 !important;
+    background: #f1f5f9 !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
+    margin-bottom: 6px !important;
+    display: inline-block !important;
+}
+
+.day-compliance-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    padding: 3px 8px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    width: fit-content !important;
+}
+
+.day-compliance-pill.compliant {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    border: 1px solid #bbf7d0 !important;
+}
+
+.day-compliance-pill.violation {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+.planner-toolbar {
+    margin: 22px 0 18px 0 !important;
+    padding-bottom: 16px !important;
+    border-bottom: 1.5px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+}
+
+.planner-filter-pills {
+    display: flex !important;
+    gap: 9px !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+}
+
+.filter-pill {
+    background: #ffffff !important;
+    border: 2px solid #e2e8f0 !important;
+    border-radius: 999px !important;
+    padding: 8px 18px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    font-family: 'Nunito Sans', sans-serif !important;
+    color: #475569 !important;
+    cursor: pointer !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 3px 0 #e2e8f0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    outline: none !important;
+    user-select: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+.filter-pill:hover {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 0 #cbd5e1 !important;
+}
+
+.filter-pill:active {
+    transform: translateY(1px) !important;
+    box-shadow: 0 1px 0 #cbd5e1 !important;
+}
+
+.filter-pill.active {
+    background: var(--color-duo-green, #58cc02) !important;
+    color: #ffffff !important;
+    border-color: var(--color-duo-green, #58cc02) !important;
+    box-shadow: 0 3px 0 #3f8f01 !important;
+    transform: translateY(-1px) !important;
+}
+
+.filter-pill.active i {
+    color: #ffffff !important;
+}

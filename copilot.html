@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Academic Copilot & Smart Study Planner | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="copilot.css?v=20261126-v4">
+
+    <!-- jsPDF Library for Academic Report Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="light-mode">
+    
+    <!-- Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="index.html" class="logo-area">
+                    <img src="logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Academic Copilot</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="copilot.html" class="nav-link nav-pill-copilot active">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career/career.html" class="nav-link nav-pill-career">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Status Banner -->
+    <section class="hero" style="padding-bottom: var(--spacing-16);">
+        <div class="hero-content">
+            <span class="hero-badge" style="background: #f3e8ff; color: var(--color-grape-soda); border: 1.5px solid #d8b4fe;">
+                <i class="fas fa-sparkles"></i> AI Academic Intelligence System
+            </span>
+            <h2 style="color: #6b21a8;">AI Academic Copilot & Study Planner</h2>
+            <p>Personalized study schedules, target CGPA forecasting, adaptive rescheduling, and proactive academic advisory for your engineering coursework.</p>
+        </div>
+
+        <!-- KPI Metric Cards -->
+        <div class="copilot-hero-stats">
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper purple">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Current CGPA</span>
+                    <span class="stat-info-value" id="kpi-current-cgpa">--</span>
+                    <span class="stat-info-sub">Target: <strong id="kpi-target-cgpa" style="color: var(--color-duo-green);">--</strong></span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper green">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Academic Health</span>
+                    <span class="stat-info-value" id="kpi-health-score">--<span style="font-size: 16px; color: var(--color-silver);">/100</span></span>
+                    <span class="stat-info-sub" id="kpi-health-status" style="color: var(--color-duo-green); font-weight: 700;">Loading...</span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper blue">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Study Logged</span>
+                    <span class="stat-info-value" id="kpi-study-hours">--<span style="font-size: 16px; color: var(--color-silver);">h</span></span>
+                    <span class="stat-info-sub" id="kpi-study-goal">Weekly Target</span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper yellow">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Study Streak</span>
+                    <span class="stat-info-value" id="kpi-streak-days">-- <span style="font-size: 16px; color: var(--color-silver);">Days</span></span>
+                    <span class="stat-info-sub" id="kpi-streak-sub" style="color: #d97706; font-weight: 700;">Active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Journey & Career Goal Control Strip -->
+        <div class="academic-journey-bar">
+            <div class="journey-status">
+                <span class="journey-badge" id="journey-sem-badge"><i class="fas fa-graduation-cap"></i> Semester 3</span>
+                <span class="journey-badge role" id="journey-role-badge"><i class="fas fa-briefcase"></i> Full Stack Software Engineer</span>
+            </div>
+            <div class="journey-actions">
+                <button id="open-onboarding-btn" class="btn btn-outline" style="padding: 8px 14px; font-size: 12px; min-height: 36px;">
+                    <i class="fas fa-sliders"></i> Configure Journey
+                </button>
+                <button id="download-academic-report-btn" class="btn btn-purple" style="padding: 8px 16px; font-size: 12px; min-height: 36px;">
+                    <i class="fas fa-file-pdf"></i> Academic Report (PDF)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Copilot Dashboard Container -->
+    <main class="dashboard-container" style="padding-top: 0;">
+        
+        <div class="copilot-vertical-layout">
+            
+            <!-- 1. ADAPTIVE SCHEDULING ALERT BANNER -->
+            <div class="adaptive-engine-box" id="adaptive-engine-banner" style="display: none;">
+                <div class="adaptive-header">
+                    <span class="adaptive-tag">
+                        <i class="fas fa-exclamation-triangle"></i> Adaptive Engine Alert
+                    </span>
+                    <span style="font-size: 11px; font-weight: 700; color: #92400e;" id="adaptive-alert-count">0 Incomplete Sessions Detected</span>
+                </div>
+                <div class="adaptive-content">
+                    <i class="fas fa-calendar-times adaptive-icon"></i>
+                    <div class="adaptive-text">
+                        <h4 id="adaptive-alert-title">Missed Study Session Detected</h4>
+                        <p id="adaptive-alert-desc">Our adaptive planner can automatically reallocate missed sessions to your Saturday buffer window to preserve your weekday workload balance.</p>
+                    </div>
+                </div>
+                <div class="adaptive-actions">
+                    <button id="rebalance-schedule-btn" class="btn btn-warning">
+                        <i class="fas fa-wand-magic-sparkles"></i> Auto-Rebalance Schedule with AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. TARGET CGPA TRACKER & GOAL PROGRESS (FULL WIDTH) -->
+            <div class="copilot-panel target-forecast-panel">
+                <div class="panel-header">
+                    <h3 class="panel-title"><i class="fas fa-crosshairs"></i> Target CGPA Forecast & SGPA Roadmap</h3>
+                    <span class="badge success" id="target-tracker-badge">Next Semester Forecast</span>
+                </div>
+                <div class="panel-body">
+                    <div class="target-cgpa-tracker">
+                        <div class="cgpa-control-grid">
+                            <div class="target-slider-wrap">
+                                <div class="target-slider-labels">
+                                    <span>Desired CGPA Target</span>
+                                    <span class="target-slider-val" id="target-cgpa-display">9.00</span>
+                                </div>
+                                <input type="range" class="cgpa-range-input" id="target-cgpa-input" min="7.00" max="10.00" step="0.05" value="9.00">
+                                <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--color-silver); font-weight: 700;">
+                                    <span>7.00 Min</span>
+                                    <span id="target-current-label">Current: --</span>
+                                    <span>10.00 Max</span>
+                                </div>
+                            </div>
+
+                            <div class="target-gauge-box">
+                                <div class="gauge-calc-formula" id="gauge-formula-title">Required Next Sem SGPA:</div>
+                                <div class="gauge-required-sgpa" id="required-sgpa-display">--</div>
+                                <div class="gauge-feasibility" id="feasibility-badge">Calculating Feasibility...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. DOMAIN INDUSTRY CERTIFICATIONS & PROFESSIONAL COURSES -->
+            <div class="copilot-panel domain-certifications-panel" id="domain-certifications-section">
+                <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                            <h3 class="panel-title"><i class="fas fa-certificate" style="color: #d97706;"></i> Domain Certifications & Recommended Courses</h3>
+                            <span class="badge" id="certs-count-badge" style="background: #fef3c7; color: #b45309; border: 1.5px solid #fde68a; font-weight: 800; font-size: 11px; padding: 4px 10px; border-radius: 12px;">
+                                <i class="fas fa-star" style="color: #f59e0b;"></i> 13 Curated
+                            </span>
+                        </div>
+                        <p style="font-size: 12.5px; color: var(--color-graphite); margin: 4px 0 0 0;">
+                            Top-tier industry credentials, verified skills, and hands-on courses for <strong id="active-domain-name" style="color: var(--color-grape-soda);">Full Stack Software Engineer</strong>. Click any course to schedule prep directly into your study timetable!
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                        <div class="cert-level-filters" id="cert-level-filters">
+                            <button class="cert-filter-pill active" data-level="all">All</button>
+                            <button class="cert-filter-pill" data-level="Foundational">Foundational</button>
+                            <button class="cert-filter-pill" data-level="Intermediate">Intermediate</button>
+                            <button class="cert-filter-pill" data-level="Advanced">Advanced</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-body">
+                    <!-- Domain Switcher Tabs -->
+                    <div class="domain-switcher-bar" id="domain-switcher-bar">
+                        <button class="domain-tab-btn active" data-domain="Full Stack Software Engineer">
+                            <i class="fas fa-laptop-code"></i> Full Stack Developer
+                        </button>
+                        <button class="domain-tab-btn" data-domain="AI & Machine Learning Engineer">
+                            <i class="fas fa-brain"></i> AI & Machine Learning
+                        </button>
+                        <button class="domain-tab-btn" data-domain="Cloud & DevOps Engineer">
+                            <i class="fas fa-cloud"></i> Cloud & DevOps
+                        </button>
+                        <button class="domain-tab-btn" data-domain="Data Scientist / Data Analyst">
+                            <i class="fas fa-chart-pie"></i> Data Science & Analytics
+                        </button>
+                        <button class="domain-tab-btn" data-domain="Cybersecurity Analyst">
+                            <i class="fas fa-shield-halved"></i> Cybersecurity
+                        </button>
+                    </div>
+
+                    <!-- Certifications Cards Grid -->
+                    <div class="certifications-grid" id="certifications-grid">
+                        <!-- Populated dynamically via copilot.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. DEDICATED TIMETABLE & STUDY SCHEDULE SHOWCASE -->
+            <div class="copilot-panel timetable-showcase-panel">
+                <div class="timetable-showcase-content">
+                    <div class="showcase-icon-box">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="showcase-text">
+                        <div class="showcase-badge"><i class="fas fa-sparkles"></i> AI Curated Timetable Ready</div>
+                        <h3 id="showcase-title">Semester 3 Preparation Timetable</h3>
+                        <p id="showcase-desc">
+                            Personalized schedule curated from your next semester coursework and <strong id="showcase-role-name">Full Stack Software Engineer</strong> certifications. Enforces <strong>max 3.0h / day on weekdays</strong> (outside 9-5 classes) and <strong>6.0h / day on weekends</strong>.
+                        </p>
+                        <div class="showcase-metrics-strip">
+                            <span><i class="fas fa-clock" style="color: var(--color-sky-blue);"></i> Weekday Study: <strong>Max 3.0h/day</strong></span>
+                            <span><i class="fas fa-bolt" style="color: #f59e0b;"></i> Weekend Deep Work: <strong>6.0h/day</strong></span>
+                            <span><i class="fas fa-graduation-cap" style="color: #10b981;"></i> Next Sem Courses + Certs</span>
+                        </div>
+                    </div>
+                    <div class="showcase-cta">
+                        <a href="timetable.html" class="btn btn-primary showcase-cta-btn">
+                            <i class="fas fa-calendar-alt"></i> Open Full Timetable <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FLOATING AI COPILOT CHATBOT WIDGET                    -->
+    <!-- ===================================================== -->
+    <div class="chatbot-floating-wrapper" id="chatbot-floating-wrapper">
+        
+        <!-- Floating Chatbot Launcher Button (Bottom Right) -->
+        <button class="chatbot-floating-trigger" id="chatbot-floating-trigger" aria-label="Open AI Copilot Chatbot">
+            <div class="chatbot-trigger-icon-wrap">
+                <video class="mascot-avatar-video" autoplay loop muted playsinline poster="mascot_avatar_small.png" aria-hidden="true">
+                    <source src="mascot_transparent.webm" type="video/webm">
+                    <img src="mascot_avatar_small.png" alt="AI Mascot" class="mascot-avatar-fallback">
+                </video>
+                <span class="chatbot-status-pulse"></span>
+            </div>
+            <span class="chatbot-trigger-label">Ask Copilot AI</span>
+            <span class="chatbot-trigger-badge" id="chat-trigger-tokens-badge"><i class="fas fa-coins" style="color: #f59e0b;"></i> <span id="chat-trigger-tokens-count">3</span>/3</span>
+        </button>
+
+        <!-- Floating Chatbot Window -->
+        <div class="chatbot-popup-window minimized" id="chatbot-popup-window">
+            
+            <!-- Chat Header -->
+            <div class="chatbot-header">
+                <div class="bot-identity">
+                    <div class="bot-avatar">
+                        <video class="mascot-avatar-video" autoplay loop muted playsinline poster="mascot_avatar.png" aria-hidden="true">
+                            <source src="mascot_transparent.webm" type="video/webm">
+                            <img src="mascot_avatar.png" alt="Copilot Mascot" class="mascot-avatar-fallback">
+                        </video>
+                    </div>
+                    <div class="bot-text-info">
+                        <h4>Academic Copilot</h4>
+                        <div class="bot-status-indicator">
+                            <span class="status-dot-active"></span>
+                            <span>Gemini Intelligence • Active</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <div class="chat-tokens-pill" id="chat-tokens-pill" title="Daily question limit (3 questions/day)">
+                        <i class="fas fa-coins" style="color: #f59e0b;"></i> <span id="chat-tokens-count">3</span>/3 Left
+                    </div>
+                    <button class="chatbot-header-btn" id="chat-reset-btn" title="Clear Chat History">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                    <button class="chatbot-header-btn close-btn" id="chat-close-btn" title="Minimize Chatbot">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages Body -->
+            <div class="chatbot-messages-body" id="chat-messages-body">
+                
+                <div class="chat-bubble-wrapper bot" id="welcome-chat-bubble">
+                    <div class="chat-bubble">
+                        <p><strong>Hello!</strong> 👋 I'm your AI Academic Copilot powered by Google Gemini.</p>
+                        <p id="bot-welcome-text">I have direct access to your coursework records, credit weights, and academic goals. Ask me how to improve your CGPA, forecast your upcoming SGPA, analyze high-credit focus areas, or rebalance your study plan.</p>
+                        <p style="font-size: 12px; color: var(--color-graphite); margin-top: 6px;">Try one of the quick suggestions below or type your question!</p>
+                    </div>
+                    <div class="chat-timestamp">Just now • Copilot AI</div>
+                </div>
+
+            </div>
+
+            <!-- Quick Suggestions Shelf -->
+            <div class="chat-suggestions-shelf">
+                <button class="suggestion-chip"><i class="fas fa-bullseye"></i> How to achieve my target CGPA?</button>
+                <button class="suggestion-chip"><i class="fas fa-chart-line"></i> Predict my upcoming SGPA</button>
+                <button class="suggestion-chip"><i class="fas fa-layer-group"></i> Prioritize high-credit courses</button>
+                <button class="suggestion-chip"><i class="fas fa-briefcase"></i> Recommend career skill schedule</button>
+                <button class="suggestion-chip"><i class="fas fa-arrows-rotate"></i> How does adaptive rescheduling work?</button>
+            </div>
+
+            <!-- Chat Input Bar -->
+            <div class="chatbot-input-bar">
+                <input type="text" id="chat-user-input" class="chat-text-input" placeholder="Ask Copilot about exams, grades, or study plans..." autocomplete="off">
+                <button id="chat-send-btn" class="chat-send-btn" aria-label="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div id="chat-tokens-exhausted-banner" style="display: none; padding: 6px 12px; margin-top: 6px; font-size: 11px; font-weight: 700; color: #b91c1c; background: #fee2e2; border-radius: 8px; text-align: center;">
+                <i class="fas fa-clock"></i> Daily Limit Reached (3/3 queries used). Tokens reset tomorrow at midnight.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Modal: Add New Task -->
+    <div class="modal-overlay" id="add-task-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus" style="color: var(--color-duo-green);"></i> Schedule Study Session</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="add-task-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="new-task-title">Task Description / Topic</label>
+                        <input type="text" id="new-task-title" class="form-control" placeholder="e.g., Deep Work Session on Core Engineering Concepts" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-task-subject">Subject Course</label>
+                        <select id="new-task-subject" class="form-control" required>
+                            <!-- Populated dynamically from current semester coursework -->
+                            <option value="">Select Course...</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label for="new-task-day">Scheduled Day</label>
+                            <select id="new-task-day" class="form-control">
+                                <option value="Mon">Monday</option>
+                                <option value="Tue">Tuesday</option>
+                                <option value="Wed">Wednesday</option>
+                                <option value="Thu">Thursday</option>
+                                <option value="Fri">Friday</option>
+                                <option value="Sat">Saturday (Buffer)</option>
+                                <option value="Sun">Sunday (Buffer)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-task-priority">Priority Level</label>
+                            <select id="new-task-priority" class="form-control">
+                                <option value="high">High (Exam Critical)</option>
+                                <option value="medium" selected>Medium (Standard)</option>
+                                <option value="low">Low (Revision)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-task-time">Time Window (Classes end at 5:00 PM)</label>
+                        <input type="text" id="new-task-time" class="form-control" value="05:30 PM - 07:00 PM (1.5h)" placeholder="e.g. 05:30 PM - 07:00 PM">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel-btn" style="padding: 10px 18px; font-size: 13px;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px;">Schedule Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Simulation Overlay: Adaptive AI Rebalancing -->
+    <div class="rebalance-simulation-overlay" id="rebalance-sim-overlay">
+        <div class="rebalance-sim-card">
+            <div class="sim-spinner"></div>
+            <div class="sim-step-text" id="sim-step-text">Analyzing Cognitive Load...</div>
+            <div class="sim-subtext" id="sim-subtext">Evaluating weekly course credit weights & upcoming exam deadlines</div>
+        </div>
+    </div>
+
+    <!-- Modal: AI Academic Journey Setup & Timetable Wizard -->
+    <div class="modal-overlay" id="onboarding-modal">
+        <div class="modal-card onboarding-card" style="max-width: 640px; border-radius: 20px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #fbf7ff 0%, #f3e8ff 100%);">
+                <div>
+                    <h3 style="margin: 0; font-size: 18px; color: var(--color-almost-black);"><i class="fas fa-wand-magic-sparkles" style="color: var(--color-grape-soda);"></i> AI Academic Journey & Timetable Setup</h3>
+                    <p style="margin: 4px 0 0 0; font-size: 12px; color: var(--color-graphite);">Select your current semester & career goal to generate your report & timetable</p>
+                </div>
+                <button class="modal-close-btn" id="close-onboarding-modal">&times;</button>
+            </div>
+            
+            <div class="modal-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+                <!-- Step 1: Current Semester Selection -->
+                <div class="wizard-step" id="wizard-step-1">
+                    <h4 style="margin: 0 0 8px 0; font-size: 15px;"><span class="step-num">1</span> What is your current semester?</h4>
+                    <p style="font-size: 12px; color: var(--color-silver); margin-bottom: 12px;">This determines your current course credit weights and previous semester prerequisites.</p>
+                    <div class="semester-pills-grid">
+                        <button type="button" class="sem-select-pill" data-sem="1">
+                            <span class="sem-badge-num">1st</span>
+                            <span class="sem-badge-desc">1st Sem (Freshman)</span>
+                        </button>
+                        <button type="button" class="sem-select-pill" data-sem="2">
+                            <span class="sem-badge-num">2nd</span>
+                            <span class="sem-badge-desc">2nd Semester</span>
+                        </button>
+                        <button type="button" class="sem-select-pill selected" data-sem="3">
+                            <span class="sem-badge-num">3rd</span>
+                            <span class="sem-badge-desc">3rd Semester</span>
+                        </button>
+                        <button type="button" class="sem-select-pill" data-sem="4">
+                            <span class="sem-badge-num">4th</span>
+                            <span class="sem-badge-desc">4th Semester</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Target Career Role Selection -->
+                <div class="wizard-step" id="wizard-step-2" style="margin-top: 20px;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 15px;"><span class="step-num">2</span> Select your target career role</h4>
+                    <p style="font-size: 12px; color: var(--color-silver); margin-bottom: 12px;">The AI allocates specialized weekly prep blocks for role-critical skills.</p>
+                    <div class="career-roles-grid">
+                        <div class="career-role-card selected" data-role="Full Stack Software Engineer">
+                            <i class="fas fa-laptop-code role-icon"></i>
+                            <div>
+                                <div class="role-title">Full Stack Software Engineer</div>
+                                <div class="role-desc">DSA, System Design, React/Node, OOP & Databases</div>
+                            </div>
+                        </div>
+                        <div class="career-role-card" data-role="AI & Machine Learning Engineer">
+                            <i class="fas fa-brain role-icon"></i>
+                            <div>
+                                <div class="role-title">AI & Machine Learning Engineer</div>
+                                <div class="role-desc">PyTorch, Deep Learning, ML Pipelines & Kaggle</div>
+                            </div>
+                        </div>
+                        <div class="career-role-card" data-role="Cloud & DevOps Engineer">
+                            <i class="fas fa-cloud role-icon"></i>
+                            <div>
+                                <div class="role-title">Cloud & DevOps Engineer</div>
+                                <div class="role-desc">Docker, Kubernetes, Linux Kernel & CI/CD Pipelines</div>
+                            </div>
+                        </div>
+                        <div class="career-role-card" data-role="Data Scientist / Data Analyst">
+                            <i class="fas fa-chart-pie role-icon"></i>
+                            <div>
+                                <div class="role-title">Data Scientist / Data Analyst</div>
+                                <div class="role-desc">Advanced SQL, Probability & Stats, Python Analytics</div>
+                            </div>
+                        </div>
+                        <div class="career-role-card" data-role="Cybersecurity Analyst">
+                            <i class="fas fa-shield-halved role-icon"></i>
+                            <div>
+                                <div class="role-title">Cybersecurity Analyst</div>
+                                <div class="role-desc">Networks, OS Security, Pentesting & Cryptography</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Previous Semesters' SGPA Input -->
+                <div class="wizard-step" id="wizard-step-3" style="margin-top: 20px;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 15px;"><span class="step-num">3</span> Fill Previous Semesters' SGPA</h4>
+                    <p style="font-size: 12px; color: var(--color-silver); margin-bottom: 12px;">Enter your SGPA or open the full calculator marksheet to sync component marks.</p>
+                    <div id="prev-semesters-inputs-container">
+                        <!-- Populated dynamically via copilot.js based on chosen semester -->
+                    </div>
+                    
+                    <div class="onboarding-cgpa-preview" style="margin-top: 12px; padding: 10px 14px; background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 13px; font-weight: 700; color: #166534;"><i class="fas fa-chart-line"></i> Cumulative CGPA from Previous Sems:</span>
+                        <span style="font-size: 16px; font-weight: 800; color: #15803d;" id="preview-calculated-cgpa">7.06</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; background: #fafafa; border-top: 1.5px solid #f1f5f9;">
+                <button type="button" id="wizard-download-pdf-btn" class="btn btn-outline" style="padding: 10px 16px; font-size: 13px;">
+                    <i class="fas fa-file-pdf" style="color: #ef4444;"></i> Generate PDF Report
+                </button>
+                <button type="button" id="wizard-save-generate-btn" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px;">
+                    <i class="fas fa-wand-magic-sparkles"></i> Save & Generate Timetable
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal / Popup: CGPA Above 10 Not Possible -->
+    <div class="modal-overlay" id="impossible-cgpa-modal">
+        <div class="modal-card" style="max-width: 480px; text-align: center; border-radius: 20px; border-top: 5px solid #ef4444; padding: 24px 20px;">
+            <div style="width: 56px; height: 56px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px auto;">
+                <i class="fas fa-triangle-exclamation" style="font-size: 26px; color: #dc2626;"></i>
+            </div>
+            <h3 style="margin: 0 0 10px 0; color: #1e293b; font-size: 19px;"><i class="fas fa-ban" style="color: #ef4444;"></i> CGPA Above 10.0 is Not Possible</h3>
+            <p style="font-size: 13.5px; color: #475569; line-height: 1.5; margin-bottom: 16px;" id="impossible-cgpa-msg">
+                The target CGPA you selected requires an SGPA greater than 10.00, which is mathematically impossible under the 10.0 grade point scale.
+            </p>
+            <div style="padding: 12px 14px; background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; margin-bottom: 20px; font-size: 13px; color: #991b1b; text-align: left;">
+                <div><strong>Current CGPA:</strong> <span id="impossible-current-cgpa">--</span> (<span id="impossible-total-credits">--</span> Credits earned)</div>
+                <div style="margin-top: 4px;"><strong>Max Attainable CGPA (with 10.00 SGPA):</strong> <span id="impossible-max-cgpa" style="font-weight: 800; color: #b91c1c;">--</span></div>
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button type="button" class="btn btn-outline" id="impossible-dismiss-btn" style="padding: 9px 16px; font-size: 13px;">Adjust Target</button>
+                <button type="button" class="btn btn-primary" id="impossible-adjust-max-btn" style="padding: 9px 18px; font-size: 13px; background: #dc2626; border-color: #dc2626;">Set to Max Possible</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notifications -->
+    <div class="copilot-toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer style="margin-top: var(--spacing-48);">
+        <p>&copy; <span id="current-year"></span> GradeWise AI. Designed with <i class="fas fa-heart"></i> for students.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="copilot.js?v=6"></script>
+</body>
+</html>
+

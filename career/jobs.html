@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job & Internship Finder | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="../copilot.css?v=20261126-v4">
+    <link rel="stylesheet" href="career.css?v=20261126-v2">
+    <link rel="stylesheet" href="jobs.css?v=1">
+</head>
+<body class="light-mode">
+
+    <!-- Global Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../index.html" class="logo-area">
+                    <img src="../logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Job & Internship Finder</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="../sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="../sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="../sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="../sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="../copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="../timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Career Sub-Navigation Bar -->
+    <div class="career-subnav-bar">
+        <div class="career-subnav-container">
+            <div class="career-subnav-links">
+                <a href="career.html" class="career-nav-item">
+                    <i class="fas fa-compass"></i> Overview
+                </a>
+                <a href="jobs.html" class="career-nav-item active">
+                    <i class="fas fa-search-dollar"></i> Find Jobs & Internships
+                </a>
+                <a href="resume.html" class="career-nav-item">
+                    <i class="fas fa-file-invoice"></i> AI Resume Builder
+                </a>
+                <a href="eligibility.html" class="career-nav-item">
+                    <i class="fas fa-clipboard-check"></i> Eligibility Checker
+                </a>
+                <a href="applications.html" class="career-nav-item">
+                    <i class="fas fa-layer-group"></i> Applications Tracker
+                </a>
+            </div>
+            <div class="career-subnav-actions">
+                <button class="btn btn-outline" id="btn-show-saved-jobs" style="font-size: 12px; padding: 6px 12px; min-height: 32px;">
+                    <i class="fas fa-bookmark"></i> Saved Jobs (<span id="saved-jobs-counter">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="career-main-container">
+
+        <!-- Banner -->
+        <div style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); border-radius: 16px; padding: 24px; color: #fff; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);">
+            <div style="max-width: 800px;">
+                <span class="hero-badge" style="background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); margin-bottom: 8px;">
+                    <i class="fas fa-satellite-dish"></i> Live Jooble Feed Exclusive
+                </span>
+                <h2 style="font-size: 24px; margin: 0 0 6px; font-family: var(--font-feather, sans-serif); color: #fff;">Explore Real Tech Jobs & Internships</h2>
+                <p style="margin: 0; font-size: 14px; opacity: 0.9; line-height: 1.5;">
+                    Live real-time tech opportunities sourced directly from Jooble (in.jooble.org). Pre-screened against your live CGPA (7.06) and graduation requirements.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quick Categories Scroll Bar -->
+        <div class="category-scroll-bar" id="category-pills-bar">
+            <button class="cat-pill active" data-category="all"><i class="fas fa-globe"></i> All Opportunities</button>
+            <button class="cat-pill" data-category="Software Development Engineer"><i class="fas fa-code"></i> SDE / Software</button>
+            <button class="cat-pill" data-category="Frontend Developer"><i class="fab fa-react"></i> Frontend</button>
+            <button class="cat-pill" data-category="Backend Developer"><i class="fas fa-server"></i> Backend</button>
+            <button class="cat-pill" data-category="Full Stack Developer"><i class="fas fa-layer-group"></i> Full Stack</button>
+            <button class="cat-pill" data-category="AI/ML Engineer"><i class="fas fa-brain"></i> AI & ML</button>
+            <button class="cat-pill" data-category="Data Analyst"><i class="fas fa-chart-line"></i> Data Analyst</button>
+            <button class="cat-pill" data-category="Cloud Engineer"><i class="fas fa-cloud"></i> Cloud & DevOps</button>
+            <button class="cat-pill" data-category="Cybersecurity Analyst"><i class="fas fa-user-shield"></i> Cybersecurity</button>
+            <button class="cat-pill" data-category="Graduate Engineer Trainee"><i class="fas fa-user-graduate"></i> GET / Freshers</button>
+            <button class="cat-pill" data-category="Internship"><i class="fas fa-graduation-cap"></i> Internships</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="jobs-search-bar">
+            <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="job-search-input" placeholder="Search by job title, tech stack (React, Python, AWS), or company (Google, Amazon)...">
+            </div>
+            <button class="btn btn-primary" id="btn-job-search" style="font-size: 13.5px; padding: 10px 18px;">
+                Find Jobs
+            </button>
+            <button class="btn btn-outline" id="btn-sync-live-jobs" style="font-size: 13px; padding: 10px 16px; border-color: #0284c7; color: #0284c7; background: #f0f9ff; white-space: nowrap;" title="Fetch real-time openings directly via Jooble API">
+                <i class="fas fa-satellite-dish"></i> Fetch Live Jooble Jobs
+            </button>
+        </div>
+
+        <!-- Layout Grid: Filters + Listings -->
+        <div class="jobs-layout">
+            
+            <!-- Filters Sidebar -->
+            <aside class="filters-sidebar">
+                <div class="filters-header">
+                    <h3><i class="fas fa-filter" style="color: var(--career-primary);"></i> Filters</h3>
+                    <button class="btn-reset-filters" id="btn-clear-filters">Reset All</button>
+                </div>
+
+                <!-- Employment Type -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Employment Type</div>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-type" value="Full-time" checked>
+                        <span>Full-time Positions</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-type" value="Internship" checked>
+                        <span>Internships</span>
+                    </label>
+                </div>
+
+                <!-- Work Mode -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Workplace Mode</div>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-mode" value="Remote" checked>
+                        <span>Remote</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-mode" value="Hybrid" checked>
+                        <span>Hybrid</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-mode" value="On-site" checked>
+                        <span>On-site / Campus</span>
+                    </label>
+                </div>
+
+                <!-- Location -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Target Location</div>
+                    <select class="filter-select" id="filter-location-select">
+                        <option value="">All Locations (India / Remote)</option>
+                        <option value="Bengaluru">Bengaluru, Karnataka</option>
+                        <option value="Hyderabad">Hyderabad, Telangana</option>
+                        <option value="Pune">Pune, Maharashtra</option>
+                        <option value="Noida">Noida / Gurugram (NCR)</option>
+                        <option value="Remote">Remote (Anywhere)</option>
+                    </select>
+                </div>
+
+                <!-- Experience Level -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Experience Level</div>
+                    <label class="filter-option">
+                        <input type="radio" name="filter-experience" value="" checked>
+                        <span>All Experience Levels</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="filter-experience" value="Freshers">
+                        <span>Freshers / Campus (0-1 yrs)</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="filter-experience" value="Experienced">
+                        <span>1-3 Years Experience</span>
+                    </label>
+                </div>
+
+                <!-- Eligibility Pre-Screen -->
+                <div class="filter-group">
+                    <div class="filter-group-title">CGPA Compatibility</div>
+                    <label class="filter-option">
+                        <input type="checkbox" id="filter-eligible-only">
+                        <span style="font-weight: 700; color: #15803d;">Eligible with My CGPA (7.06)</span>
+                    </label>
+                </div>
+
+                <!-- Job Feed Source -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Feed Source</div>
+                    <label class="filter-option">
+                        <input type="checkbox" class="filter-feed-source" value="jooble" checked disabled>
+                        <span style="display: flex; align-items: center; gap: 4px;">
+                            Live Jooble Feed <span style="font-size: 10px; background: #e0f2fe; color: #0369a1; padding: 1px 5px; border-radius: 4px; font-weight: 800;">EXCLUSIVE</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Verification Tag -->
+                <div class="filter-group" style="margin-bottom: 0;">
+                    <div class="filter-group-title">Verification</div>
+                    <label class="filter-option">
+                        <input type="checkbox" id="filter-verified-only" checked>
+                        <span>Verified Job Openings</span>
+                    </label>
+                </div>
+
+            </aside>
+
+            <!-- Listings Area -->
+            <div>
+                <!-- Toolbar -->
+                <div class="listings-toolbar">
+                    <span class="listings-count">Showing <span id="jobs-count-text">0</span> opportunities</span>
+                    <div class="listings-sort">
+                        <span>Sort by:</span>
+                        <select class="filter-select" id="sort-select" style="width: auto; padding: 4px 8px; font-size: 12.5px;">
+                            <option value="recent">Most Recent</option>
+                            <option value="salary">Highest Salary/Stipend</option>
+                            <option value="deadline">Closing Soonest</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Jobs Cards Grid -->
+                <div class="jobs-grid" id="jobs-container">
+                    <div style="text-align: center; padding: 40px; color: var(--color-silver);">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 12px;">Loading verified job opportunities...</p>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 28px;" id="pagination-controls">
+                    <!-- Dynamic pagination -->
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> GradeWise AI — LPU Engineering Placement & Career Ecosystem. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="assets/company-logos.js?v=20261126-v8"></script>
+    <script src="jobs.js?v=20261126-v8"></script>
+</body>
+</html>

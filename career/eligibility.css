@@ -1,0 +1,509 @@
+/**
+ * GradeWise AI - Placement Eligibility Checker Styles (eligibility.css)
+ * Preserves exact color palette, typography, badges, and visual identity
+ * while providing consistent 3-column desktop grid, equal-height cards,
+ * aligned criteria rows, and bottom-anchored buttons.
+ */
+
+/* ==========================================================================
+   1. Verified Student Academic Profile Strip
+   ========================================================================== */
+
+.profile-academic-strip {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 0 #e2e8f0;
+    box-sizing: border-box;
+}
+
+.profile-academic-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.academic-metric-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.academic-metric-box .metric-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.academic-metric-box .metric-val {
+    font-size: 17px;
+    font-weight: 900;
+    color: #0f172a;
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    line-height: 1.2;
+}
+
+/* ==========================================================================
+   2. Company Category Filter Pills
+   ========================================================================== */
+
+.category-scroll-bar {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 2px 14px 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.category-scroll-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-pill {
+    white-space: nowrap;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 2px 0 #e2e8f0;
+    outline: none;
+}
+
+.cat-pill:hover {
+    border-color: #cbd5e1;
+    color: #0f172a;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 #cbd5e1;
+}
+
+.cat-pill:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 #cbd5e1;
+}
+
+.cat-pill.active {
+    background: var(--color-duo-green, #58cc02) !important;
+    color: #ffffff !important;
+    border-color: var(--color-duo-green, #58cc02) !important;
+    box-shadow: 0 3px 0 #3f8f01 !important;
+    transform: translateY(-1px);
+}
+
+.cat-pill.active i {
+    color: #ffffff !important;
+}
+
+/* ==========================================================================
+   3. Company Eligibility 3-Column Grid
+   ========================================================================== */
+
+.companies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   4. Equal-Height Company Eligibility Cards
+   ========================================================================== */
+
+.company-card {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 4px 0 #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.company-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #cbd5e1;
+}
+
+.company-card.status-eligible {
+    border-color: #86efac;
+}
+
+.company-card.status-eligible:hover {
+    border-color: #4ade80;
+    box-shadow: 0 6px 0 #bbf7d0;
+}
+
+.company-card.status-conditional {
+    border-color: #fcd34d;
+}
+
+.company-card.status-conditional:hover {
+    border-color: #fbbf24;
+    box-shadow: 0 6px 0 #fde68a;
+}
+
+.company-card.status-ineligible {
+    border-color: #fca5a5;
+}
+
+.company-card.status-ineligible:hover {
+    border-color: #f87171;
+    box-shadow: 0 6px 0 #fecaca;
+}
+
+/* Header */
+.company-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    min-width: 0;
+    width: 100%;
+}
+
+.company-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.company-badge-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    flex-shrink: 0;
+}
+
+.company-badge-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.company-meta-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.company-name-heading {
+    margin: 0 0 2px 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    font-family: var(--font-feather, 'Baloo 2', sans-serif);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.25;
+}
+
+.company-tier-package {
+    display: block;
+    font-size: 11.5px;
+    color: #64748b;
+    font-weight: 700;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+/* Eligibility Result Status Pills */
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    height: fit-content;
+    margin-top: 2px;
+    letter-spacing: 0.2px;
+}
+
+.status-pill.eligible {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+}
+
+.status-pill.conditional {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+}
+
+.status-pill.ineligible {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+/* Card Body (Flex-grow to stretch evenly) */
+.company-card-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    margin-bottom: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Criteria Checklist */
+.criteria-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+}
+
+.criteria-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12.5px;
+    gap: 10px;
+}
+
+.criteria-item:last-child {
+    border-bottom: none;
+}
+
+.criteria-label {
+    color: #475569;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.criteria-indicator {
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-align: right;
+    justify-content: flex-end;
+}
+
+.criteria-indicator i {
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.criteria-indicator.pass {
+    color: #15803d;
+}
+
+.criteria-indicator.fail {
+    color: #dc2626;
+}
+
+.criteria-indicator.warning {
+    color: #d97706;
+}
+
+/* Academic Gap Callout */
+.gap-callout {
+    background: #fff7ed;
+    border: 1.5px solid #fed7aa;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #9a3412;
+    line-height: 1.4;
+    box-sizing: border-box;
+}
+
+.gap-callout-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #c2410c;
+    font-weight: 800;
+    margin-bottom: 3px;
+}
+
+.gap-callout-text {
+    margin: 0;
+    font-size: 12px;
+    color: #9a3412;
+    line-height: 1.4;
+}
+
+.gap-callout-link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: #c2410c;
+    font-weight: 800;
+    text-decoration: underline;
+}
+
+/* Footer Pinned to Card Bottom */
+.company-card-footer {
+    margin-top: auto !important;
+    padding-top: 14px;
+    border-top: 1.5px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.company-drive-type {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.company-drive-type strong {
+    color: #0f172a;
+}
+
+.btn-find-openings {
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    padding: 6px 14px !important;
+    border-radius: 10px !important;
+    min-height: 32px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.3px !important;
+    transition: all 0.2s ease !important;
+}
+
+/* ==========================================================================
+   5. Comparison Matrix Table
+   ========================================================================== */
+
+.comparison-table-wrapper {
+    background: #ffffff;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 24px;
+    overflow-x: auto;
+    margin-bottom: 32px;
+    box-shadow: 0 4px 0 #e2e8f0;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+    min-width: 780px;
+}
+
+.comparison-table th {
+    background: #f8fafc;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.comparison-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+    vertical-align: middle;
+}
+
+.comparison-table tr:hover td {
+    background: #f8fafc;
+}
+
+/* ==========================================================================
+   6. Responsive Layout Breakpoints
+   ========================================================================== */
+
+@media (max-width: 1050px) {
+    .companies-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .profile-academic-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .companies-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .profile-academic-grid {
+        grid-template-columns: 1fr;
+    }
+    .company-card {
+        padding: 18px;
+    }
+    .company-card-top {
+        flex-wrap: wrap;
+    }
+    .status-pill {
+        margin-top: 4px;
+    }
+    .criteria-item {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+}

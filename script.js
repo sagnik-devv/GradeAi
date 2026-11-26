@@ -4,6 +4,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("current-year").textContent =
         new Date().getFullYear();
 
+    const API_BASE = window.location.protocol.startsWith("http")
+        ? `${window.location.origin}/api`
+        : "http://127.0.0.1:5001/api";
+
+    const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("gradewise_academic_sync") : null;
+
     // SUBJECTS
 
     const commonSubjects = [
@@ -181,8 +187,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let currentSubjects = [];
 
+    const actualSem2Marks = {
+        "MTH166_att": 4, "MTH166_ca": 18, "MTH166_mid": 14, "MTH166_end": 28,
+        "CSE101_att": 5, "CSE101_ca": 38, "CSE101_end": 35,
+        "INT306_att": 4, "INT306_ca": 36, "INT306_end": 26,
+        "CSE121_att": 18, "CSE121_ca": 42, "CSE121_end": 22,
+        "CSE320_att": 4, "CSE320_ca": 16, "CSE320_mid": 12, "CSE320_end": 32,
+        "PEL_att": 12, "PEL_ca": 20, "PEL_mid": 8, "PEL_end": 20,
+        "PHY110_att": 3, "PHY110_ca": 14, "PHY110_mid": 10, "PHY110_end": 25,
+        "MEC136_att": 3, "MEC136_ca": 14, "MEC136_mid": 9, "MEC136_end": 24
+    };
+
     let savedData =
         JSON.parse(localStorage.getItem("cgpa_data")) || {};
+
+    if (Object.keys(savedData).length === 0) {
+        savedData = { ...actualSem2Marks };
+        localStorage.setItem("cgpa_data", JSON.stringify(savedData));
+    }
 
     // INIT
 
@@ -458,7 +480,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
         elSgpaValue.textContent = sgpa;
 
-        elCgpaValue.textContent = sgpa;
+        // Cumulative CGPA calculation (Sem 1 + Sem 2)
+        let sem1Sgpa = parseFloat(localStorage.getItem("sem1_sgpa"));
+        if (isNaN(sem1Sgpa) || sem1Sgpa <= 0) {
+            try {
+                const prof = JSON.parse(localStorage.getItem("gradewise_profile")) || {};
+                sem1Sgpa = parseFloat(prof.sem1_sgpa) || 7.44;
+            } catch (e) {
+                sem1Sgpa = 7.44;
+            }
+        }
+        const sem1Credits = parseFloat(localStorage.getItem("sem1_credits")) || 18.0;
+
+        const sem2Sgpa = parseFloat(sgpa);
+        const sem2Credits = totalCredits > 0 ? totalCredits : 27.0;
+
+        const cumCredits = sem1Credits + sem2Credits;
+        const cumWeighted = (sem1Sgpa * sem1Credits) + (sem2Sgpa * sem2Credits);
+        const cumCgpa = cumCredits > 0 ? (cumWeighted / cumCredits).toFixed(2) : sgpa;
+
+        elCgpaValue.textContent = cumCgpa;
 
         const elMobileSgpaVal = document.getElementById("mobile-sgpa-val");
         if (elMobileSgpaVal) {
@@ -466,7 +507,33 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         elCgpaBar.style.width =
-            `${(sgpa / 10) * 100}%`;
+            `${(parseFloat(cumCgpa) / 10) * 100}%`;
+
+        // Automatically store academic results for copilot and cross-page sync
+        localStorage.setItem("sem2_sgpa", sgpa);
+        localStorage.setItem("sem2_credits", sem2Credits);
+        localStorage.setItem("gradewise_current_cgpa", cumCgpa);
+
+        try {
+            const profile = JSON.parse(localStorage.getItem("gradewise_profile")) || {};
+            profile.sem1_sgpa = sem1Sgpa;
+            profile.sem1_credits = sem1Credits;
+            profile.sem2_sgpa = sem2Sgpa;
+            profile.sem2_credits = sem2Credits;
+            profile.current_cgpa = parseFloat(cumCgpa);
+            localStorage.setItem("gradewise_profile", JSON.stringify(profile));
+        } catch (e) {}
+
+        // Broadcast update to open copilot / other tabs
+        if (syncChannel) {
+            syncChannel.postMessage({
+                source: "sem2",
+                sem: 2,
+                sgpa: sem2Sgpa,
+                credits: sem2Credits,
+                cumCgpa: parseFloat(cumCgpa)
+            });
+        }
 
         const dashArray =
             (sgpa / 10) * 100;
@@ -494,6 +561,67 @@ document.addEventListener("DOMContentLoaded", () => {
                     elGradeList.appendChild(li);
                 }
             });
+
+        triggerCloudSync();
+    }
+
+    // CLOUD DATABASE SYNC
+    let syncTimer = null;
+    function triggerCloudSync() {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(async () => {
+            const statusEl = document.getElementById("cloud-sync-status");
+            if (statusEl) {
+                statusEl.innerHTML = '<i class="fas fa-arrows-rotate fa-spin" style="color: var(--color-silver);"></i> Syncing...';
+            }
+
+            try {
+                const subjectsPayload = currentSubjects.map(sub => {
+                    const components = {};
+                    sub.components.forEach(comp => {
+                        const inputId = `${sub.code}_${comp.id}`;
+                        components[comp.id] = parseFloat(savedData[inputId]) || 0;
+                    });
+                    const attComp = sub.components.find(c => c.id === "att");
+                    let attPct = 85.0;
+                    if (attComp && attComp.max > 0) {
+                        const attVal = parseFloat(savedData[`${sub.code}_att`]) || 0;
+                        attPct = (attVal / attComp.max) * 100.0;
+                    }
+                    return {
+                        code: sub.code,
+                        name: sub.name,
+                        credits: sub.credits,
+                        components: components,
+                        max_marks: sub.components.reduce((sum, c) => sum + c.max, 0),
+                        attendance_percentage: attPct
+                    };
+                });
+
+                const res = await fetch(`${API_BASE}/academic/semesters/2/sync`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        track_or_cycle: cycleToggle && cycleToggle.checked ? "mechanical" : "physics",
+                        subjects: subjectsPayload
+                    })
+                });
+
+                if (res.ok) {
+                    if (statusEl) {
+                        statusEl.innerHTML = '<i class="fas fa-cloud-arrow-up" style="color: var(--color-duo-green);"></i> Cloud Synced';
+                    }
+                } else {
+                    if (statusEl) {
+                        statusEl.innerHTML = '<i class="fas fa-laptop" style="color: var(--color-silver);"></i> Saved Locally';
+                    }
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.innerHTML = '<i class="fas fa-laptop" style="color: var(--color-silver);"></i> Saved Locally';
+                }
+            }
+        }, 600);
     }
 
     // RESET
@@ -583,7 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
 
                 doc.text(
-                    "Generated by CGPA Calculator • Created by Sagnik Chakraborty",
+                    "Generated by GradeWise AI • Created by Sagnik Chakraborty",
                     14,
                     27
                 );
@@ -837,24 +965,46 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // BACK TO HOME LOADING LOGIC
-    const backHomeLinks = document.querySelectorAll(".back-home-link");
+    // Ensure page loader is hidden
     const pageLoader = document.getElementById("page-loader");
-
-    if (backHomeLinks.length > 0 && pageLoader) {
-        backHomeLinks.forEach(link => {
-            link.addEventListener("click", (e) => {
-                e.preventDefault();
-                pageLoader.classList.remove("hidden");
-                
-                setTimeout(() => {
-                    window.location.href = link.href;
-                }, 1000);
-            });
-        });
+    if (pageLoader) {
+        pageLoader.classList.add("hidden");
     }
 
-    // RUN
+    // Mobile Actions
+    const mobileResetBtn = document.getElementById("reset-btn-mobile");
+    if (mobileResetBtn && resetBtn) {
+        mobileResetBtn.addEventListener("click", () => resetBtn.click());
+    }
+    const mobileExportBtn = document.getElementById("export-pdf-btn-mobile");
+    if (mobileExportBtn && exportPdfBtn) {
+        mobileExportBtn.addEventListener("click", () => exportPdfBtn.click());
+    }
 
+    // Listen for cross-page academic updates (e.g. from Sem 1 or Copilot modal)
+    if (syncChannel) {
+        syncChannel.onmessage = (event) => {
+            const data = event.data;
+            if (data && (data.source === "sem1" || data.source === "copilot")) {
+                calculateAll();
+            }
+        };
+    }
+
+    window.addEventListener("storage", (e) => {
+        if (e.key === "sem1_sgpa" || e.key === "cgpa_data_sem1" || e.key === "gradewise_profile") {
+            calculateAll();
+        }
+    });
+
+    // RUN
     init();
 });
+
+// Hide loader on back-navigation
+if (typeof window !== "undefined" && window.addEventListener) {
+    window.addEventListener("pageshow", () => {
+        const pageLoader = document.getElementById("page-loader");
+        if (pageLoader) pageLoader.classList.add("hidden");
+    });
+}

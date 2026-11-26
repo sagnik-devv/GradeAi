@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Eligibility Checker | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="../copilot.css?v=20261126-v4">
+    <link rel="stylesheet" href="career.css?v=20261126-v2">
+    <link rel="stylesheet" href="eligibility.css?v=20261126-v2">
+</head>
+<body class="light-mode">
+
+    <!-- Global Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../index.html" class="logo-area">
+                    <img src="../logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Placement Eligibility Checker</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="../sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="../sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="../sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="../sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="../copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="../timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Career Sub-Navigation Bar -->
+    <div class="career-subnav-bar">
+        <div class="career-subnav-container">
+            <div class="career-subnav-links">
+                <a href="career.html" class="career-nav-item">
+                    <i class="fas fa-compass"></i> Overview
+                </a>
+                <a href="jobs.html" class="career-nav-item">
+                    <i class="fas fa-search-dollar"></i> Find Jobs & Internships
+                </a>
+                <a href="resume.html" class="career-nav-item">
+                    <i class="fas fa-file-invoice"></i> AI Resume Builder
+                </a>
+                <a href="eligibility.html" class="career-nav-item active">
+                    <i class="fas fa-clipboard-check"></i> Eligibility Checker
+                </a>
+                <a href="applications.html" class="career-nav-item">
+                    <i class="fas fa-layer-group"></i> Applications Tracker
+                </a>
+            </div>
+            <div class="career-subnav-actions">
+                <a href="../copilot.html" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; min-height: 32px;">
+                    <i class="fas fa-chart-line"></i> Target CGPA Forecaster
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="career-main-container">
+
+        <!-- 1. Verified Student Academic Profile Strip -->
+        <section class="profile-academic-strip">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+                <div>
+                    <span class="hero-badge" style="background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd; margin-bottom: 6px;">
+                        <i class="fas fa-check-double"></i> Live Academic Sync Active
+                    </span>
+                    <h2 style="margin: 0 0 4px; font-size: 22px; font-family: var(--font-feather, sans-serif); color: #0f172a;">
+                        Verified Student Placement Record
+                    </h2>
+                    <p style="margin: 0; font-size: 13.5px; color: #64748b;">
+                        Evaluated directly from your semester marksheets. No manual re-entry required.
+                    </p>
+                </div>
+                <!-- Simulation Control -->
+                <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 12.5px; font-weight: 800; color: #334155;">Test CGPA Simulation:</span>
+                    <input type="number" id="sim-cgpa-input" value="7.06" step="0.05" min="4.0" max="10.0" style="width: 70px; padding: 4px 8px; border-radius: 8px; border: 1.5px solid #94a3b8; font-weight: 800; text-align: center;">
+                    <button class="btn btn-outline" id="btn-reset-sim" style="font-size: 11.5px; padding: 4px 8px;">Reset</button>
+                </div>
+            </div>
+
+            <div class="profile-academic-grid">
+                <div class="academic-metric-box">
+                    <div class="metric-label">Current Cumulative CGPA</div>
+                    <div class="metric-val" id="profile-cgpa-val" style="color: #7e22ce;">7.06</div>
+                </div>
+                <div class="academic-metric-box">
+                    <div class="metric-label">Semesters Completed</div>
+                    <div class="metric-val" id="profile-sem-val">Sem 1 (7.44), Sem 2 (6.80)</div>
+                </div>
+                <div class="academic-metric-box">
+                    <div class="metric-label">Active Backlogs</div>
+                    <div class="metric-val" id="profile-backlog-val" style="color: #15803d;">0 Active (Clear)</div>
+                </div>
+                <div class="academic-metric-box">
+                    <div class="metric-label">Program & Branch</div>
+                    <div class="metric-val" id="profile-program-val" style="font-size: 15px;">B.Tech (CSE - AI & ML)</div>
+                </div>
+                <div class="academic-metric-box">
+                    <div class="metric-label">Graduation Year</div>
+                    <div class="metric-val" id="profile-grad-val">Class of 2026</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Company Filter Pills -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div class="category-scroll-bar" style="margin: 0; padding: 0;">
+                <button class="cat-pill active" data-filter="all"><i class="fas fa-building"></i> All Companies (11)</button>
+                <button class="cat-pill" data-filter="eligible"><i class="fas fa-check-circle" style="color: #10b981;"></i> Eligible</button>
+                <button class="cat-pill" data-filter="conditional"><i class="fas fa-exclamation-circle" style="color: #f59e0b;"></i> Conditionally Eligible</button>
+                <button class="cat-pill" data-filter="ineligible"><i class="fas fa-times-circle" style="color: #ef4444;"></i> Needs CGPA Target</button>
+                <button class="cat-pill" data-filter="Super Dream"><i class="fas fa-star" style="color: #eab308;"></i> Super Dream (>10 LPA)</button>
+            </div>
+        </div>
+
+        <!-- 3. Company Eligibility Grid -->
+        <div class="companies-grid" id="companies-cards-container">
+            <div style="text-align: center; padding: 40px; color: var(--color-silver); grid-column: 1 / -1;">
+                <i class="fas fa-spinner fa-spin fa-2x"></i>
+                <p style="margin-top: 10px;">Evaluating eligibility against 11 verified employer benchmarks...</p>
+            </div>
+        </div>
+
+        <!-- 4. Multi-Company Comparison Matrix -->
+        <section class="comparison-table-wrapper">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                    <h3 style="margin: 0 0 4px; font-size: 18px; font-family: var(--font-feather, sans-serif); color: #0f172a;">
+                        <i class="fas fa-table" style="color: var(--career-primary);"></i> Multi-Company Placement Benchmark Matrix
+                    </h3>
+                    <p style="margin: 0; font-size: 13px; color: #64748b;">
+                        Cross-comparison of minimum cutoffs, backlog tolerances, package bands, and student clearance.
+                    </p>
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Hiring Tier</th>
+                        <th>Required CGPA</th>
+                        <th>Student CGPA</th>
+                        <th>Backlogs Allowed</th>
+                        <th>Eligible Branches</th>
+                        <th>Package (CTC)</th>
+                        <th>Overall Status</th>
+                    </tr>
+                </thead>
+                <tbody id="comparison-matrix-body">
+                    <!-- Populated dynamically via eligibility.js -->
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> GradeWise AI — LPU Engineering Placement & Career Ecosystem. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="assets/company-logos.js"></script>
+    <script src="eligibility.js?v=20261126-v3"></script>
+</body>
+</html>

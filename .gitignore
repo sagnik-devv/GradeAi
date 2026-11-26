@@ -1,0 +1,20 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Python Virtual Environment & Cache
+venv/
+__pycache__/
+*.py[cod]
+*.joblib
+*.db
+backend/instance/
+instance/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+

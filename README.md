@@ -1,34 +1,21 @@
-# LPU Semester CGPA Calculator
+# GradeAi
 
-A sleek, responsive, and robust web application designed for Lovely Professional University (LPU) students to track their semester marks, calculate their SGPA, and estimate their CGPA.
+GradeWise AI — an intelligent academic platform for LPU students.
 
-## 🚀 Features
+## Features
+- SGPA / CGPA Calculator (Semester 1–4)
+- AI Academic Copilot powered by Google Gemini
+- Smart Weekly Study Timetable with adaptive scheduling
+- Career & Placement Hub (Jobs, Resume Builder, Eligibility Checker, Application Tracker)
+- AI Resume Builder with ATS scoring and PDF export
 
-- **Dynamic Cycle Selection**: Seamlessly toggle between the **MEC Cycle** (Engineering Physics, Engineering Drawing, etc.) and the **ECE Cycle** (Basic Electrical/Electronics, Environmental Studies).
-- **Real-Time Grade Calculation**: Instantly calculates your letter grades (O, A+, A, etc.) as you input marks for individual components like Attendance, Continuous Assessment, Mid Term, and End Term.
-- **SGPA & CGPA Estimation**: Features a dynamic circular progress indicator for your SGPA and a progress bar for your estimated CGPA.
-- **Detailed PDF Export**: Generates a professional, fully-formatted native PDF report detailing your subject breakdown, earned credits, component marks, and overall academic summary.
-- **Premium UI/UX**: Designed with a clean, modern "greenish" theme, featuring soft shadows, smooth micro-animations, and a fully functional Dark Mode toggle.
-- **Persistent Storage**: Utilizes `localStorage` so your entered marks are saved automatically across page refreshes.
+## Stack
+- Frontend: HTML, CSS, Vanilla JS
+- Backend: Python / Flask
+- AI: Google Gemini API (`google-genai`)
 
-## 🛠️ Technology Stack
-
-- **HTML5**: Semantic structure.
-- **CSS3 (Vanilla)**: Custom CSS variables for theming, responsive CSS Grid/Flexbox layouts, and smooth transition effects.
-- **JavaScript (Vanilla)**: Core calculation logic, DOM manipulation, state management, and native PDF generation using `jsPDF`.
-- **FontAwesome**: Scalable vector icons for a polished interface.
-
-## 📥 Installation & Usage
-
-1. Clone or download this repository.
-2. Ensure you have the following files in the root directory:
-   - `index.html`
-   - `style.css`
-   - `script.js`
-   - `logo.png` (The application's logo/favicon)
-3. Simply open `index.html` in any modern web browser (Google Chrome, Firefox, Safari, Edge).
-4. Select your cycle, input your component marks, and watch your grades update in real-time. Click **Export PDF** to download your semester report!
-
-## 👨‍💻 Author
-
-**Made by Sagnik Chakraborty**
+## Setup
+1. Copy `.env.example` to `.env` and set your `GEMINI_API_KEY`.
+2. `cd backend && pip install -r requirements.txt`
+3. `python app.py`
+4. Open `index.html` in your browser or navigate to `http://127.0.0.1:5001`.

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Opening Details | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="../copilot.css?v=20261126-v4">
+    <link rel="stylesheet" href="career.css?v=20261126-v2">
+    <link rel="stylesheet" href="jobs.css?v=1">
+    <link rel="stylesheet" href="job-details.css?v=1">
+</head>
+<body class="light-mode">
+
+    <!-- Global Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../index.html" class="logo-area">
+                    <img src="../logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Job Details & Eligibility</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="../sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="../sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="../sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="../sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="../copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="../timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Career Sub-Navigation Bar -->
+    <div class="career-subnav-bar">
+        <div class="career-subnav-container">
+            <div class="career-subnav-links">
+                <a href="career.html" class="career-nav-item">
+                    <i class="fas fa-compass"></i> Overview
+                </a>
+                <a href="jobs.html" class="career-nav-item active">
+                    <i class="fas fa-arrow-left"></i> Back to Job Finder
+                </a>
+                <a href="resume.html" class="career-nav-item">
+                    <i class="fas fa-file-invoice"></i> AI Resume Builder
+                </a>
+                <a href="eligibility.html" class="career-nav-item">
+                    <i class="fas fa-clipboard-check"></i> Eligibility Checker
+                </a>
+                <a href="applications.html" class="career-nav-item">
+                    <i class="fas fa-layer-group"></i> Applications Tracker
+                </a>
+            </div>
+            <div class="career-subnav-actions">
+                <button class="btn btn-outline" id="btn-save-job-detail" style="font-size: 12px; padding: 6px 14px; min-height: 32px;">
+                    <i class="far fa-bookmark"></i> Save Job
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="career-main-container">
+
+        <!-- Loading Spinner -->
+        <div id="job-loading-wrap" style="text-align: center; padding: 60px 20px;">
+            <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--career-primary);"></i>
+            <h3 style="margin-top: 16px; color: var(--career-navy);">Loading verified job details...</h3>
+        </div>
+
+        <!-- Detail Content Container (hidden until loaded) -->
+        <div id="job-detail-content" style="display: none;">
+            
+            <!-- Hero Header -->
+            <section class="job-details-hero">
+                <div class="job-details-hero-top">
+                    <div class="job-hero-logo">
+                        <img id="detail-company-logo" src="" alt="Company Logo">
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+                            <span id="detail-company-name" style="font-size: 15px; font-weight: 800; color: #0284c7;">Company</span>
+                            <span class="job-verified-pill" id="detail-verified-pill"><i class="fas fa-check-circle"></i> Official Opening</span>
+                        </div>
+                        <h2 id="detail-job-title" style="margin: 0 0 10px; font-size: 24px; font-weight: 800; color: #0f172a;">Job Title</h2>
+                        <div class="job-meta-strip" style="font-size: 14px;">
+                            <span><i class="fas fa-map-marker-alt"></i> <span id="detail-location">Location</span></span>
+                            <span><i class="fas fa-laptop-house"></i> <span id="detail-work-mode">Work Mode</span></span>
+                            <span><i class="fas fa-briefcase"></i> <span id="detail-job-type">Type</span></span>
+                            <span><i class="fas fa-money-bill-wave" style="color: #15803d;"></i> <span id="detail-salary" style="font-weight: 800; color: #15803d;">Salary</span></span>
+                            <span><i class="far fa-clock" style="color: #d97706;"></i> Deadline: <span id="detail-deadline" style="font-weight: 700; color: #d97706;">Date</span></span>
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 8px; min-width: 180px;">
+                        <a id="btn-apply-external" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="justify-content: center; font-size: 14px; padding: 12px 18px;">
+                            Apply on Official Site <i class="fas fa-external-link-alt"></i>
+                        </a>
+                        <button id="btn-track-application" class="btn btn-outline" style="justify-content: center; font-size: 13px;">
+                            <i class="fas fa-plus"></i> Track in Applications
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2-Column Content Grid -->
+            <div class="job-details-content-grid">
+                
+                <!-- Left Main Column -->
+                <div>
+                    <!-- Job Description -->
+                    <div class="job-details-card">
+                        <h3><i class="fas fa-file-alt" style="color: #0284c7;"></i> Role Overview & Description</h3>
+                        <div id="detail-description" style="color: #334155; line-height: 1.7; font-size: 14.5px;">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Key Responsibilities -->
+                    <div class="job-details-card">
+                        <h3><i class="fas fa-tasks" style="color: #7e22ce;"></i> Key Responsibilities</h3>
+                        <ul class="job-responsibilities-list" id="detail-responsibilities">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+
+                    <!-- Required Qualifications -->
+                    <div class="job-details-card">
+                        <h3><i class="fas fa-user-check" style="color: #10b981;"></i> Required Qualifications & Eligibility</h3>
+                        <ul class="job-qualifications-list" id="detail-qualifications">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar Column -->
+                <div>
+                    
+                    <!-- Pre-Screened Eligibility Status -->
+                    <div class="eligibility-assessment-card" id="detail-eligibility-card">
+                        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                            <i class="fas fa-clipboard-check fa-lg" id="detail-eligibility-icon" style="color: #15803d;"></i>
+                            <h4 id="detail-eligibility-title" style="margin: 0; font-size: 15px; font-weight: 800; color: #15803d;">Placement Eligibility: Pass</h4>
+                        </div>
+                        <p id="detail-eligibility-desc" style="margin: 0 0 12px; font-size: 13px; color: #1e293b; line-height: 1.5;">
+                            Your live CGPA (7.06) satisfies the minimum threshold (6.5) required by this recruiter.
+                        </p>
+                        <a href="eligibility.html" class="btn btn-outline" style="font-size: 11.5px; padding: 5px 10px; background: #fff; width: 100%; justify-content: center;">
+                            View Full Company Benchmark &rarr;
+                        </a>
+                    </div>
+
+                    <!-- Required Skills -->
+                    <div class="job-details-card">
+                        <h3><i class="fas fa-code" style="color: #f59e0b;"></i> Required Tech Stack</h3>
+                        <div class="job-skills-strip" id="detail-skills-wrap">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Company Overview -->
+                    <div class="job-details-card">
+                        <h3><i class="fas fa-building" style="color: #64748b;"></i> About Company</h3>
+                        <p id="detail-company-about" style="font-size: 13.5px; color: #475569; line-height: 1.6; margin-bottom: 14px;">
+                            Global technology innovator.
+                        </p>
+                        <div class="company-meta-item">
+                            <span>Headquarters</span>
+                            <span id="detail-company-hq">Bengaluru, India</span>
+                        </div>
+                        <div class="company-meta-item">
+                            <span>Industry</span>
+                            <span id="detail-company-industry">Information Technology</span>
+                        </div>
+                        <div class="company-meta-item" style="border: none;">
+                            <span>Official Career Portal</span>
+                            <a id="detail-company-website" href="#" target="_blank" style="font-size: 13px; font-weight: 700; color: #0284c7;">Visit Portal &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Source Verification Notice -->
+                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px; font-size: 12px; color: #64748b; line-height: 1.5;">
+                        <i class="fas fa-shield-alt" style="color: #10b981;"></i> <strong>Campus Data Policy:</strong> This job posting has been pre-verified against official University Placement Cell notifications and employer career links. No fabricated salaries or requirements.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> GradeWise AI — LPU Engineering Placement & Career Ecosystem. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="assets/company-logos.js"></script>
+    <script src="job-details.js?v=2"></script>
+</body>
+</html>

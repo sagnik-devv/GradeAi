@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Timetable & Curriculum Curation | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css?v=20261126-v10">
+    <link rel="stylesheet" href="copilot.css?v=20261126-v10">
+
+    <!-- Critical Scoped Styles for Timetable Weekly Calendar & Filter Toolbar -->
+    <style>
+        .weekly-calendar-strip {
+            display: grid !important;
+            grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+            gap: 12px !important;
+            margin: 20px 0 24px 0 !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        @media (max-width: 900px) {
+            .weekly-calendar-strip {
+                display: flex !important;
+                overflow-x: auto !important;
+                padding-bottom: 12px !important;
+                gap: 12px !important;
+                -webkit-overflow-scrolling: touch !important;
+            }
+            .calendar-day-cell {
+                min-width: 110px !important;
+                flex: 1 0 auto !important;
+            }
+        }
+
+        .calendar-day-cell {
+            background: #ffffff !important;
+            border: 2px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            padding: 14px 10px 12px 10px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            cursor: pointer !important;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 4px 0 #e2e8f0 !important;
+            user-select: none !important;
+            position: relative !important;
+            min-height: 120px !important;
+            box-sizing: border-box !important;
+        }
+
+        .calendar-day-cell:hover {
+            transform: translateY(-2px) !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 6px 0 #cbd5e1 !important;
+        }
+
+        .calendar-day-cell:active {
+            transform: translateY(1px) !important;
+            box-shadow: 0 1px 0 #cbd5e1 !important;
+        }
+
+        /* Today indicator */
+        .calendar-day-cell.active-day {
+            border-color: var(--color-duo-green, #58cc02) !important;
+            background: #f0fdf4 !important;
+            box-shadow: 0 4px 0 #86efac !important;
+        }
+
+        .calendar-day-cell.active-day::after {
+            content: "TODAY" !important;
+            position: absolute !important;
+            top: -10px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            background: var(--color-duo-green, #58cc02) !important;
+            color: #ffffff !important;
+            font-size: 8.5px !important;
+            font-weight: 900 !important;
+            padding: 2px 8px !important;
+            border-radius: 999px !important;
+            letter-spacing: 0.6px !important;
+            box-shadow: 0 2px 4px rgba(88, 204, 2, 0.25) !important;
+            white-space: nowrap !important;
+        }
+
+        /* Selected Filter Day */
+        .calendar-day-cell.selected-filter-day {
+            border-color: var(--color-duo-green, #58cc02) !important;
+            background: #ecfdf5 !important;
+            box-shadow: 0 4px 0 #10b981 !important;
+            transform: translateY(-2px) !important;
+        }
+
+        .calendar-day-cell .day-name {
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            color: #64748b !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.8px !important;
+            margin-bottom: 2px !important;
+            display: block !important;
+        }
+
+        .calendar-day-cell.selected-filter-day .day-name {
+            color: #047857 !important;
+        }
+
+        .calendar-day-cell .day-date {
+            font-size: 26px !important;
+            font-weight: 800 !important;
+            color: #0f172a !important;
+            line-height: 1.1 !important;
+            margin-bottom: 4px !important;
+            font-family: 'Baloo 2', var(--font-feather, sans-serif) !important;
+            display: block !important;
+        }
+
+        .calendar-day-cell.selected-filter-day .day-date {
+            color: #065f46 !important;
+        }
+
+        .calendar-day-cell .day-tasks-badge {
+            font-size: 10.5px !important;
+            font-weight: 700 !important;
+            color: #475569 !important;
+            background: #f1f5f9 !important;
+            padding: 2px 8px !important;
+            border-radius: 999px !important;
+            margin-bottom: 6px !important;
+            display: inline-block !important;
+        }
+
+        .day-compliance-pill {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 4px !important;
+            font-size: 10px !important;
+            font-weight: 800 !important;
+            padding: 3px 8px !important;
+            border-radius: 999px !important;
+            white-space: nowrap !important;
+            width: fit-content !important;
+        }
+
+        .day-compliance-pill.compliant {
+            background: #dcfce7 !important;
+            color: #15803d !important;
+            border: 1px solid #bbf7d0 !important;
+        }
+
+        .day-compliance-pill.violation {
+            background: #fee2e2 !important;
+            color: #b91c1c !important;
+            border: 1px solid #fecaca !important;
+        }
+
+        /* Filter Pills & Toolbar */
+        .planner-toolbar {
+            margin: 22px 0 18px 0 !important;
+            padding-bottom: 16px !important;
+            border-bottom: 1.5px solid #f1f5f9 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            flex-wrap: wrap !important;
+            gap: 12px !important;
+        }
+
+        .planner-filter-pills {
+            display: flex !important;
+            gap: 9px !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+        }
+
+        .filter-pill {
+            background: #ffffff !important;
+            border: 2px solid #e2e8f0 !important;
+            border-radius: 999px !important;
+            padding: 8px 18px !important;
+            font-size: 12.5px !important;
+            font-weight: 800 !important;
+            font-family: 'Nunito Sans', sans-serif !important;
+            color: #475569 !important;
+            cursor: pointer !important;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 3px 0 #e2e8f0 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+            outline: none !important;
+            user-select: none !important;
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        }
+
+        .filter-pill:hover {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 4px 0 #cbd5e1 !important;
+        }
+
+        .filter-pill:active {
+            transform: translateY(1px) !important;
+            box-shadow: 0 1px 0 #cbd5e1 !important;
+        }
+
+        .filter-pill.active {
+            background: var(--color-duo-green, #58cc02) !important;
+            color: #ffffff !important;
+            border-color: var(--color-duo-green, #58cc02) !important;
+            box-shadow: 0 3px 0 #3f8f01 !important;
+            transform: translateY(-1px) !important;
+        }
+
+        .filter-pill.active i {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    
+    <!-- Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="index.html" class="logo-area">
+                    <img src="logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Smart Study Timetable</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="timetable.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career/career.html" class="nav-link nav-pill-career">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Status Banner -->
+    <section class="hero" style="padding-bottom: var(--spacing-16);">
+        <div class="hero-content">
+            <span class="hero-badge" style="background: #f0fdf4; color: var(--color-duo-green); border: 1.5px solid #bbf7d0;">
+                <i class="fas fa-calendar-check"></i> Intelligent Curriculum Curation & Timetable Engine
+            </span>
+            <h2 style="color: #15803d;">Smart Study Timetable & Academic Curation</h2>
+            <p>Dynamically scheduled from your active semester courses, unresolved backlogs, and target career certifications. Strictly capped at <strong>3.0 hrs/day on weekdays</strong> (outside 9-5 classes) and <strong>6.0 hrs/day on weekends</strong>.</p>
+        </div>
+
+        <!-- Timetable Constraints & Summary Strip -->
+        <div class="copilot-hero-stats" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper purple">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Active Semester</span>
+                    <span class="stat-info-value" id="kpi-target-semester">Semester 3</span>
+                    <span class="stat-info-sub" id="kpi-current-courses">0 Active Courses</span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper red" style="background: #fee2e2; color: #dc2626;">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Backlog Recovery</span>
+                    <span class="stat-info-value" id="kpi-backlogs-count" style="color: #b91c1c;">0 Backlogs</span>
+                    <span class="stat-info-sub" id="kpi-backlogs-status" style="color: #16a34a; font-weight: 700;">Clean Record</span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper green">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Selected Certs</span>
+                    <span class="stat-info-value" id="kpi-selected-certs">0 Selected</span>
+                    <span class="stat-info-sub" id="kpi-certs-status" style="color: var(--color-duo-green); font-weight: 700;">Industry Linked</span>
+                </div>
+            </div>
+
+            <div class="copilot-stat-card">
+                <div class="stat-icon-wrapper blue">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <span class="stat-info-title">Weekly Study Load</span>
+                    <span class="stat-info-value" id="kpi-weekly-hours">0.0<span style="font-size: 15px; color: var(--color-silver);">h / wk</span></span>
+                    <span class="stat-info-sub" id="kpi-compliance-status" style="color: #16a34a; font-weight: 700;">Caps Enforced</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Journey Quick Actions -->
+        <div class="academic-journey-bar" style="margin-top: var(--spacing-16);">
+            <div class="journey-status">
+                <span class="journey-badge" id="tt-sem-badge"><i class="fas fa-graduation-cap"></i> Active: Semester 3</span>
+                <span class="journey-badge role" id="tt-role-badge"><i class="fas fa-briefcase"></i> Full Stack Software Engineer</span>
+            </div>
+            <div class="journey-actions">
+                <a href="copilot.html" class="btn btn-outline" style="padding: 8px 14px; font-size: 12px; min-height: 36px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-certificate" style="color: #d97706;"></i> Browse Certifications
+                </a>
+                <button id="regenerate-timetable-btn" class="btn btn-purple" style="padding: 8px 16px; font-size: 12px; min-height: 36px;">
+                    <i class="fas fa-wand-magic-sparkles"></i> Regenerate Timetable
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Timetable Container -->
+    <main class="dashboard-container" style="padding-top: 0;">
+        <div class="copilot-vertical-layout">
+            
+            <!-- 1. ADAPTIVE SCHEDULING ALERT BANNER -->
+            <div class="adaptive-engine-box" id="adaptive-engine-banner" style="display: none;">
+                <div class="adaptive-header">
+                    <span class="adaptive-tag">
+                        <i class="fas fa-exclamation-triangle"></i> Adaptive Engine Alert
+                    </span>
+                    <span style="font-size: 11px; font-weight: 700; color: #92400e;" id="adaptive-alert-count">0 Incomplete Sessions Detected</span>
+                </div>
+                <div class="adaptive-content">
+                    <i class="fas fa-calendar-times adaptive-icon"></i>
+                    <div class="adaptive-text">
+                        <h4 id="adaptive-alert-title">Missed Study Session Detected</h4>
+                        <p id="adaptive-alert-desc">Our adaptive planner can automatically reallocate missed sessions to your weekend buffer window without exceeding study hour caps.</p>
+                    </div>
+                </div>
+                <div class="adaptive-actions">
+                    <button id="rebalance-schedule-btn" class="btn btn-warning">
+                        <i class="fas fa-wand-magic-sparkles"></i> Auto-Rebalance Schedule with AI
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. CURATION BREAKDOWN: CURRENT COURSES, BACKLOG RECOVERY & SELECTED CERTS -->
+            <div class="timetable-curation-grid">
+                
+                <!-- Panel A: Current Semester Courses -->
+                <div class="curation-subpanel">
+                    <div class="curation-subpanel-header">
+                        <h4 class="curation-subpanel-title">
+                            <i class="fas fa-book-open" style="color: var(--color-duo-green);"></i> Current Semester Courses
+                        </h4>
+                        <span class="journey-badge" id="panel-courses-count" style="font-size: 10px; padding: 2px 8px;">0 Courses</span>
+                    </div>
+                    <div class="curation-items-list" id="current-courses-list">
+                        <!-- Populated dynamically via timetable.js -->
+                    </div>
+                </div>
+
+                <!-- Panel B: Backlog Recovery & Priority Escalation -->
+                <div class="curation-subpanel" style="border-color: #fecaca;">
+                    <div class="curation-subpanel-header">
+                        <h4 class="curation-subpanel-title" style="color: #991b1b;">
+                            <i class="fas fa-shield-halved" style="color: #dc2626;"></i> Backlog Recovery
+                        </h4>
+                        <span class="backlog-tag-badge" id="panel-backlogs-badge">0 BACKLOGS</span>
+                    </div>
+                    <div class="curation-items-list" id="backlogs-list">
+                        <!-- Populated dynamically via timetable.js -->
+                    </div>
+                </div>
+
+                <!-- Panel C: Selected Industry Certifications -->
+                <div class="curation-subpanel" style="border-color: #e9d5ff;">
+                    <div class="curation-subpanel-header">
+                        <h4 class="curation-subpanel-title" style="color: #6b21a8;">
+                            <i class="fas fa-award" style="color: #9333ea;"></i> Selected Certifications
+                        </h4>
+                        <span class="journey-badge role" id="panel-certs-badge" style="font-size: 10px; padding: 2px 8px;">0 Selected</span>
+                    </div>
+                    <div class="curation-items-list" id="selected-certs-list">
+                        <!-- Populated dynamically via timetable.js -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3. WEEKLY CURATED STUDY SESSIONS & CALENDAR -->
+            <div class="copilot-panel planner-sessions-panel">
+                <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h3 class="panel-title"><i class="fas fa-calendar-alt"></i> Weekly Curated Study Schedule</h3>
+                        <p style="font-size: 12px; color: var(--color-graphite); margin: 3px 0 0 0;">
+                            Curated from active coursework, prioritized backlogs, and target certifications. Mon–Fri capped at 3.0h (17:30–21:00) • Sat–Sun capped at 6.0h.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <button id="add-task-btn" class="btn btn-outline" style="padding: 8px 16px; font-size: 12px; min-height: 36px;">
+                            <i class="fas fa-plus"></i> Add Session
+                        </button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    
+                    <!-- Weekly Calendar Strip (Full Width across 7 Days) -->
+                    <div class="weekly-calendar-strip" id="weekly-calendar-strip">
+                        <!-- Populated dynamically via timetable.js -->
+                    </div>
+
+                    <!-- Filter Toolbar -->
+                    <div class="planner-toolbar">
+                        <div class="planner-filter-pills">
+                            <button class="filter-pill active" data-filter="all"><i class="fas fa-layer-group"></i> All Sessions</button>
+                            <button class="filter-pill" data-filter="backlog"><i class="fas fa-shield-halved" style="color: #ef4444;"></i> Backlog Recovery</button>
+                            <button class="filter-pill" data-filter="academic"><i class="fas fa-book-open" style="color: var(--color-duo-green, #58cc02);"></i> Current Courses</button>
+                            <button class="filter-pill" data-filter="career"><i class="fas fa-award" style="color: #9333ea;"></i> Certifications</button>
+                            <button class="filter-pill" data-filter="pending"><i class="far fa-clock" style="color: #f59e0b;"></i> Pending</button>
+                            <button class="filter-pill" data-filter="completed"><i class="fas fa-circle-check" style="color: #10b981;"></i> Completed</button>
+                            <button class="filter-pill" data-filter="high"><i class="fas fa-fire" style="color: #f97316;"></i> High Priority</button>
+                        </div>
+                    </div>
+
+                    <!-- Sessions Vertical List Container -->
+                    <div class="task-list-container" id="tasks-container">
+                        <!-- Dynamically populated vertically via timetable.js -->
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ===================================================== -->
+    <!-- FLOATING AI COPILOT CHATBOT WIDGET                    -->
+    <!-- ===================================================== -->
+    <div class="chatbot-floating-wrapper" id="chatbot-floating-wrapper">
+        <button class="chatbot-floating-trigger" id="chatbot-floating-trigger" aria-label="Open AI Copilot Chatbot">
+            <div class="chatbot-trigger-icon-wrap">
+                <video class="mascot-avatar-video" autoplay loop muted playsinline poster="mascot_avatar_small.png" aria-hidden="true">
+                    <source src="mascot_transparent.webm" type="video/webm">
+                    <img src="mascot_avatar_small.png" alt="AI Mascot" class="mascot-avatar-fallback">
+                </video>
+                <span class="chatbot-status-pulse"></span>
+            </div>
+            <span class="chatbot-trigger-label">Ask Copilot AI</span>
+            <span class="chatbot-trigger-badge" id="chat-trigger-tokens-badge"><i class="fas fa-coins" style="color: #f59e0b;"></i> <span id="chat-trigger-tokens-count">3</span>/3</span>
+        </button>
+
+        <div class="chatbot-popup-window minimized" id="chatbot-popup-window">
+            <div class="chatbot-header">
+                <div class="bot-identity">
+                    <div class="bot-avatar">
+                        <video class="mascot-avatar-video" autoplay loop muted playsinline poster="mascot_avatar.png" aria-hidden="true">
+                            <source src="mascot_transparent.webm" type="video/webm">
+                            <img src="mascot_avatar.png" alt="Copilot Mascot" class="mascot-avatar-fallback">
+                        </video>
+                    </div>
+                    <div class="bot-text-info">
+                        <h4>Academic Copilot</h4>
+                        <div class="bot-status-indicator">
+                            <span class="status-dot-active"></span>
+                            <span>Gemini Intelligence • Active</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chatbot-header-actions">
+                    <div class="chat-tokens-pill" id="chat-tokens-pill" title="Daily question limit (3 questions/day)">
+                        <i class="fas fa-coins" style="color: #f59e0b;"></i> <span id="chat-tokens-count">3</span>/3 Left
+                    </div>
+                    <button class="chatbot-header-btn" id="chat-reset-btn" title="Clear Chat History">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                    <button class="chatbot-header-btn close-btn" id="chat-close-btn" title="Minimize Chatbot">
+                        <i class="fas fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chatbot-messages-body" id="chat-messages-body">
+                <div class="chat-bubble-wrapper bot">
+                    <div class="chat-bubble">
+                        <p><strong>Hello!</strong> 👋 I'm your AI Academic Copilot.</p>
+                        <p>Ask me how to manage your timetable, prepare for your upcoming courses, clear backlogs, or balance your weekday vs weekend study hours.</p>
+                    </div>
+                    <div class="chat-timestamp">Just now • Copilot AI</div>
+                </div>
+            </div>
+
+            <div class="chat-suggestions-shelf">
+                <button class="suggestion-chip"><i class="fas fa-clock"></i> How are my weekday 3-hour limits enforced?</button>
+                <button class="suggestion-chip"><i class="fas fa-shield-halved"></i> How are backlogs prioritized?</button>
+                <button class="suggestion-chip"><i class="fas fa-certificate"></i> Explain weekend certification prep</button>
+                <button class="suggestion-chip"><i class="fas fa-wand-magic-sparkles"></i> Rebalance missed study sessions</button>
+            </div>
+
+            <div class="chatbot-input-bar">
+                <input type="text" id="chat-user-input" class="chat-text-input" placeholder="Ask Copilot about your study schedule..." autocomplete="off">
+                <button id="chat-send-btn" class="chat-send-btn" aria-label="Send Message"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div id="chat-tokens-exhausted-banner" style="display: none; padding: 6px 12px; margin-top: 6px; font-size: 11px; font-weight: 700; color: #b91c1c; background: #fee2e2; border-radius: 8px; text-align: center;">
+                <i class="fas fa-clock"></i> Daily Limit Reached (3/3 queries used). Tokens reset tomorrow.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Add Custom Session -->
+    <div class="modal-overlay" id="add-task-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-plus" style="color: var(--color-duo-green);"></i> Add Custom Study Session</h3>
+                <button class="modal-close-btn">&times;</button>
+            </div>
+            <form id="add-task-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="new-task-title">Task Description / Topic</label>
+                        <input type="text" id="new-task-title" class="form-control" placeholder="e.g., Deep Work Session on Data Structures" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-task-subject">Subject Course or Domain</label>
+                        <select id="new-task-subject" class="form-control" required>
+                            <option value="">Select Course...</option>
+                        </select>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="form-group">
+                            <label for="new-task-day">Scheduled Day</label>
+                            <select id="new-task-day" class="form-control">
+                                <option value="Mon">Monday</option>
+                                <option value="Tue">Tuesday</option>
+                                <option value="Wed">Wednesday</option>
+                                <option value="Thu">Thursday</option>
+                                <option value="Fri">Friday</option>
+                                <option value="Sat">Saturday (Weekend Deep Work)</option>
+                                <option value="Sun">Sunday (Weekend Deep Work)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-task-priority">Priority Level</label>
+                            <select id="new-task-priority" class="form-control">
+                                <option value="high">High (Exam Critical / Backlog)</option>
+                                <option value="medium" selected>Medium (Standard)</option>
+                                <option value="low">Low (Revision)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-task-time">Time Window (Classes end at 5:00 PM)</label>
+                        <input type="text" id="new-task-time" class="form-control" value="05:30 PM - 07:00 PM (1.5h)">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline modal-cancel-btn" style="padding: 10px 18px; font-size: 13px;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding: 10px 22px; font-size: 13px;">Schedule Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Simulation Overlay: Adaptive AI Rebalancing -->
+    <div class="rebalance-simulation-overlay" id="rebalance-sim-overlay">
+        <div class="rebalance-sim-card">
+            <div class="sim-spinner"></div>
+            <div class="sim-step-text" id="sim-step-text">Analyzing Workload Distribution...</div>
+            <div class="sim-subtext" id="sim-subtext">Evaluating weekday 3.0h caps and weekend 6.0h buffer capacity</div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notifications -->
+    <div class="copilot-toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer style="margin-top: var(--spacing-48);">
+        <p>&copy; <span id="current-year"></span> GradeWise AI. Designed with <i class="fas fa-heart"></i> for students.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="timetable.js?v=20261126-v10"></script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder & Optimizer | GradeWise AI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style.css?v=20261126-v8">
+    <link rel="stylesheet" href="../copilot.css?v=20261126-v10">
+    <link rel="stylesheet" href="career.css?v=20261126-v8">
+    <link rel="stylesheet" href="resume.css?v=20261126-v8">
+
+    <style>
+        .main-logo, .app-logo {
+            width: 44px !important;
+            height: 44px !important;
+            max-width: 44px !important;
+            max-height: 44px !important;
+            object-fit: contain !important;
+            border-radius: 10px !important;
+            display: inline-block !important;
+        }
+        .curation-mascot-wrap img,
+        .curation-mascot-video img,
+        .curation-mascot-video {
+            max-width: 84px !important;
+            max-height: 84px !important;
+            width: 84px !important;
+            height: 84px !important;
+            object-fit: contain !important;
+            border-radius: 50% !important;
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- Global Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../index.html" class="logo-area">
+                    <img src="../logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>AI Resume Builder & Optimizer</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="../sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="../sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="../sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="../sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="../copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="../timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Career Sub-Navigation Bar -->
+    <div class="career-subnav-bar">
+        <div class="career-subnav-container">
+            <div class="career-subnav-links">
+                <a href="career.html" class="career-nav-item">
+                    <i class="fas fa-compass"></i> Overview
+                </a>
+                <a href="jobs.html" class="career-nav-item">
+                    <i class="fas fa-search-dollar"></i> Find Jobs & Internships
+                </a>
+                <a href="resume.html" class="career-nav-item active">
+                    <i class="fas fa-file-invoice"></i> AI Resume Builder
+                </a>
+                <a href="eligibility.html" class="career-nav-item">
+                    <i class="fas fa-clipboard-check"></i> Eligibility Checker
+                </a>
+                <a href="applications.html" class="career-nav-item">
+                    <i class="fas fa-layer-group"></i> Applications Tracker
+                </a>
+            </div>
+            <div class="career-subnav-actions">
+                <button class="btn btn-outline" id="btn-sync-academic-top" style="font-size: 12px; padding: 6px 12px; min-height: 32px;" title="Re-sync verified marks and academic profile">
+                    <i class="fas fa-arrows-rotate"></i> Sync Academic Data
+                </button>
+                <button class="btn btn-primary" id="btn-save-resume-top" style="font-size: 12px; padding: 6px 14px; min-height: 32px;">
+                    <i class="fas fa-save"></i> Save Resume
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="career-main-container">
+
+        <!-- Top AI Action & Target Role Bar -->
+        <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 18px; padding: 18px 22px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+            <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap; flex: 1;">
+                <div>
+                    <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">
+                        <i class="fas fa-crosshairs" style="color: #7e22ce;"></i> Target Career Role
+                    </span>
+                    <select id="resume-target-role" class="resume-select" style="min-width: 260px; font-weight: 700; color: #1e293b;">
+                        <option value="Software Development Engineer (SDE)">Software Development Engineer (SDE)</option>
+                        <option value="Full Stack Software Engineer">Full Stack Software Engineer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="AI & Machine Learning Engineer">AI & Machine Learning Engineer</option>
+                        <option value="Data Analyst / Data Scientist">Data Analyst / Data Scientist</option>
+                        <option value="Cloud & DevOps Engineer">Cloud & DevOps Engineer</option>
+                        <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                    </select>
+                </div>
+                <div>
+                    <span style="font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px;">
+                        Academic Source of Truth
+                    </span>
+                    <div id="academic-sync-pill" class="verified-academic-badge">
+                        <i class="fas fa-circle-notch fa-spin"></i> Checking GradeWise Academic Records...
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRIMARY AI ACTION BUTTON -->
+            <div>
+                <button type="button" class="btn-curate-ai" id="btn-curate-resume-main">
+                    <i class="fas fa-wand-magic-sparkles"></i> ✨ CURATE MY RESUME
+                </button>
+            </div>
+        </div>
+
+        <!-- Top Tab Bar -->
+        <div class="resume-nav-tabs">
+            <button class="resume-tab-btn active" data-tab="tab-builder">
+                <i class="fas fa-tools"></i> 1. Resume Builder & Preview
+            </button>
+            <button class="resume-tab-btn" data-tab="tab-analyzer">
+                <i class="fas fa-shield-alt"></i> 2. AI ATS Readability Audit
+            </button>
+            <button class="resume-tab-btn" data-tab="tab-matcher">
+                <i class="fas fa-crosshairs"></i> 3. Job Description Matcher
+            </button>
+        </div>
+
+        <!-- ================= TAB 1: RESUME BUILDER ================= -->
+        <section id="tab-builder" class="tab-pane-content">
+            <div class="resume-builder-layout">
+                
+                <!-- Left: Form Sections -->
+                <div>
+                    
+                    <!-- 1. Personal Information -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-personal')">
+                            <h4><i class="fas fa-user-circle" style="color: #0284c7;"></i> Personal Information</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="resume-section-body" id="sec-personal">
+                            <div class="form-grid-2">
+                                <div class="resume-form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="r-name" class="resume-input" placeholder="e.g. Sagnik Chakraborty">
+                                </div>
+                                <div class="resume-form-group">
+                                    <label>Professional Title</label>
+                                    <input type="text" id="r-title" class="resume-input" placeholder="e.g. Full Stack Software Engineer | B.Tech CSE">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="resume-form-group">
+                                    <label>Email Address</label>
+                                    <input type="email" id="r-email" class="resume-input" placeholder="e.g. sagnik@gradewise.ai">
+                                </div>
+                                <div class="resume-form-group">
+                                    <label>Phone Number</label>
+                                    <input type="tel" id="r-phone" class="resume-input" placeholder="e.g. +91 98765 43210">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="resume-form-group">
+                                    <label>Location / City</label>
+                                    <input type="text" id="r-location" class="resume-input" placeholder="e.g. Phagwara, Punjab / Bengaluru">
+                                </div>
+                                <div class="resume-form-group">
+                                    <label>LinkedIn Profile URL</label>
+                                    <input type="text" id="r-linkedin" class="resume-input" placeholder="linkedin.com/in/your-profile">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="resume-form-group">
+                                    <label>GitHub Profile URL</label>
+                                    <input type="text" id="r-github" class="resume-input" placeholder="github.com/your-username">
+                                </div>
+                                <div class="resume-form-group">
+                                    <label>Portfolio / Website</label>
+                                    <input type="text" id="r-portfolio" class="resume-input" placeholder="your-portfolio.dev">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Professional Summary -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-summary')">
+                            <h4><i class="fas fa-align-left" style="color: #7e22ce;"></i> Professional Summary</h4>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button type="button" class="btn-ai-enhance" id="btn-ai-enhance-summary" onclick="event.stopPropagation(); triggerSectionEnhance('summary');">
+                                    <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                                </button>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="resume-section-body" id="sec-summary">
+                            <div class="resume-form-group">
+                                <label style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span>Executive Summary Statement</span>
+                                    <span style="font-size: 11px; color: #94a3b8;">ATS-Friendly & Role Aligned</span>
+                                </label>
+                                <textarea id="r-summary" class="resume-textarea" rows="4" placeholder="Write a summary of your technical foundations or click 'AI Enhance' to generate an ATS-optimized statement without fabricating facts..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Education (Auto-Synced from LPU Records) -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-education')">
+                            <h4>
+                                <i class="fas fa-graduation-cap" style="color: #10b981;"></i> Education (Verified Academic Records)
+                            </h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="resume-section-body" id="sec-education">
+                            <div class="builder-item-card">
+                                <div class="form-grid-2">
+                                    <div class="resume-form-group">
+                                        <label>Degree</label>
+                                        <select id="r-edu-degree" class="resume-select">
+                                            <option value="Bachelor of Technology (B.Tech)">Bachelor of Technology (B.Tech)</option>
+                                            <option value="Master of Technology (M.Tech)">Master of Technology (M.Tech)</option>
+                                            <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+                                            <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+                                            <option value="B.Sc Computer Science">B.Sc Computer Science</option>
+                                            <option value="Dual Degree (B.Tech + M.Tech)">Dual Degree (B.Tech + M.Tech)</option>
+                                        </select>
+                                    </div>
+                                    <div class="resume-form-group">
+                                        <label>Course / Specialization</label>
+                                        <select id="r-edu-course" class="resume-select">
+                                            <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                                            <option value="CSE - AI and Machine Learning">CSE - AI and Machine Learning</option>
+                                            <option value="CSE - Data Science">CSE - Data Science</option>
+                                            <option value="Information Technology">Information Technology</option>
+                                            <option value="Electronics & Communication Engineering">Electronics & Communication Engineering</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-grid-2" style="margin-top: 10px;">
+                                    <div class="resume-form-group">
+                                        <label>University / Institution</label>
+                                        <input type="text" id="r-edu-inst" class="resume-input" value="Lovely Professional University (LPU), Punjab" readonly>
+                                    </div>
+                                    <div class="resume-form-group">
+                                        <label style="display: flex; justify-content: space-between; align-items: center;">
+                                            <span>Cumulative CGPA</span>
+                                            <span id="cgpa-status-badge" class="verified-academic-badge">
+                                                <i class="fas fa-check-circle"></i> Verified Record
+                                            </span>
+                                        </label>
+                                        <input type="text" id="r-edu-cgpa" class="resume-input" readonly style="font-weight: 800; color: #15803d; background: #f0fdf4;">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2" style="margin-top: 10px;">
+                                    <div class="resume-form-group">
+                                        <label>Graduation Batch / Year</label>
+                                        <select id="r-edu-year" class="resume-select">
+                                            <option value="2022 - 2026 (Class of 2026)">2022 - 2026 (Class of 2026)</option>
+                                            <option value="2023 - 2027 (Class of 2027)">2023 - 2027 (Class of 2027)</option>
+                                            <option value="2024 - 2028 (Class of 2028)">2024 - 2028 (Class of 2028)</option>
+                                            <option value="2025 - 2029 (Class of 2029)">2025 - 2029 (Class of 2029)</option>
+                                            <option value="2021 - 2025 (Class of 2025)">2021 - 2025 (Class of 2025)</option>
+                                        </select>
+                                    </div>
+                                    <div class="resume-form-group">
+                                        <label>Current Semester Standing</label>
+                                        <select id="r-edu-sem" class="resume-select">
+                                            <option value="Semester 3">Semester 3 (Ongoing)</option>
+                                            <option value="Semester 4">Semester 4 (Upcoming)</option>
+                                            <option value="Semester 5">Semester 5</option>
+                                            <option value="Semester 6">Semester 6 (Pre-Placement)</option>
+                                            <option value="Semester 7">Semester 7 (Final Placement)</option>
+                                            <option value="Semester 8">Semester 8 (Graduating)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Technical Skills -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-skills')">
+                            <h4><i class="fas fa-code" style="color: #f59e0b;"></i> Technical Skills</h4>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button type="button" class="btn-ai-enhance" id="btn-ai-enhance-skills" onclick="event.stopPropagation(); triggerSectionEnhance('skills');">
+                                    <i class="fas fa-wand-magic-sparkles"></i> AI Organize
+                                </button>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="resume-section-body" id="sec-skills">
+                            <div class="resume-form-group">
+                                <label>Programming Languages</label>
+                                <input type="text" id="r-skills-lang" class="resume-input" placeholder="e.g. Python, C++, Java, JavaScript, SQL">
+                            </div>
+                            <div class="resume-form-group">
+                                <label>Cloud & Infrastructure / DevOps</label>
+                                <input type="text" id="r-skills-cloud" class="resume-input" placeholder="e.g. Docker, Kubernetes, AWS, Linux, Git, GitHub Actions">
+                            </div>
+                            <div class="resume-form-group">
+                                <label>Frameworks & Web Technologies</label>
+                                <input type="text" id="r-skills-frameworks" class="resume-input" placeholder="e.g. React.js, Flask, Node.js, Express, Tailwind CSS">
+                            </div>
+                            <div class="resume-form-group">
+                                <label>Databases & Developer Tools</label>
+                                <input type="text" id="r-skills-tools" class="resume-input" placeholder="e.g. PostgreSQL, SQLite, MongoDB, Postman, VS Code">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Technical Projects -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-projects')">
+                            <h4><i class="fas fa-laptop-code" style="color: #0284c7;"></i> Engineering Projects</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="resume-section-body" id="sec-projects">
+                            <div id="projects-list-container">
+                                <!-- Dynamic Project Items -->
+                            </div>
+                            <button type="button" class="btn-add-item" onclick="addProjectItem()">
+                                <i class="fas fa-plus"></i> Add Engineering Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. Work Experience / Internships -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-experience')">
+                            <h4><i class="fas fa-briefcase" style="color: #10b981;"></i> Internships & Experience</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="resume-section-body" id="sec-experience">
+                            <div id="experience-list-container">
+                                <!-- Dynamic Experience Items -->
+                            </div>
+                            <button type="button" class="btn-add-item" onclick="addExperienceItem()">
+                                <i class="fas fa-plus"></i> Add Internship / Work Experience
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Certifications & Credentials -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-certs')">
+                            <h4><i class="fas fa-certificate" style="color: #ec4899;"></i> Industry Certifications</h4>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="resume-section-body" id="sec-certs">
+                            <div class="resume-form-group">
+                                <label>Certifications (One credential per line)</label>
+                                <textarea id="r-certs" class="resume-textarea" rows="3" placeholder="Add verified industry certifications (e.g. AWS Certified Cloud Practitioner, Docker Certified Associate)..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Achievements & Extracurriculars -->
+                    <div class="resume-section-card">
+                        <div class="resume-section-header" onclick="toggleSection('sec-achievements')">
+                            <h4><i class="fas fa-award" style="color: #eab308;"></i> Key Achievements & Honors</h4>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <button type="button" class="btn-ai-enhance" id="btn-ai-enhance-achievements" onclick="event.stopPropagation(); triggerSectionEnhance('achievement');">
+                                    <i class="fas fa-wand-magic-sparkles"></i> AI Enhance
+                                </button>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="resume-section-body" id="sec-achievements">
+                            <div class="resume-form-group">
+                                <label>Honors, Hackathons & Problem-Solving Track Record</label>
+                                <textarea id="r-achievements" class="resume-textarea" rows="3" placeholder="Add hackathon rankings, competitive programming ranks, or academic honors (e.g. Winner - LPU Hack-A-League 2024)..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Live Resume Preview & Template Switcher -->
+                <div>
+                    <div class="resume-sheet-preview-container">
+                        
+                        <!-- Toolbar -->
+                        <div class="resume-sheet-toolbar">
+                            <div class="template-switcher-bar" style="margin: 0; width: 60%;">
+                                <button class="template-btn active" data-template="template-modern">Modern Pro</button>
+                                <button class="template-btn" data-template="template-minimal">Minimal ATS</button>
+                                <button class="template-btn" data-template="template-technical">Dev Terminal</button>
+                            </div>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-outline" id="btn-print-resume" style="font-size: 12px; padding: 6px 12px;" title="Print Isolated Resume">
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                                <button class="btn btn-primary" id="btn-export-pdf" style="font-size: 12px; padding: 6px 14px;" title="Download Official A4 Vector PDF">
+                                    <i class="fas fa-download"></i> PDF
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Live Sheet Paper -->
+                        <div class="resume-paper template-modern" id="resume-paper-view">
+                            <!-- Live Synchronized by JS -->
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: AI RESUME ANALYZER ================= -->
+        <section id="tab-analyzer" class="tab-pane-content" style="display: none;">
+            
+            <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 18px; padding: 24px; margin-bottom: 24px;">
+                <h3 style="margin: 0 0 8px; font-size: 20px; font-family: var(--font-feather, sans-serif);">
+                    <i class="fas fa-robot" style="color: var(--career-primary);"></i> Google Gemini AI Resume Audit
+                </h3>
+                <p style="margin: 0 0 16px; font-size: 13.5px; color: #64748b; line-height: 1.5;">
+                    Audits your resume against 40+ engineering ATS hiring benchmarks (structure, impact verbs, metrics, tech stack keywords, and missing qualifications).
+                </p>
+
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button class="btn btn-primary" id="btn-run-analysis" style="font-size: 14px; padding: 10px 20px;">
+                        <i class="fas fa-wand-magic-sparkles"></i> Analyze Current Built Resume
+                    </button>
+                    <label class="btn btn-outline" style="font-size: 14px; padding: 10px 20px; cursor: pointer;">
+                        <i class="fas fa-upload"></i> Upload PDF Resume
+                        <input type="file" id="resume-file-upload" accept=".pdf" style="display: none;">
+                    </label>
+                </div>
+                <div style="margin-top: 10px; font-size: 12px; color: #94a3b8;">
+                    <i class="fas fa-info-circle"></i> ATS scores are calculated estimates for placement preparation, not a guarantee of employer applicant tracking systems.
+                </div>
+            </div>
+
+            <!-- Analysis Results Grid -->
+            <div id="analyzer-results-area" style="display: none;">
+                
+                <!-- Score Banner -->
+                <div class="analyzer-gauge-box">
+                    <div class="analyzer-score-circle">
+                        <span class="number" id="analyzer-score-val">82</span>
+                        <span class="label">ATS Score</span>
+                    </div>
+                    <div>
+                        <h4 id="analyzer-score-heading" style="margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #0f172a;">Strong ATS Compatibility Profile</h4>
+                        <p id="analyzer-score-summary" style="margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6;">
+                            Your resume shows high keyword density for engineering roles. Well-structured project bullets with measurable technical impact.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <!-- Strengths -->
+                    <div class="feedback-card" style="border-left: 4px solid #10b981;">
+                        <h4 style="color: #15803d;"><i class="fas fa-check-circle"></i> Key Strengths</h4>
+                        <ul class="feedback-list" id="analyzer-strengths-list"></ul>
+                    </div>
+
+                    <!-- Weaknesses -->
+                    <div class="feedback-card" style="border-left: 4px solid #f59e0b;">
+                        <h4 style="color: #b45309;"><i class="fas fa-exclamation-triangle"></i> Areas for Improvement</h4>
+                        <ul class="feedback-list" id="analyzer-weaknesses-list"></ul>
+                    </div>
+                </div>
+
+                <!-- Missing Keywords -->
+                <div class="feedback-card" style="margin-top: 20px;">
+                    <h4><i class="fas fa-key" style="color: #0284c7;"></i> Recommended Missing Keywords for Target Role</h4>
+                    <div class="job-skills-strip" id="analyzer-keywords-wrap" style="margin-top: 8px;"></div>
+                </div>
+
+                <!-- Improved Bullet Points -->
+                <div class="feedback-card" style="margin-top: 20px;">
+                    <h4><i class="fas fa-magic" style="color: #7e22ce;"></i> AI-Generated Stronger Bullet Points</h4>
+                    <div id="analyzer-bullet-suggestions" style="font-size: 13.5px; color: #334155; line-height: 1.6;"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================= TAB 3: JOB DESCRIPTION MATCHER ================= -->
+        <section id="tab-matcher" class="tab-pane-content" style="display: none;">
+            
+            <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 18px; padding: 24px; margin-bottom: 24px;">
+                <h3 style="margin: 0 0 8px; font-size: 20px; font-family: var(--font-feather, sans-serif);">
+                    <i class="fas fa-crosshairs" style="color: #0284c7;"></i> Job Description Matcher
+                </h3>
+                <p style="margin: 0 0 16px; font-size: 13.5px; color: #64748b;">
+                    Paste any job description or select an opening from your saved jobs to test keyword overlap and identify technical skill gaps before applying.
+                </p>
+
+                <div class="resume-form-group">
+                    <label>Paste Target Job Description</label>
+                    <textarea id="matcher-jd-input" class="resume-textarea" rows="6" placeholder="Paste the job requirements, qualifications, and role description here..."></textarea>
+                </div>
+
+                <button class="btn btn-primary" id="btn-run-match" style="font-size: 14px; padding: 10px 20px;">
+                    <i class="fas fa-search-plus"></i> Compare My Resume
+                </button>
+            </div>
+
+            <!-- Match Results Grid -->
+            <div id="matcher-results-area" style="display: none;">
+                <div class="analyzer-gauge-box">
+                    <div class="analyzer-score-circle" id="matcher-score-circle" style="border-color: #0284c7; background: #e0f2fe;">
+                        <span class="number" id="matcher-score-val" style="color: #0369a1;">76%</span>
+                        <span class="label" style="color: #0284c7;">Match</span>
+                    </div>
+                    <div>
+                        <h4 id="matcher-heading" style="margin: 0 0 4px; font-size: 18px; font-weight: 800; color: #0f172a;">Good Alignment for Target Opening</h4>
+                        <p id="matcher-summary" style="margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6;">
+                            Your skills cover the essential technical requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="feedback-card" style="border-left: 4px solid #10b981;">
+                        <h4 style="color: #15803d;"><i class="fas fa-check-circle"></i> Matching Technical Skills</h4>
+                        <div class="job-skills-strip" id="matcher-matching-skills"></div>
+                    </div>
+                    <div class="feedback-card" style="border-left: 4px solid #ef4444;">
+                        <h4 style="color: #b91c1c;"><i class="fas fa-times-circle"></i> Missing Skills in Resume</h4>
+                        <div class="job-skills-strip" id="matcher-missing-skills"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- 1. FULL AI CURATION WORKFLOW MODAL                                       -->
+    <!-- ======================================================================= -->
+    <div class="ai-modal-backdrop" id="curation-modal-backdrop">
+        <div class="ai-modal-card" style="padding: 28px;">
+            
+            <!-- Close Button -->
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="button" id="btn-close-curation-modal" style="background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">&times;</button>
+            </div>
+
+            <!-- Mascot Header -->
+            <div class="curation-mascot-wrap">
+                <video class="curation-mascot-video" autoplay loop muted playsinline poster="assets/mascot_avatar.png">
+                    <source src="assets/mascot_transparent.webm" type="video/webm">
+                    <source src="../mascot_transparent.webm" type="video/webm">
+                    <img src="assets/mascot_avatar.png" alt="GradeWise AI Mascot">
+                </video>
+            </div>
+
+            <div style="text-align: center;">
+                <h3 style="margin: 0 0 6px; font-size: 22px; font-weight: 800; font-family: var(--font-feather, sans-serif); color: #0f172a;">
+                    GradeWise AI Resume Curator
+                </h3>
+                <p id="curation-status-subtext" style="margin: 0; font-size: 13.5px; color: #64748b;">
+                    Optimizing your resume with Google Gemini intelligence...
+                </p>
+            </div>
+
+            <!-- Stepper Indicator -->
+            <div class="curation-stepper">
+                <div class="curation-step-pill active" id="c-step-1">1. Analyzing</div>
+                <div class="curation-step-pill" id="c-step-2">2. Optimizing</div>
+                <div class="curation-step-pill" id="c-step-3">3. ATS Review</div>
+                <div class="curation-step-pill" id="c-step-4">4. Final Review</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div style="height: 6px; background: #f1f5f9; border-radius: 4px; overflow: hidden; margin-bottom: 20px;">
+                <div id="curation-progress-bar" style="width: 15%; height: 100%; background: linear-gradient(90deg, #7e22ce, #a855f7); border-radius: 4px; transition: width 0.4s ease;"></div>
+            </div>
+
+            <!-- Live Status Message -->
+            <div id="curation-live-status-message" style="text-align: center; font-size: 13.5px; font-weight: 700; color: #7e22ce; margin-bottom: 20px;">
+                <i class="fas fa-spinner fa-spin"></i> Reading verified student records and resume data...
+            </div>
+
+            <!-- Curation Results Section (Shown after AI Completes) -->
+            <div id="curation-results-container" style="display: none;">
+                
+                <!-- Quality Score Cards -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                    <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 14px; text-align: center;">
+                        <span style="font-size: 11px; font-weight: 800; color: #15803d; text-transform: uppercase;">ATS Readability</span>
+                        <div id="curated-ats-score" style="font-size: 28px; font-weight: 900; color: #16a34a; font-family: var(--font-feather, sans-serif);">92%</div>
+                    </div>
+                    <div style="background: #f3e8ff; border: 1.5px solid #d8b4fe; border-radius: 14px; padding: 14px; text-align: center;">
+                        <span style="font-size: 11px; font-weight: 800; color: #7e22ce; text-transform: uppercase;">Target Role Alignment</span>
+                        <div id="curated-role-badge" style="font-size: 14px; font-weight: 800; color: #6b21a8; margin-top: 6px;">Software Engineer</div>
+                    </div>
+                </div>
+
+                <div id="curation-assessment-text" style="font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 16px; background: #f8fafc; padding: 12px; border-radius: 12px; border: 1px solid #e2e8f0;"></div>
+
+                <h4 style="margin: 0 0 10px; font-size: 14px; font-weight: 800; color: #0f172a;">
+                    <i class="fas fa-list-check" style="color: #7e22ce;"></i> AI Optimization Suggestions (Review & Approve)
+                </h4>
+
+                <div id="curation-suggestions-list">
+                    <!-- Dynamic Suggestion Cards with Accept/Reject -->
+                </div>
+
+                <!-- Footer Actions -->
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-outline" id="btn-discard-curation" style="font-size: 13px; padding: 8px 16px;">
+                        Keep Original
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-apply-all-curation" style="font-size: 13px; padding: 8px 20px; background-color: var(--color-duo-green);">
+                        <i class="fas fa-check-double"></i> Apply All Accepted Improvements
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 2. INDIVIDUAL SECTION AI ENHANCE MODAL                                  -->
+    <!-- ======================================================================= -->
+    <div class="ai-modal-backdrop" id="enhance-modal-backdrop">
+        <div class="ai-modal-card" style="padding: 24px; max-width: 620px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h3 style="margin: 0; font-size: 17px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-wand-magic-sparkles" style="color: #7e22ce;"></i> <span id="enhance-modal-title">AI Section Enhance</span>
+                </h3>
+                <button type="button" id="btn-close-enhance-modal" style="background: none; border: none; font-size: 20px; color: #94a3b8; cursor: pointer;">&times;</button>
+            </div>
+
+            <div id="enhance-modal-loading" style="text-align: center; padding: 30px 0;">
+                <i class="fas fa-circle-notch fa-spin fa-2x" style="color: #7e22ce; margin-bottom: 10px;"></i>
+                <div style="font-size: 13.5px; font-weight: 700; color: #475569;">Rewriting with Gemini AI ATS Optimization...</div>
+                <div style="font-size: 12px; color: #94a3b8; margin-top: 4px;">Preserving authentic facts, zero fabricated metrics</div>
+            </div>
+
+            <div id="enhance-modal-content" style="display: none;">
+                <div style="margin-bottom: 12px;">
+                    <span style="font-size: 11.5px; font-weight: 800; color: #64748b; text-transform: uppercase;">Original Text</span>
+                    <div id="enhance-original-box" class="diff-box original"></div>
+                </div>
+
+                <div style="margin-bottom: 14px;">
+                    <span style="font-size: 11.5px; font-weight: 800; color: #15803d; text-transform: uppercase;">✨ AI-Enhanced ATS Version</span>
+                    <div id="enhance-improved-box" class="diff-box improved"></div>
+                </div>
+
+                <div id="enhance-improvements-list" style="font-size: 12px; color: #475569; margin-bottom: 16px;"></div>
+
+                <div style="display: flex; gap: 8px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-outline" id="btn-regenerate-enhance" style="font-size: 12.5px; padding: 6px 14px;">
+                        <i class="fas fa-arrows-rotate"></i> Regenerate
+                    </button>
+                    <button type="button" class="btn btn-outline" id="btn-cancel-enhance" style="font-size: 12.5px; padding: 6px 14px;">
+                        Discard
+                    </button>
+                    <button type="button" class="btn btn-primary" id="btn-accept-enhance" style="font-size: 12.5px; padding: 6px 16px; background-color: var(--color-duo-green);">
+                        <i class="fas fa-check"></i> Accept & Apply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> GradeWise AI — LPU Engineering Placement & Career Ecosystem. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="resume.js?v=20261126-v8"></script>
+</body>
+</html>

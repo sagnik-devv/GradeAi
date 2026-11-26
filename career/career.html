@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career & Placement Ecosystem | GradeWise AI</title>
+    <link rel="icon" type="image/png" href="../logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../style.css?v=7">
+    <link rel="stylesheet" href="../copilot.css?v=20261126-v4">
+    <link rel="stylesheet" href="career.css?v=20261126-v2">
+</head>
+<body class="light-mode">
+
+    <!-- Global Header -->
+    <header class="lpu-header">
+        <div class="header-container">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="../index.html" class="logo-area">
+                    <img src="../logo.png" alt="Logo" class="main-logo">
+                    <div class="title-area">
+                        <h1>GradeWise AI</h1>
+                        <p>Career & Placement Ecosystem</p>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="header-nav">
+                <a href="../index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="../sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="../sem2.html" class="nav-link"><i class="fas fa-calculator"></i> 2nd Sem</a>
+                <a href="../sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="../sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="../copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">PRO</span>
+                </a>
+                <a href="../timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Career Sub-Navigation Bar -->
+    <div class="career-subnav-bar">
+        <div class="career-subnav-container">
+            <div class="career-subnav-links">
+                <a href="career.html" class="career-nav-item active">
+                    <i class="fas fa-compass"></i> Overview
+                </a>
+                <a href="jobs.html" class="career-nav-item">
+                    <i class="fas fa-search-dollar"></i> Find Jobs & Internships
+                </a>
+                <a href="resume.html" class="career-nav-item">
+                    <i class="fas fa-file-invoice"></i> AI Resume Builder
+                </a>
+                <a href="eligibility.html" class="career-nav-item">
+                    <i class="fas fa-clipboard-check"></i> Eligibility Checker
+                </a>
+                <a href="applications.html" class="career-nav-item">
+                    <i class="fas fa-layer-group"></i> Applications Tracker
+                </a>
+            </div>
+            <div class="career-subnav-actions">
+                <a href="../copilot.html" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; min-height: 32px;">
+                    <i class="fas fa-arrow-left"></i> Back to Academic Copilot
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container with Consistent Left & Right Margins -->
+    <main class="career-main-container">
+
+        <!-- ================================================================= -->
+        <!-- 1. PLACEMENT OVERVIEW AND ELIGIBILITY SUMMARY                      -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-placement-overview">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-chart-pie" style="color: var(--career-primary);"></i>
+                        Placement Overview & Eligibility Summary
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Campus drive statistics, student recruitment pipeline metrics, and verified qualification benchmarks.
+                    </p>
+                </div>
+                <a href="eligibility.html" class="career-section-link">
+                    Check Eligibility Benchmarks <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Overview Statistics Cards Grid -->
+            <div class="placement-overview-stats">
+                <div class="copilot-stat-card">
+                    <div class="stat-icon-wrapper green">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div>
+                        <span class="stat-info-title">Jobs Available</span>
+                        <span class="stat-info-value" id="stat-jobs-count">27</span>
+                        <span class="stat-info-sub" style="color: var(--color-duo-green); font-weight: 700;">Verified Campus Drives</span>
+                    </div>
+                </div>
+
+                <div class="copilot-stat-card">
+                    <div class="stat-icon-wrapper blue">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <div>
+                        <span class="stat-info-title">Applications Submitted</span>
+                        <span class="stat-info-value" id="stat-apps-count">0</span>
+                        <span class="stat-info-sub">Active in Pipeline</span>
+                    </div>
+                </div>
+
+                <div class="copilot-stat-card">
+                    <div class="stat-icon-wrapper purple">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <span class="stat-info-title">Interviews Scheduled</span>
+                        <span class="stat-info-value" id="stat-interviews-count">0</span>
+                        <span class="stat-info-sub" style="color: #7e22ce; font-weight: 700;">Upcoming Rounds</span>
+                    </div>
+                </div>
+
+                <div class="copilot-stat-card">
+                    <div class="stat-icon-wrapper yellow">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <span class="stat-info-title">Shortlisted & Offers</span>
+                        <span class="stat-info-value" id="stat-shortlist-count">0</span>
+                        <span class="stat-info-sub" style="color: #b45309; font-weight: 700;">Recruiter Selections</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campus Placement Eligibility Summary Card -->
+            <div class="eligibility-summary-card">
+                <div class="eligibility-summary-info">
+                    <div class="eligibility-shield-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="eligibility-summary-text">
+                        <h4>Campus Placement Standing: Tier-1 Eligible</h4>
+                        <p>Your academic profile currently clears minimum cutoff benchmarks for 9 out of 11 registered campus recruiters.</p>
+                    </div>
+                </div>
+                <div class="eligibility-metrics-pills">
+                    <span class="eligibility-pill success">
+                        <i class="fas fa-check-circle"></i> CGPA: 7.06 (Cutoff ≥ 6.5)
+                    </span>
+                    <span class="eligibility-pill success">
+                        <i class="fas fa-check-circle"></i> 0 Active Backlogs
+                    </span>
+                    <span class="eligibility-pill accent">
+                        <i class="fas fa-award"></i> Eligible for 82% Drives
+                    </span>
+                    <a href="eligibility.html" class="btn btn-outline" style="font-size: 12px; padding: 6px 14px; min-height: 32px;">
+                        View Cutoffs <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4 Career Module Navigation Cards -->
+            <div class="career-modules-grid">
+                <a href="jobs.html" class="career-module-card">
+                    <div>
+                        <div class="module-card-icon green">
+                            <i class="fas fa-search-dollar"></i>
+                        </div>
+                        <h3>Job & Internship Finder</h3>
+                        <p>Explore real, verified campus opportunities from Google, Microsoft, Amazon, Adobe, and top startups with pre-screened eligibility.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span>Browse 27+ Openings</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="resume.html" class="career-module-card">
+                    <div>
+                        <div class="module-card-icon blue">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <h3>AI Resume Builder</h3>
+                        <p>Build ATS-friendly resumes across 3 professional templates, export to PDF, and run Google Gemini AI analysis for keyword optimization.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span>Build or Audit Resume</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="eligibility.html" class="career-module-card">
+                    <div>
+                        <div class="module-card-icon purple">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3>Eligibility Checker</h3>
+                        <p>Automatically compares your live CGPA and backlog records against verified cutoff benchmarks of 11+ Tier-1 recruiting employers.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span>Check Drive Eligibility</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <a href="applications.html" class="career-module-card">
+                    <div>
+                        <div class="module-card-icon amber">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <h3>Applications Tracker</h3>
+                        <p>Manage your recruitment pipeline across 9 distinct stages (Applied, Assessment, Interview, Offer) with deadlines and recruiter contacts.</p>
+                    </div>
+                    <div class="module-card-footer">
+                        <span>View Application Pipeline</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. STUDENT PROFILE AND PLACEMENT READINESS                         -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-student-profile">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-user-graduate" style="color: var(--career-blue);"></i>
+                        Student Profile & Placement Readiness
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Academic standing, career role alignment, verified credentials, and comprehensive readiness score.
+                    </p>
+                </div>
+            </div>
+
+            <div class="student-readiness-grid">
+                <!-- Left: Academic & Career Profile Card -->
+                <div class="student-profile-card">
+                    <div>
+                        <span class="hero-badge" style="background: #e0f2fe; color: #0369a1; border: 1.5px solid #bae6fd;">
+                            <i class="fas fa-university"></i> University Placement Intelligence
+                        </span>
+                        <h2 id="hero-student-greeting">Welcome back, Sagnik!</h2>
+                        <p>
+                            Your unified campus career command center. Directly connected to your verified academic records, target CGPA forecasting, domain credentials, and Tier-1 employer eligibility requirements.
+                        </p>
+                    </div>
+
+                    <div class="career-hero-badges">
+                        <span class="career-pill-badge green" id="hero-target-role">
+                            <i class="fas fa-briefcase"></i> Cloud & DevOps Engineer
+                        </span>
+                        <span class="career-pill-badge purple" id="hero-student-cgpa">
+                            <i class="fas fa-award"></i> Current CGPA: 7.06
+                        </span>
+                        <span class="career-pill-badge" id="hero-student-program">
+                            <i class="fas fa-graduation-cap"></i> B.Tech (CSE - AI and ML)
+                        </span>
+                        <span class="career-pill-badge" id="hero-grad-year">
+                            <i class="fas fa-calendar-check"></i> Class of 2026
+                        </span>
+                    </div>
+
+                    <div style="border-top: 1.5px solid #f1f5f9; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span style="font-size: 12px; color: #64748b; font-weight: 700;">
+                            <i class="fas fa-code-branch" style="color: var(--career-primary);"></i> Verified Core Stack: Docker, Kubernetes, Linux, AWS, CI/CD, Python
+                        </span>
+                        <a href="resume.html" class="btn btn-outline" style="font-size: 12px; padding: 5px 12px; min-height: 30px;">
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Circular Readiness Meter Box -->
+                <div class="readiness-meter-box">
+                    <div class="readiness-circular-wrap">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="50" stroke="#f1f5f9" stroke-width="10" fill="transparent"></circle>
+                            <circle id="readiness-svg-circle" cx="60" cy="60" r="50" stroke="var(--career-primary)" stroke-width="10" fill="transparent"
+                                    stroke-dasharray="314" stroke-dashoffset="80" stroke-linecap="round" style="transition: stroke-dashoffset 1s ease;"></circle>
+                        </svg>
+                        <div class="readiness-center-value">
+                            <span id="readiness-score-num">74</span>
+                        </div>
+                    </div>
+                    <div class="readiness-sublabel">Placement Readiness Score</div>
+                    <div class="readiness-band-pill" id="readiness-band-text">Good Candidate Profile</div>
+
+                    <div class="readiness-factor-bars">
+                        <div class="readiness-factor-item">
+                            <span class="readiness-factor-name">Academic Standing (CGPA)</span>
+                            <span class="readiness-factor-status" style="color: #15803d;"><i class="fas fa-check"></i> High (7.06)</span>
+                        </div>
+                        <div class="readiness-factor-item">
+                            <span class="readiness-factor-name">Resume Completeness</span>
+                            <span class="readiness-factor-status" style="color: #0284c7;"><i class="fas fa-check"></i> ATS 72/100</span>
+                        </div>
+                        <div class="readiness-factor-item">
+                            <span class="readiness-factor-name">Backlog Records</span>
+                            <span class="readiness-factor-status" style="color: #15803d;"><i class="fas fa-check"></i> 0 Backlogs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 3. JOB AND INTERNSHIP OPPORTUNITIES                                -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-jobs-opportunities">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-search-dollar" style="color: var(--career-primary);"></i>
+                        Job & Internship Opportunities
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Recommended campus recruitment drives matched to your Cloud & DevOps track and verified eligibility.
+                    </p>
+                </div>
+                <a href="jobs.html" class="career-section-link">
+                    View All 27+ Openings <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="career-panel">
+                <div class="career-panel-header">
+                    <h3><i class="fas fa-wand-magic-sparkles" style="color: var(--career-primary);"></i> Top Recommended Campus Drives</h3>
+                    <a href="jobs.html" style="font-size: 13px; font-weight: 800; color: var(--career-primary); text-decoration: none;">
+                        Filter by Role / CTC <i class="fas fa-filter"></i>
+                    </a>
+                </div>
+                <div class="career-panel-body" id="recommended-jobs-container">
+                    <!-- Populated dynamically via career.js -->
+                    <div style="text-align: center; padding: 20px; color: var(--color-silver);">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p style="margin-top: 10px;">Loading recommended openings...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 4. RESUME BUILDER AND ATS SCORE                                    -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-resume-builder">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-file-invoice" style="color: var(--career-blue);"></i>
+                        Resume Builder & ATS Score
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Applicant tracking system keyword audit, formatting compliance, and AI-driven optimization.
+                    </p>
+                </div>
+                <a href="resume.html" class="career-section-link">
+                    Open AI Resume Builder <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="resume-ats-grid">
+                <!-- Card A: Active Resume Status -->
+                <div class="career-panel" style="margin-bottom: 0;">
+                    <div class="career-panel-header">
+                        <h3><i class="fas fa-file-contract" style="color: #7e22ce;"></i> Active Primary Resume</h3>
+                        <a href="resume.html" style="font-size: 12px; font-weight: 800; color: #7e22ce; text-decoration: none;">
+                            Edit <i class="fas fa-pen"></i>
+                        </a>
+                    </div>
+                    <div class="career-panel-body" id="resume-status-container">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                            <div>
+                                <h4 id="resume-card-title" style="margin: 0; font-size: 15px; font-weight: 800;">Primary SDE / DevOps Resume</h4>
+                                <span style="font-size: 11.5px; color: #64748b;">Modern Engineering Template • Verified</span>
+                            </div>
+                            <span class="badge" style="background: #f3e8ff; color: #7e22ce; font-weight: 800; font-size: 12px; padding: 4px 10px; border-radius: 999px;" id="resume-ats-badge">
+                                ATS 72/100
+                            </span>
+                        </div>
+                        <p style="font-size: 13px; color: var(--color-graphite, #64748b); margin-bottom: 16px; line-height: 1.5;">
+                            Pre-populated with your verified academic records, coursework, and high-credit engineering projects.
+                        </p>
+                        <a href="resume.html" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 13px;">
+                            <i class="fas fa-wand-magic-sparkles"></i> Run AI ATS Analysis
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card B: ATS Keyword & Optimization Checklist -->
+                <div class="career-panel" style="margin-bottom: 0;">
+                    <div class="career-panel-header">
+                        <h3><i class="fas fa-check-double" style="color: var(--career-primary);"></i> ATS Optimization Status</h3>
+                        <span class="badge" style="background: #dcfce7; color: #15803d; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px;">
+                            Ready for PDF Export
+                        </span>
+                    </div>
+                    <div class="career-panel-body">
+                        <ul class="resume-checklist">
+                            <li class="resume-checklist-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Verified Coursework: CSE205, INT335, and CSE320 properly integrated</span>
+                            </li>
+                            <li class="resume-checklist-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Action Verbs & Impact: Quantifiable project bullet points present</span>
+                            </li>
+                            <li class="resume-checklist-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Single-Column Standard: Guaranteed parseable by Workday, Taleo, and Greenhouse</span>
+                            </li>
+                        </ul>
+                        <div style="display: flex; gap: 10px; margin-top: 14px;">
+                            <a href="resume.html" class="btn btn-outline" style="flex: 1; justify-content: center; font-size: 12.5px;">
+                                <i class="fas fa-file-pdf"></i> Download PDF
+                            </a>
+                            <a href="resume.html" class="btn btn-secondary" style="flex: 1; justify-content: center; font-size: 12.5px;">
+                                <i class="fas fa-sync-alt"></i> Match with JD
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 5. COMPANY ELIGIBILITY AND REQUIREMENTS                            -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-company-eligibility">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-clipboard-check" style="color: var(--career-accent);"></i>
+                        Company Eligibility & Requirements
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Cutoff benchmarks and recruitment requirements across verified Tier-1 campus hiring partners.
+                    </p>
+                </div>
+                <a href="eligibility.html" class="career-section-link">
+                    Check All 11+ Recruiters <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <!-- Top Recruiter Benchmarks 4-Card Grid -->
+            <div class="company-eligibility-grid">
+                <!-- Amazon -->
+                <div class="company-req-card">
+                    <div class="company-req-header">
+                        <div class="company-avatar-box">
+                            <img src="https://ui-avatars.com/api/?name=Amazon&background=FF9900&color=fff&bold=true" alt="Amazon">
+                        </div>
+                        <div class="company-req-title">
+                            <h4>Amazon</h4>
+                            <span>SDE & Cloud Support</span>
+                        </div>
+                    </div>
+                    <div class="company-criteria-list">
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Min CGPA:</span>
+                            <span class="company-criteria-val">7.00</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Max Backlogs:</span>
+                            <span class="company-criteria-val">0</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Branch:</span>
+                            <span class="company-criteria-val">CSE / IT</span>
+                        </div>
+                    </div>
+                    <span class="company-elig-pill eligible">
+                        <i class="fas fa-check-circle"></i> Eligible (7.06 ≥ 7.00)
+                    </span>
+                </div>
+
+                <!-- Deloitte -->
+                <div class="company-req-card">
+                    <div class="company-req-header">
+                        <div class="company-avatar-box">
+                            <img src="https://ui-avatars.com/api/?name=Deloitte&background=86BC25&color=fff&bold=true" alt="Deloitte">
+                        </div>
+                        <div class="company-req-title">
+                            <h4>Deloitte</h4>
+                            <span>Analyst / Consultant</span>
+                        </div>
+                    </div>
+                    <div class="company-criteria-list">
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Min CGPA:</span>
+                            <span class="company-criteria-val">6.50</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Max Backlogs:</span>
+                            <span class="company-criteria-val">0</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Branch:</span>
+                            <span class="company-criteria-val">All Engineering</span>
+                        </div>
+                    </div>
+                    <span class="company-elig-pill eligible">
+                        <i class="fas fa-check-circle"></i> Eligible (7.06 ≥ 6.50)
+                    </span>
+                </div>
+
+                <!-- Microsoft -->
+                <div class="company-req-card">
+                    <div class="company-req-header">
+                        <div class="company-avatar-box">
+                            <img src="https://ui-avatars.com/api/?name=Microsoft&background=00A4EF&color=fff&bold=true" alt="Microsoft">
+                        </div>
+                        <div class="company-req-title">
+                            <h4>Microsoft</h4>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                    <div class="company-criteria-list">
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Min CGPA:</span>
+                            <span class="company-criteria-val">7.50</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Max Backlogs:</span>
+                            <span class="company-criteria-val">0</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Branch:</span>
+                            <span class="company-criteria-val">CSE / ECE</span>
+                        </div>
+                    </div>
+                    <span class="company-elig-pill target">
+                        <i class="fas fa-bullseye"></i> Target (+0.44 CGPA needed)
+                    </span>
+                </div>
+
+                <!-- TCS Digital -->
+                <div class="company-req-card">
+                    <div class="company-req-header">
+                        <div class="company-avatar-box">
+                            <img src="https://ui-avatars.com/api/?name=TCS&background=1E293B&color=fff&bold=true" alt="TCS Digital">
+                        </div>
+                        <div class="company-req-title">
+                            <h4>TCS Digital</h4>
+                            <span>Digital Developer / AI</span>
+                        </div>
+                    </div>
+                    <div class="company-criteria-list">
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Min CGPA:</span>
+                            <span class="company-criteria-val">7.00</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Max Backlogs:</span>
+                            <span class="company-criteria-val">0</span>
+                        </div>
+                        <div class="company-criteria-item">
+                            <span class="company-criteria-label">Branch:</span>
+                            <span class="company-criteria-val">B.Tech All</span>
+                        </div>
+                    </div>
+                    <span class="company-elig-pill eligible">
+                        <i class="fas fa-check-circle"></i> Eligible (7.06 ≥ 7.00)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Full Eligibility CTA -->
+            <div style="text-align: center; margin-top: 4px;">
+                <a href="eligibility.html" class="btn btn-outline" style="padding: 10px 24px; font-size: 13px;">
+                    <i class="fas fa-clipboard-list"></i> View All Company Requirements & Selection Processes
+                </a>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 6. APPLICATION TRACKING AND INTERVIEW PREPARATION                  -->
+        <!-- ================================================================= -->
+        <section class="career-section" id="section-application-tracking">
+            <div class="career-section-header">
+                <div class="career-section-title-wrap">
+                    <h2 class="career-section-title">
+                        <i class="fas fa-layer-group" style="color: var(--career-amber);"></i>
+                        Application Tracking & Interview Preparation
+                    </h2>
+                    <p class="career-section-subtitle">
+                        Monitor active recruitment stages, upcoming deadlines, and personalized AI interview preparation.
+                    </p>
+                </div>
+                <a href="applications.html" class="career-section-link">
+                    Manage Pipeline Board <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="app-tracking-grid">
+                <!-- Left Column: Recent Applications & Upcoming Deadlines -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <!-- Recent Applications Activity -->
+                    <div class="career-panel" style="margin-bottom: 0;">
+                        <div class="career-panel-header">
+                            <h3><i class="fas fa-history" style="color: var(--color-sky-blue, #1cb0f6);"></i> Recent Application Activity</h3>
+                            <a href="applications.html" style="font-size: 12.5px; font-weight: 800; color: var(--color-sky-blue, #1cb0f6); text-decoration: none;">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="career-panel-body" id="recent-apps-container">
+                            <!-- Populated dynamically via career.js -->
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Deadlines -->
+                    <div class="career-panel" style="margin-bottom: 0;">
+                        <div class="career-panel-header">
+                            <h3><i class="fas fa-clock" style="color: #d97706;"></i> Upcoming Application Deadlines</h3>
+                        </div>
+                        <div class="career-panel-body" id="upcoming-deadlines-container">
+                            <!-- Populated dynamically via career.js -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: AI Career Roadmap & Interview Prep Toolkit -->
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    
+                    <!-- Personalized Career Roadmap Recommendations -->
+                    <div class="career-panel" style="margin-bottom: 0;">
+                        <div class="career-panel-header">
+                            <h3><i class="fas fa-lightbulb" style="color: #eab308;"></i> AI Career Roadmap & Action Items</h3>
+                        </div>
+                        <div class="career-panel-body" id="career-recs-container">
+                            <!-- Populated dynamically via career.js -->
+                        </div>
+                    </div>
+
+                    <!-- Interview Preparation Toolkit -->
+                    <div class="career-panel" style="margin-bottom: 0;">
+                        <div class="career-panel-header">
+                            <h3><i class="fas fa-chalkboard-teacher" style="color: #7e22ce;"></i> Technical Interview Readiness</h3>
+                        </div>
+                        <div class="career-panel-body">
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 12px;">
+                                    <span style="font-size: 12.5px; font-weight: 700; color: #334155;">
+                                        <i class="fas fa-code" style="color: var(--career-primary); margin-right: 6px;"></i> DSA & Algorithms Revision (CSE205)
+                                    </span>
+                                    <a href="../timetable.html" class="btn btn-outline" style="font-size: 11px; padding: 4px 10px; min-height: 28px;">Schedule</a>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 12px;">
+                                    <span style="font-size: 12.5px; font-weight: 700; color: #334155;">
+                                        <i class="fas fa-cloud" style="color: #0284c7; margin-right: 6px;"></i> Cloud & System Design Practice
+                                    </span>
+                                    <a href="../timetable.html" class="btn btn-outline" style="font-size: 11px; padding: 4px 10px; min-height: 28px;">Schedule</a>
+                                </div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #f8fafc; border-radius: 12px;">
+                                    <span style="font-size: 12.5px; font-weight: 700; color: #334155;">
+                                        <i class="fas fa-robot" style="color: #7e22ce; margin-right: 6px;"></i> Academic Copilot AI Mock Q&A
+                                    </span>
+                                    <a href="../copilot.html" class="btn btn-purple" style="font-size: 11px; padding: 4px 10px; min-height: 28px;">Ask AI</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="current-year"></span> GradeWise AI — LPU Engineering Placement & Career Ecosystem. All rights reserved.</p>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="assets/company-logos.js"></script>
+    <script src="career.js?v=20261126-v3"></script>
+</body>
+</html>

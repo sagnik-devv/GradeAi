@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LPU Semester CGPA Calculator</title>
+    <title>GradeWise AI</title>
     <link rel="icon" type="image/png" href="logo.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="copilot.css?v=1">
 </head>
 <body class="light-mode">
     
@@ -24,11 +25,26 @@
                         <img src="logo.png" alt="Logo" class="main-logo">
                     </a>
                     <div class="title-area">
-                        <h1>CGPA Calculator</h1>
+                        <h1>GradeWise AI</h1>
                         <p>Made by Sagnik Chakraborty</p>
                     </div>
                 </div>
             </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="sem1.html" class="nav-link"><i class="fas fa-calculator"></i> 1st Sem</a>
+                <a href="sem3.html" class="nav-link"><i class="fas fa-calculator"></i> 3rd Sem</a>
+                <a href="sem4.html" class="nav-link"><i class="fas fa-calculator"></i> 4th Sem</a>
+                <a href="copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">NEW</span>
+                </a>
+                <a href="timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career/career.html" class="nav-link nav-pill-career">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
         </div>
     </header>
 
@@ -75,7 +91,10 @@
             <!-- Summary Sidebar -->
             <div class="summary-column">
                 <div class="summary-card sticky" id="summary-card">
-                    <h3><i class="fas fa-chart-pie"></i> Academic Summary</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <h3 style="margin: 0;"><i class="fas fa-chart-pie"></i> Academic Summary</h3>
+                        <span id="cloud-sync-status" style="font-size: 11px; font-weight: 700; color: var(--color-silver); display: inline-flex; align-items: center; gap: 4px;"><i class="fas fa-cloud-arrow-up"></i> Cloud Synced</span>
+                    </div>
                     
                     <div class="summary-stats">
                         <div class="stat-box">
@@ -118,6 +137,7 @@
 
                     <div class="desktop-actions">
                         <button id="export-pdf-btn" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; justify-content: center;"><i class="fas fa-file-pdf"></i> Export Academic Report</button>
+                        <a href="copilot.html" class="btn btn-purple" style="width: 100%; margin-top: 0.75rem; justify-content: center; text-decoration: none;"><i class="fas fa-robot"></i> Open AI Study Copilot</a>
                     </div>
 
                 </div>
@@ -155,7 +175,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; <span id="current-year"></span> LPU Semester CGPA Calculator. Designed with <i class="fas fa-heart"></i> for students.</p>
+        <p>&copy; <span id="current-year"></span> GradeWise AI. Designed with <i class="fas fa-heart"></i> for students.</p>
     </footer>
 
     <!-- Page Loader Overlay -->

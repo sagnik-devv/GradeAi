@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="corpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="100" height="100" rx="22" fill="url(#corpGrad)" />
+  <!-- Modern Building Silhouettes -->
+  <rect x="22" y="32" width="24" height="48" rx="2" fill="#ffffff" opacity="0.95" />
+  <rect x="50" y="22" width="28" height="58" rx="2" fill="#ffffff" />
+  <!-- Windows -->
+  <rect x="27" y="38" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="36" y="38" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="27" y="48" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="36" y="48" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="27" y="58" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="36" y="58" width="5" height="5" rx="1" fill="#0284c7" />
+  <rect x="56" y="28" width="6" height="6" rx="1" fill="#0369a1" />
+  <rect x="66" y="28" width="6" height="6" rx="1" fill="#0369a1" />
+  <rect x="56" y="40" width="6" height="6" rx="1" fill="#0369a1" />
+  <rect x="66" y="40" width="6" height="6" rx="1" fill="#0369a1" />
+  <rect x="56" y="52" width="6" height="6" rx="1" fill="#0369a1" />
+  <rect x="66" y="52" width="6" height="6" rx="1" fill="#0369a1" />
+</svg>

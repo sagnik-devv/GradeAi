@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LPU Semester CGPA Calculator</title>
+    <title>GradeWise AI</title>
     <link rel="icon" type="image/png" href="logo.png">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="copilot.css?v=1">
 </head>
 <body class="light-mode">
     
@@ -22,10 +23,21 @@
                     <img src="logo.png" alt="Logo" class="main-logo">
                 </a>
                 <div class="title-area">
-                    <h1>CGPA Calculator</h1>
-                    <p>Made by Sagnik Chakraborty</p>
+                    <h1>GradeWise AI</h1>
                 </div>
             </div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link active"><i class="fas fa-home"></i> Semesters</a>
+                <a href="copilot.html" class="nav-link nav-pill-copilot">
+                    <i class="fas fa-robot"></i> AI Copilot <span class="nav-badge">NEW</span>
+                </a>
+                <a href="timetable.html" class="nav-link nav-pill-timetable">
+                    <i class="fas fa-calendar-alt"></i> Timetable
+                </a>
+                <a href="career/career.html" class="nav-link nav-pill-career">
+                    <i class="fas fa-briefcase"></i> Career Hub
+                </a>
+            </nav>
         </div>
     </header>
 
@@ -33,31 +45,63 @@
     <section class="hero">
         <div class="hero-content">
             <span class="hero-badge">Academic Dashboard</span>
-            <h2>LPU CGPA Calculator</h2>
+            <h2>GradeWise AI</h2>
             <p>Select your semester to track your marks and estimate your SGPA with real-time analytics.</p>
         </div>
     </section>
 
     
     <main class="home-container">
-        <div class="semesters-grid">
-            <div class="sem-card disabled">
-                <h3>1st Semester</h3>
-                <span class="badge">Coming Soon</span>
+        
+        <!-- Career & Placement Ecosystem Promo Card -->
+        <div class="copilot-promo-banner" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); margin-bottom: 24px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);">
+            <div class="copilot-promo-badge" style="background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.4);">
+                <i class="fas fa-briefcase"></i> NEW CAREER ECOSYSTEM
             </div>
+            <div class="copilot-promo-content">
+                <h3 style="color: #fff;">Career & Placement Command Center</h3>
+                <p style="color: rgba(255, 255, 255, 0.9);">Verified campus job openings, AI Resume Studio with ATS scoring, Tier-1 company eligibility checks (Amazon, Google, Deloitte), and application pipeline tracker directly synced with your live CGPA.</p>
+                <a href="career/career.html" class="btn btn-primary" style="width: fit-content; text-decoration: none; background: #58cc02; border-color: #46a302;">
+                    <i class="fas fa-briefcase"></i> Launch Career Hub
+                </a>
+            </div>
+        </div>
+
+        <!-- AI Academic Copilot Promo Card -->
+        <div class="copilot-promo-banner">
+            <div class="copilot-promo-badge">
+                <i class="fas fa-sparkles"></i> NEW AI FEATURE
+            </div>
+            <div class="copilot-promo-content">
+                <h3>AI Academic Copilot & Smart Study Planner</h3>
+                <p>Personalized daily study schedules, target CGPA forecasting, adaptive rescheduling when sessions are missed, and 24/7 AI academic guidance for your courses.</p>
+                <a href="copilot.html" class="btn btn-purple" style="width: fit-content; text-decoration: none;">
+                    <i class="fas fa-robot"></i> Launch AI Academic Copilot
+                </a>
+            </div>
+        </div>
+
+        <div class="semesters-grid">
+            <a href="sem1.html" id="sem1-link" class="sem-card active-sem">
+                <h3>1st Semester</h3>
+                <span class="badge success">Available</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
             <a href="sem2.html" id="sem2-link" class="sem-card active-sem">
                 <h3>2nd Semester</h3>
                 <span class="badge success">Available</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
-            <div class="sem-card disabled">
+            <a href="sem3.html" id="sem3-link" class="sem-card active-sem">
                 <h3>3rd Semester</h3>
-                <span class="badge">Coming Soon</span>
-            </div>
-            <div class="sem-card disabled">
+                <span class="badge success">Available</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="sem4.html" id="sem4-link" class="sem-card active-sem">
                 <h3>4th Semester</h3>
-                <span class="badge">Coming Soon</span>
-            </div>
+                <span class="badge success">Available</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
             <div class="sem-card disabled">
                 <h3>5th Semester</h3>
                 <span class="badge">Coming Soon</span>
@@ -107,7 +151,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; <span id="current-year"></span> LPU Semester CGPA Calculator. Designed with <i class="fas fa-heart"></i> for students.</p>
+        <p>&copy; <span id="current-year"></span> GradeWise AI. Designed with <i class="fas fa-heart"></i> for students.</p>
     </footer>
 
     <!-- Page Loader Overlay -->

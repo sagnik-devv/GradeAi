@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" width="100%" height="100%">
+  <g transform="translate(10, 15)">
+    <!-- Atlassian Iconic Dual Sails -->
+    <path d="M28 4 C32 16, 42 34, 52 46 C40 46, 22 46, 12 46 C16 38, 22 22, 28 4 Z" fill="#0052CC" />
+    <path d="M26 18 C28 26, 32 38, 38 46 C28 46, 16 46, 8 46 C14 40, 20 28, 26 18 Z" fill="#2684FF" opacity="0.8" />
+    <text x="64" y="38" font-family="'Nunito Sans', Arial, sans-serif" font-size="38" font-weight="800" fill="#172B4D" letter-spacing="0.5">ATLASSIAN</text>
+  </g>
+</svg>
