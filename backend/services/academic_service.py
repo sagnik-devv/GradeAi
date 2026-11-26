@@ -11,8 +11,8 @@ class AcademicService:
         student = Student.query.first()
         if not student:
             student = Student(
-                name="Sagnik Chakraborty",
-                email="sagnik@gradewise.ai",
+                name="GradeWise Student",
+                email="student@gradewise.ai",
                 program="B.Tech (CSE - AI and ML)",
                 admission_year=2025,
                 current_cgpa=0.0,

@@ -741,7 +741,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 doc.line(14, 282, 196, 282);
                 doc.setTextColor(148, 163, 184);
                 doc.setFontSize(8);
-                doc.text("GradeWise AI • Academic Progression Audit • Made by Sagnik Chakraborty", 14, 287);
+                doc.text("GradeWise AI • Academic Progression Audit", 14, 287);
 
                 doc.save(`GradeWise_Semester_3_Report_${trackToggle && trackToggle.checked ? "Core" : "AIML"}.pdf`);
 
