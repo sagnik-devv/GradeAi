@@ -185,6 +185,7 @@ Return strictly a JSON object with this exact structure:
         """
         role = target_role or resume_data.get("target_role") or "Software Engineer"
         jd = job_description or ""
+        jd_block = f"TARGET JOB DESCRIPTION:\n{jd}" if jd else ""
 
         prompt = f"""
 TASK: Perform an automated ATS Compatibility and Keyword Overlap analysis on this resume.
@@ -194,7 +195,7 @@ Job Description Provided: {"YES" if jd else "NO (Evaluate against industry stand
 RESUME DETAILS:
 {json.dumps(resume_data)}
 
-{f"TARGET JOB DESCRIPTION:\n{jd}" if jd else ""}
+{jd_block}
 
 Return strictly a JSON object:
 {{
