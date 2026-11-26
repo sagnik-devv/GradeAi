@@ -5,4 +5,4 @@ nixPkgs = ["python311", "gcc"]
 cmds = ["pip install -r backend/requirements.txt"]
 
 [start]
-cmd = "python -m backend.app"
+cmd = "python3 -m backend.app"

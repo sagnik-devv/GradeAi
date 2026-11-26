@@ -1,1 +1,1 @@
-web: python -m backend.app
+web: python3 -m backend.app
