@@ -160,7 +160,7 @@ class GeminiService:
         Grounds responses strictly in actual database records.
         """
         system_instruction = (
-            "You are GradeWise AI, an expert, encouraging Academic Copilot and study strategist for an LPU engineering student.\n"
+            "You are GradeWise AI, an expert, encouraging Gradebudy and study strategist for an LPU engineering student.\n"
             "You have direct real-time access to the student's actual database profile, current semester coursework, historical marksheets, backlogs, selected certifications, and weekly study timetable.\n\n"
             "Capabilities & Response Rules:\n"
             "1. Ground all feedback in the provided student data. Do NOT invent fake courses or fabricated grades.\n"
@@ -212,7 +212,7 @@ Overdue / Incomplete Tasks: {academic_context.get('overdue_tasks_summary', 'None
         if conversation_history:
             turns = []
             for item in conversation_history[-8:]:
-                speaker = "Student" if item.get("role") == "user" else "Copilot AI"
+                speaker = "Student" if item.get("role") == "user" else "Gradebudy"
                 turns.append(f"{speaker}: {item.get('content', '')}")
             history_str = "\n=== RECENT CONVERSATION CONTEXT ===\n" + "\n".join(turns) + "\n"
 

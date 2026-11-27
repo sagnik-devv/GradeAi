@@ -17,7 +17,7 @@ class Config:
     SQLALCHEMY_DATABASE_URI = f"sqlite:///{os.path.join(DB_DIR, 'gradewise.db')}"
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
-    # Gemini AI Configuration (Academic Copilot & Timetable)
+    # Gemini AI Configuration (Gradebudy & Timetable)
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     GEMINI_TIMEOUT_SECONDS = int(os.getenv("GEMINI_TIMEOUT_SECONDS", "12"))

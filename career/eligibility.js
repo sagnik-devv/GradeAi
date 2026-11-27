@@ -217,7 +217,7 @@ function renderCompanyCards() {
                                 To reach ${c.min_cgpa} by Semester 4, target an SGPA of ~${(c.min_cgpa + 0.6).toFixed(2)} in Semester 3.
                             </p>
                             <a href="../copilot.html" class="gap-callout-link">
-                                Forecast in AI Copilot &rarr;
+                                Forecast in Gradebudy &rarr;
                             </a>
                         </div>
                     ` : ''}

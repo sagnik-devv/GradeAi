@@ -48,7 +48,7 @@ class RecommendationService:
                         f"Securing an A+ or O grade in 4-credit courses produces more than double the SGPA impact "
                         f"compared to 2-credit labs."
                     ),
-                    "action_label": f"Ask Copilot for {s.code} Strategy"
+                    "action_label": f"Ask Gradebudy for {s.code} Strategy"
                 })
 
         # 3. Target CGPA Roadmap & Mathematical Feasibility Check

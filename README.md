@@ -9,7 +9,7 @@
 ## Features
 
 - **SGPA & CGPA Calculators (`index.html`, `sem1.html`–`sem4.html`)** — Subject-wise credit and grade tracking across semesters with PDF report export.
-- **AI Academic Copilot (`copilot.html`)** — Powered by Google Gemini (`google-genai`) for academic guidance, SGPA forecasting (scikit-learn), and subject clustering.
+- **Gradebudy (`copilot.html`)** — Powered by Google Gemini (`google-genai`) for academic guidance, SGPA forecasting (scikit-learn), and subject clustering.
 - **Smart Weekly Study Timetable (`timetable.html`)** — Adaptive 7-day study schedule that balances active semester courses, backlog recovery, and selected certifications within daily hour caps (3h/day Mon–Fri, 6h/day Sat–Sun).
 - **Career & Placement Hub (`career/`)**
   - **Job & Internship Finder (`career/jobs.html`)** — Live job listings powered by the Jooble API.
@@ -42,7 +42,7 @@
    cp .env.example .env
    ```
    Set the required keys in `.env`:
-   - `GEMINI_API_KEY` — Gemini API key for Academic Copilot & Timetable
+   - `GEMINI_API_KEY` — Gemini API key for Gradebudy & Timetable
    - `RESUME_GEMINI_API_KEY` — Dedicated Gemini API key for the AI Resume Builder
    - `RESUME_GEMINI_MODEL` — Supported Gemini model ID (e.g. `gemini-2.0-flash-lite`)
    - `JOOBLE_API_KEY` — Jooble API key for live job search

@@ -783,7 +783,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (elChatTokensExhaustedBanner) elChatTokensExhaustedBanner.style.display = "none";
             if (elChatInput) {
                 elChatInput.disabled = false;
-                elChatInput.placeholder = "Ask Copilot about your study schedule...";
+                elChatInput.placeholder = "Ask Gradebudy about your study schedule...";
             }
             if (btnChatSend) btnChatSend.disabled = false;
         }
@@ -806,7 +806,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (btnChatReset && elChatMessages) {
         btnChatReset.addEventListener("click", async () => {
-            if (confirm("Reset conversation history and refresh Copilot tokens?")) {
+            if (confirm("Reset conversation history and refresh Gradebudy tokens?")) {
                 try {
                     const res = await apiFetch("/copilot/chat/reset", {
                         method: "POST",
@@ -819,7 +819,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <div class="chat-bubble">
                                 <p><strong>Chat reset!</strong> 👋 I'm ready to help you with your courses, backlogs, certifications, and study schedule.</p>
                             </div>
-                            <div class="chat-timestamp">Just now • Copilot AI</div>
+                            <div class="chat-timestamp">Just now • Gradebudy</div>
                         </div>
                     `;
                     showToast("Chat Cleared", "Conversation history and tokens refreshed.", "info");
@@ -887,7 +887,7 @@ document.addEventListener("DOMContentLoaded", () => {
         } catch (err) {
             const tEl = document.getElementById(typingId);
             if (tEl) tEl.remove();
-            appendChatBubble(`⚠️ ${err.message || "Failed to communicate with AI Copilot service."}`, "bot");
+            appendChatBubble(`⚠️ ${err.message || "Failed to communicate with Gradebudy service."}`, "bot");
         } finally {
             state.isChatSending = false;
             updateTokensDisplay();
@@ -901,7 +901,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const wrapper = document.createElement("div");
         wrapper.className = `chat-bubble-wrapper ${sender}`;
         const content = sender === "bot" ? parseMarkdown(text) : `<p>${escapeHtml(text)}</p>`;
-        const senderLabel = sender === "bot" ? "Copilot AI" : "You";
+        const senderLabel = sender === "bot" ? "Gradebudy" : "You";
 
         wrapper.innerHTML = `
             <div class="chat-bubble">
