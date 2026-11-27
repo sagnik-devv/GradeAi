@@ -1,0 +1,12 @@
+backend/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.db
+Dockerfile
+.dockerignore
+Procfile
+railway.json
+render.yaml

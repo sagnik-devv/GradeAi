@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://gradewise-ai-backend.onrender.com/api/:path*"
+    }
+  ]
+}

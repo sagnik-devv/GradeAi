@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: gradewise-ai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 120 backend.app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: PYTHONPATH
+        value: .
+      - key: FLASK_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: RESUME_GEMINI_API_KEY
+        sync: false
+      - key: RESUME_GEMINI_MODEL
+        value: gemini-2.0-flash-lite
+      - key: JOOBLE_API_KEY
+        sync: false
