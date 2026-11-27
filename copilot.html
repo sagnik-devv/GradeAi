@@ -16,7 +16,7 @@
     
     <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css?v=6">
-    <link rel="stylesheet" href="copilot.css?v=20261126-v4">
+    <link rel="stylesheet" href="copilot.css?v=20261128-v1">
 
     <!-- jsPDF Library for Academic Report Generation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -425,16 +425,16 @@
 
     <!-- Modal: AI Academic Journey Setup & Timetable Wizard -->
     <div class="modal-overlay" id="onboarding-modal">
-        <div class="modal-card onboarding-card" style="max-width: 640px; border-radius: 20px;">
-            <div class="modal-header" style="background: linear-gradient(135deg, #fbf7ff 0%, #f3e8ff 100%);">
+        <div class="modal-card onboarding-card" style="max-width: 760px; border-radius: 22px;">
+            <div class="modal-header" style="background: linear-gradient(135deg, #fbf7ff 0%, #f3e8ff 100%); padding: 20px 28px; align-items: flex-start; gap: 16px;">
                 <div>
-                    <h3 style="margin: 0; font-size: 18px; color: var(--color-almost-black);"><i class="fas fa-wand-magic-sparkles" style="color: var(--color-grape-soda);"></i> AI Academic Journey & Timetable Setup</h3>
-                    <p style="margin: 4px 0 0 0; font-size: 12px; color: var(--color-graphite);">Select your current semester & career goal to generate your report & timetable</p>
+                    <h3 style="margin: 0; font-size: 19px; color: var(--color-almost-black); display: flex; align-items: center; gap: 8px;"><i class="fas fa-wand-magic-sparkles" style="color: var(--color-grape-soda);"></i> AI Academic Journey & Timetable Setup</h3>
+                    <p style="margin: 6px 0 0 0; font-size: 12.5px; color: var(--color-graphite);">Select your current semester & career goal to generate your report & timetable</p>
                 </div>
-                <button class="modal-close-btn" id="close-onboarding-modal">&times;</button>
+                <button class="modal-close-btn" id="close-onboarding-modal" aria-label="Close modal">&times;</button>
             </div>
             
-            <div class="modal-body" style="padding: 20px; max-height: 70vh; overflow-y: auto;">
+            <div class="modal-body" style="padding: 24px 28px; max-height: 74vh; overflow-y: auto;">
                 <!-- Step 1: Current Semester Selection -->
                 <div class="wizard-step" id="wizard-step-1">
                     <h4 style="margin: 0 0 8px 0; font-size: 15px;"><span class="step-num">1</span> What is your current semester?</h4>
@@ -517,7 +517,7 @@
                 </div>
             </div>
 
-            <div class="modal-footer" style="padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; background: #fafafa; border-top: 1.5px solid #f1f5f9;">
+            <div class="modal-footer" style="padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #fafafa; border-top: 1.5px solid #f1f5f9;">
                 <button type="button" id="wizard-download-pdf-btn" class="btn btn-outline" style="padding: 10px 16px; font-size: 13px;">
                     <i class="fas fa-file-pdf" style="color: #ef4444;"></i> Generate PDF Report
                 </button>

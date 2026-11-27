@@ -1694,25 +1694,53 @@
     color: var(--color-silver);
 }
 
+.onboarding-card .wizard-step + .wizard-step {
+    margin-top: 22px !important;
+    padding-top: 20px;
+    border-top: 1.5px solid #f1f5f9;
+}
+
+.onboarding-card .modal-close-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    line-height: 1;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.onboarding-card .modal-close-btn:hover {
+    background: rgba(126, 34, 206, 0.08);
+}
+
 .career-roles-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    max-height: 220px;
-    overflow-y: auto;
-    padding-right: 4px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 640px) {
+    .career-roles-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .career-role-card {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
-    padding: 10px 14px;
+    padding: 13px 14px;
     background: #f8fafc;
     border: 2px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: 14px;
     cursor: pointer;
     transition: all 0.2s ease;
+    height: 100%;
+    box-sizing: border-box;
 }
 
 .career-role-card:hover {
@@ -1727,20 +1755,24 @@
 }
 
 .role-icon {
-    font-size: 20px;
+    font-size: 19px;
     color: var(--color-grape-soda);
-    width: 28px;
+    width: 26px;
+    margin-top: 2px;
+    flex-shrink: 0;
     text-align: center;
 }
 
 .role-title {
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 800;
     color: var(--color-almost-black);
+    margin-bottom: 2px;
 }
 
 .role-desc {
-    font-size: 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
     color: #64748b;
 }
 
