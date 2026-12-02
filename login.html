@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .gw-auth-wrap {
+            max-width: 440px;
+            margin: 56px auto;
+            padding: 0 18px;
+        }
+        .gw-auth-card {
+            background: #ffffff;
+            border: 2px solid var(--color-cloud-gray);
+            border-radius: 22px;
+            padding: 32px 28px;
+            box-shadow: 0 6px 0 var(--color-cloud-gray);
+        }
+        .gw-auth-card h2 {
+            font-family: 'Baloo 2', sans-serif;
+            margin: 0 0 6px 0;
+            font-size: 28px;
+            color: var(--color-almost-black);
+        }
+        .gw-auth-sub {
+            color: var(--color-graphite);
+            font-size: 14px;
+            margin: 0 0 22px 0;
+        }
+        .gw-field {
+            margin-bottom: 16px;
+        }
+        .gw-field label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #475569;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .gw-field input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .gw-field input:focus {
+            border-color: var(--color-duo-green);
+        }
+        .gw-error-box {
+            display: none;
+            background: #fee2e2;
+            border: 1.5px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <header class="lpu-header">
+        <div class="header-container">
+            <a href="landing.html" class="logo-area" style="text-decoration: none;">
+                <img src="logo.png" alt="GradeWise AI Logo" class="main-logo">
+                <div class="title-area">
+                    <h1>GradeWise AI</h1>
+                </div>
+            </a>
+            <nav class="header-nav">
+                <a href="landing.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="login.html" class="nav-link active"><i class="fas fa-right-to-bracket"></i> Login</a>
+                <a href="register.html" class="nav-link" style="background-color: var(--color-duo-green); color: #fff;"><i class="fas fa-user-plus"></i> Get Started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="gw-auth-wrap">
+        <div class="gw-auth-card">
+            <h2>Welcome Back</h2>
+            <p class="gw-auth-sub">Sign in to access your persistent semester records, timetable, and Gradebudy.</p>
+
+            <div class="gw-error-box" id="login-error"></div>
+
+            <form id="login-form">
+                <div class="gw-field">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="you@university.edu" autocomplete="email">
+                </div>
+                <div class="gw-field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+                <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-right-to-bracket"></i> Sign In
+                </button>
+            </form>
+
+            <p style="text-align: center; font-size: 13.5px; color: var(--color-graphite); margin: 18px 0 0 0;">
+                Don't have an account? <a href="register.html" style="color: #7e22ce; font-weight: 800;">Create one</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = window.location.protocol.startsWith("http") ? `${window.location.origin}/api` : "http://127.0.0.1:5001/api";
+        const form = document.getElementById("login-form");
+        const errBox = document.getElementById("login-error");
+        const btn = document.getElementById("login-submit-btn");
+
+        // Redirect if already signed in
+        fetch(`${API_BASE}/auth/me`, { credentials: "include" })
+            .then(r => r.json())
+            .then(d => {
+                if (d.authenticated) {
+                    const next = new URLSearchParams(window.location.search).get("next") || "index.html";
+                    window.location.replace(next);
+                }
+            }).catch(() => {});
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errBox.style.display = "none";
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing In...';
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/login`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        email: document.getElementById("login-email").value.trim(),
+                        password: document.getElementById("login-password").value,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || "Login failed.");
+                }
+                const next = new URLSearchParams(window.location.search).get("next") || "index.html";
+                window.location.href = next;
+            } catch (err) {
+                errBox.textContent = err.message;
+                errBox.style.display = "block";
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-right-to-bracket"></i> Sign In';
+            }
+        });
+    </script>
+</body>
+</html>

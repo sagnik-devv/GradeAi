@@ -1,5 +1,6 @@
 from flask import Blueprint, request, jsonify
 from datetime import datetime
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.scheduling_service import scheduling_service
 from backend.services.certification_service import certification_service
@@ -11,13 +12,17 @@ planner_bp = Blueprint("planner", __name__, url_prefix="/api/planner")
 
 @planner_bp.route("", methods=["GET"])
 def get_planner():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     data = scheduling_service.get_weekly_calendar_and_tasks(student.id)
     return jsonify({"success": True, "data": data})
 
 @planner_bp.route("/generate", methods=["POST"])
 def generate_plan():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
     use_gemini = req_data.get("use_gemini", True)
     
@@ -33,7 +38,9 @@ def generate_plan():
 
 @planner_bp.route("/selected-certifications", methods=["GET"])
 def get_selected_certifications():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     selected = scheduling_service.get_selected_certifications(student.id)
     return jsonify({
         "success": True,
@@ -43,7 +50,9 @@ def get_selected_certifications():
 
 @planner_bp.route("/certifications/select", methods=["POST"])
 def select_certification():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
     cert_id = req_data.get("cert_id")
     if not cert_id:
@@ -68,7 +77,9 @@ def select_certification():
 
 @planner_bp.route("/certifications/<string:cert_id>", methods=["DELETE"])
 def remove_selected_certification(cert_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     success, msg = scheduling_service.remove_selected_certification(student.id, cert_id)
     if not success:
         return jsonify({"success": False, "message": msg}), 404
@@ -82,7 +93,9 @@ def remove_selected_certification(cert_id):
 
 @planner_bp.route("/certifications/<string:cert_id>/progress", methods=["PATCH"])
 def update_certification_progress(cert_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
     progress_pct = req_data.get("progress_pct", 0.0)
     status = req_data.get("status")
@@ -101,7 +114,9 @@ def update_certification_progress(cert_id):
 
 @planner_bp.route("/certifications", methods=["GET"])
 def get_certifications():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     domain = request.args.get("domain", student.career_role)
     certs = certification_service.get_certifications_for_domain(domain)
     all_domains = certification_service.DOMAINS
@@ -125,7 +140,9 @@ def get_certifications():
 
 @planner_bp.route("/certifications/schedule", methods=["POST"])
 def schedule_certification():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
     cert_id = req_data.get("cert_id")
     day_name = req_data.get("day")
@@ -153,7 +170,9 @@ def schedule_certification():
 
 @planner_bp.route("/tasks", methods=["POST"])
 def add_task():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
 
     title = req_data.get("title", "").strip()
@@ -208,7 +227,9 @@ def add_task():
 
 @planner_bp.route("/tasks/<int:task_id>", methods=["PATCH"])
 def update_task(task_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     task = StudyTask.query.filter_by(id=task_id, student_id=student.id).first()
     if not task:
         return jsonify({"success": False, "message": "Task not found"}), 404
@@ -240,7 +261,9 @@ def update_task(task_id):
 
 @planner_bp.route("/tasks/<int:task_id>", methods=["DELETE"])
 def delete_task(task_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     task = StudyTask.query.filter_by(id=task_id, student_id=student.id).first()
     if not task:
         return jsonify({"success": False, "message": "Task not found"}), 404
@@ -251,7 +274,9 @@ def delete_task(task_id):
 
 @planner_bp.route("/reschedule", methods=["POST"])
 def reschedule():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     result = scheduling_service.reschedule_missed_tasks_adaptively(student.id)
     updated_planner = scheduling_service.get_weekly_calendar_and_tasks(student.id)
     

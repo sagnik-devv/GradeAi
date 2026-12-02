@@ -56,7 +56,7 @@ class EligibilityService:
         if not student:
             return {
                 "name": "Student",
-                "cgpa": 7.06,
+                "cgpa": 0.0,
                 "current_semester": 3,
                 "degree": "B.Tech",
                 "branch": "CSE",
@@ -84,9 +84,11 @@ class EligibilityService:
         career_profile = student.career_profile
         skills = career_profile.get_skills() if career_profile else ["C++", "Python", "Data Structures", "SQL"]
 
+        from backend.services.academic_service import academic_service
+        verified_cgpa = academic_service.get_student_cgpa(student.id)
         return {
             "name": student.name,
-            "cgpa": student.current_cgpa if student.current_cgpa > 0 else 7.06,
+            "cgpa": verified_cgpa,
             "current_semester": student.current_semester or 3,
             "degree": "B.Tech",
             "branch": branch,
@@ -145,10 +147,8 @@ class EligibilityService:
         eligible_branches = requirement.get_json_field("eligible_branches", ["All"])
         student_branch = student_profile["branch"]
         branch_passed = (
-            "All" in eligible_branches or
-            "All Engineering" in eligible_branches or
-            "All Engineering Disciplines" in eligible_branches or
-            any(student_branch.lower() in b.lower() for b in eligible_branches)
+            any("all" in str(b).lower() for b in eligible_branches) or
+            any(student_branch.lower() in str(b).lower() for b in eligible_branches)
         )
         if not branch_passed:
             is_eligible = False

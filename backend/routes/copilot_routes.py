@@ -2,6 +2,7 @@ import logging
 import time
 from datetime import datetime
 from flask import Blueprint, request, jsonify
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.scheduling_service import scheduling_service
 from backend.services.gemini_service import gemini_service
@@ -33,7 +34,9 @@ def get_gemini_status():
 
 @copilot_bp.route("/tokens", methods=["GET"])
 def get_tokens_status():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     today_str = datetime.utcnow().strftime("%Y-%m-%d")
 
     if student.last_query_date != today_str:
@@ -55,7 +58,9 @@ def get_tokens_status():
 @copilot_bp.route("/chat", methods=["POST"])
 def chat():
     start_time = time.time()
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() or {}
     user_message = req_data.get("message", "").strip()
 
@@ -236,7 +241,9 @@ def chat():
 @copilot_bp.route("/history/reset", methods=["POST"])
 @copilot_bp.route("/history", methods=["DELETE"])
 def clear_chat_history():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     ChatMessage.query.filter_by(student_id=student.id).delete()
     
     req_data = request.get_json(silent=True) or {}
@@ -255,7 +262,9 @@ def clear_chat_history():
 
 @copilot_bp.route("/history", methods=["GET"])
 def get_chat_history():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     messages = ChatMessage.query.filter_by(student_id=student.id).order_by(ChatMessage.created_at.asc()).all()
     return jsonify({
         "success": True,

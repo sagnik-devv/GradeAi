@@ -7,6 +7,7 @@ from backend.models.jobs import Job, SavedJob
 from backend.models.applications import JobApplication
 from backend.models.resume import Resume, ResumeAnalysis
 from backend.models.academic import SemesterRecord
+from backend.services.academic_service import academic_service
 
 class CareerService:
     @classmethod
@@ -135,7 +136,7 @@ class CareerService:
                 "email": student.email if student else "student@gradewise.ai",
                 "program": student.program if student else "B.Tech (CSE - AI and ML)",
                 "current_semester": student.current_semester if student else 3,
-                "current_cgpa": student.current_cgpa if student else 7.06
+                "current_cgpa": academic_service.get_student_cgpa(student.id) if student else 0.0
             },
             "career_profile": profile.to_dict(),
             "readiness_score": readiness_score,
@@ -163,7 +164,7 @@ class CareerService:
     @classmethod
     def generate_career_recommendations(cls, student, profile, readiness_score):
         target_role = profile.target_role or "Software Engineer"
-        cgpa = student.current_cgpa if student and student.current_cgpa else 7.06
+        cgpa = academic_service.get_student_cgpa(student.id) if student else 0.0
         recs = []
 
         if cgpa < 7.5:

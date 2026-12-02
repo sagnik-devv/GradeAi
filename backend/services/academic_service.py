@@ -1,7 +1,7 @@
 import json
 from backend.database.db import db
 from backend.models.student import Student
-from backend.models.academic import SemesterRecord, SubjectRecord
+from backend.models.academic import SemesterRecord, SubjectRecord, AcademicPerformance
 from backend.models.goals import AcademicGoal
 from backend.models.tasks import StudyTask
 
@@ -49,6 +49,9 @@ class AcademicService:
         if not student:
             return None, "Student not found"
 
+        if semester_num > (student.current_semester or 1):
+            student.current_semester = semester_num
+
         # Find or create SemesterRecord
         sem_record = SemesterRecord.query.filter_by(
             student_id=student.id,
@@ -83,9 +86,19 @@ class AcademicService:
             att_pct = float(s_data.get("attendance_percentage", 85.0))
 
             # Sum total earned marks
-            sub_total = sum(float(v) for v in components.values() if v is not None)
+            non_null_vals = [float(v) for v in components.values() if v is not None]
+            sub_total = sum(non_null_vals)
+            has_entered_marks = any(v > 0 for v in non_null_vals)
             pct = (sub_total / max_marks * 100) if max_marks > 0 else 0.0
-            grade, grade_points = cls.get_grade_points(pct)
+
+            if has_entered_marks:
+                grade, grade_points = cls.get_grade_points(pct)
+                result_status = "failed" if grade in ["F", "E"] else "passed"
+                is_backlog_flag = (grade in ["F", "E"])
+            else:
+                grade, grade_points = "--", 0.0
+                result_status = "in_progress"
+                is_backlog_flag = False
 
             sub_record = SubjectRecord(
                 semester_id=sem_record.id,
@@ -97,14 +110,17 @@ class AcademicService:
                 max_marks=max_marks,
                 grade=grade,
                 grade_points=grade_points,
-                attendance_percentage=att_pct
+                attendance_percentage=att_pct,
+                is_backlog=is_backlog_flag,
+                result_status=result_status,
             )
             sub_record.set_components(components)
             db.session.add(sub_record)
 
-            total_credits += credits
-            total_marks_earned += sub_total
-            total_weighted_points += (grade_points * credits)
+            if has_entered_marks:
+                total_credits += credits
+                total_marks_earned += sub_total
+                total_weighted_points += (grade_points * credits)
 
         # Update Semester totals
         sem_record.total_credits = total_credits
@@ -113,21 +129,144 @@ class AcademicService:
 
         db.session.flush()
 
-        # Recalculate Student Cumulative CGPA across prior completed semesters
-        all_semesters = SemesterRecord.query.filter_by(student_id=student.id).all()
-        prior_semesters = [s for s in all_semesters if s.semester_number < student.current_semester and s.sgpa > 0]
-        if not prior_semesters:
-            if student.current_semester == 1:
-                prior_semesters = [s for s in all_semesters if s.semester_number == 1 and s.sgpa > 0]
-            else:
-                prior_semesters = [s for s in all_semesters if s.sgpa > 0]
-
-        cum_credits = sum(s.total_credits for s in prior_semesters)
-        cum_weighted = sum(s.sgpa * s.total_credits for s in prior_semesters)
-        student.current_cgpa = round(cum_weighted / cum_credits, 2) if cum_credits > 0 else 0.0
+        # Recalculate Student Cumulative CGPA across all completed semester records
+        cls.recalculate_student_cgpa(student.id)
 
         db.session.commit()
         return sem_record, None
+
+    @classmethod
+    def recalculate_student_cgpa(cls, student_id):
+        student = db.session.get(Student, student_id)
+        if not student:
+            return 0.0
+        all_semesters = SemesterRecord.query.filter_by(student_id=student.id).all()
+        max_sem = student.current_semester or 4
+        completed = [
+            s for s in all_semesters
+            if s.semester_number <= max_sem and (s.sgpa or 0) > 0 and (s.total_credits or 0) > 0
+        ]
+        cum_credits = sum(s.total_credits for s in completed)
+        cum_weighted = sum(s.sgpa * s.total_credits for s in completed)
+        cgpa = round(cum_weighted / cum_credits, 2) if cum_credits > 0 else 0.0
+        student.current_cgpa = cgpa
+
+        sem_map = {s.semester_number: round(s.sgpa or 0.0, 2) for s in all_semesters}
+        perf = AcademicPerformance.query.filter_by(student_id=student.id).first()
+        if not perf:
+            perf = AcademicPerformance(student_id=student.id)
+            db.session.add(perf)
+        perf.current_cgpa = cgpa
+        perf.completed_credits = round(cum_credits, 1)
+        perf.sem1_sgpa = sem_map.get(1, 0.0)
+        perf.sem2_sgpa = sem_map.get(2, 0.0)
+        perf.sem3_sgpa = sem_map.get(3, 0.0)
+        perf.sem4_sgpa = sem_map.get(4, 0.0)
+        return cgpa
+
+    @classmethod
+    def get_student_cgpa(cls, student_id):
+        """
+        Authoritative CGPA lookup from the academic_performance table.
+        """
+        perf = AcademicPerformance.query.filter_by(student_id=student_id).first()
+        if perf:
+            return round(perf.current_cgpa or 0.0, 2)
+        cgpa = cls.recalculate_student_cgpa(student_id)
+        db.session.commit()
+        return cgpa
+
+    @classmethod
+    def reset_semester_marks(cls, student_id, semester_num):
+        sem_record = SemesterRecord.query.filter_by(
+            student_id=student_id,
+            semester_number=semester_num,
+        ).first()
+        if sem_record:
+            db.session.delete(sem_record)
+            db.session.flush()
+        new_cgpa = cls.recalculate_student_cgpa(student_id)
+        db.session.commit()
+        return new_cgpa
+
+    @classmethod
+    def upsert_single_subject(cls, student_id, semester_num, subject_data):
+        student = db.session.get(Student, student_id)
+        if not student:
+            return None, "Student not found"
+
+        if semester_num > (student.current_semester or 1):
+            student.current_semester = semester_num
+
+        code = (subject_data.get("code") or subject_data.get("subject_code") or "").strip()
+        name = (subject_data.get("name") or subject_data.get("subject_name") or code).strip()
+        if not code:
+            return None, "Subject code is required."
+
+        sem_record = SemesterRecord.query.filter_by(
+            student_id=student.id,
+            semester_number=semester_num,
+        ).first()
+        if not sem_record:
+            sem_record = SemesterRecord(
+                student_id=student.id,
+                semester_number=semester_num,
+                track_or_cycle=subject_data.get("track_or_cycle", "default"),
+            )
+            db.session.add(sem_record)
+            db.session.flush()
+
+        credits = float(subject_data.get("credits", 3.0))
+        max_marks = float(subject_data.get("max_marks", 100.0))
+        components = subject_data.get("components") or {}
+        if components:
+            total_marks = sum(float(v) for v in components.values() if v is not None)
+        else:
+            total_marks = float(subject_data.get("marks", subject_data.get("total_marks", 0.0)))
+
+        pct = (total_marks / max_marks * 100) if max_marks > 0 else 0.0
+        grade, grade_points = cls.get_grade_points(pct)
+        att_pct = float(subject_data.get("attendance", subject_data.get("attendance_percentage", 85.0)))
+
+        existing_sub = SubjectRecord.query.filter_by(semester_id=sem_record.id, code=code).first()
+        if existing_sub:
+            existing_sub.name = name
+            existing_sub.credits = credits
+            existing_sub.total_marks = round(total_marks, 1)
+            existing_sub.max_marks = max_marks
+            existing_sub.grade = grade
+            existing_sub.grade_points = grade_points
+            existing_sub.attendance_percentage = att_pct
+            existing_sub.set_components(components)
+            sub_record = existing_sub
+        else:
+            sub_record = SubjectRecord(
+                semester_id=sem_record.id,
+                student_id=student.id,
+                code=code,
+                name=name,
+                credits=credits,
+                total_marks=round(total_marks, 1),
+                max_marks=max_marks,
+                grade=grade,
+                grade_points=grade_points,
+                attendance_percentage=att_pct,
+            )
+            sub_record.set_components(components)
+            db.session.add(sub_record)
+
+        db.session.flush()
+        subs = sem_record.subjects.all()
+        sem_credits = sum(s.credits for s in subs)
+        sem_marks = sum(s.total_marks for s in subs)
+        sem_weighted = sum(s.grade_points * s.credits for s in subs)
+        sem_record.total_credits = sem_credits
+        sem_record.total_marks = sem_marks
+        sem_record.sgpa = round(sem_weighted / sem_credits, 2) if sem_credits > 0 else 0.0
+
+        cls.recalculate_student_cgpa(student.id)
+        db.session.commit()
+        return sub_record, None
 
     @classmethod
     def save_onboarding(cls, student_id, current_semester, career_role, previous_sgpas):

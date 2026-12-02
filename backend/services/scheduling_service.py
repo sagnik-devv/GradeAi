@@ -112,9 +112,9 @@ class SchedulingService:
         if db_courses:
             return current_sem, db_courses
 
-        # 2. If not yet populated in marksheet, use standard LPU curriculum for the active semester
-        catalog_courses = cls.SEMESTER_COURSES.get(current_sem, cls.SEMESTER_COURSES[3])
-        return current_sem, [dict(c, source="catalog") for c in catalog_courses]
+        # Show ONLY the selected active/next semester's curriculum courses
+        catalog_courses = cls.SEMESTER_COURSES.get(current_sem, [])
+        return current_sem, [dict(c, source="next_term_curriculum") for c in catalog_courses]
 
     @classmethod
     def get_unresolved_backlogs(cls, student):

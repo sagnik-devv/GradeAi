@@ -485,9 +485,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (isNaN(sem1Sgpa) || sem1Sgpa <= 0) {
             try {
                 const prof = JSON.parse(localStorage.getItem("gradewise_profile")) || {};
-                sem1Sgpa = parseFloat(prof.sem1_sgpa) || 7.44;
+                sem1Sgpa = parseFloat(prof.sem1_sgpa) || 0;
             } catch (e) {
-                sem1Sgpa = 7.44;
+                sem1Sgpa = 0;
             }
         }
         const sem1Credits = parseFloat(localStorage.getItem("sem1_credits")) || 18.0;
@@ -628,11 +628,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resetBtn = document.getElementById("reset-btn");
     if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
-
+        resetBtn.addEventListener("click", async () => {
+            if (typeof window !== "undefined" && typeof window.confirm === "function") {
+                if (!window.confirm("Are you sure you want to reset all Semester 2 marks?")) return;
+            }
             savedData = {};
 
             localStorage.removeItem("cgpa_data");
+            localStorage.removeItem("sem2_sgpa");
 
             document
                 .querySelectorAll("input")
@@ -640,6 +643,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     input.value = "";
                 });
 
+            if (window.GradeWiseAuth) {
+                await window.GradeWiseAuth.resetSemesterOnServer(2);
+            }
             calculateAll();
         });
     }

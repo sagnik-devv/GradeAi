@@ -1020,7 +1020,6 @@ async function saveResumeToDatabase() {
 
 function buildCurrentResumePayload() {
     return {
-        student_id: STUDENT_ID,
         title: getVal('r-title') || 'Engineering Resume',
         target_role: getVal('resume-target-role') || 'Software Engineer',
         template: currentTemplate.replace('template-', ''),

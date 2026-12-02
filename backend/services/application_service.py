@@ -32,8 +32,8 @@ class ApplicationService:
     @classmethod
     def create_application(cls, student_id, data):
         job_id = data.get("job_id")
-        company_name = data.get("company_name", "").strip()
-        job_title = data.get("job_title", "").strip()
+        company_name = (data.get("company_name") or data.get("company") or "").strip()
+        job_title = (data.get("job_title") or data.get("role") or data.get("position") or "").strip()
 
         # If job_id is provided and titles are missing, populate from Job record
         if job_id and (not company_name or not job_title):

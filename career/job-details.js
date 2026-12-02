@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const API_BASE = '/api';
 const STUDENT_ID = 1;
-const STUDENT_CGPA = 7.06;
+const STUDENT_CGPA = 0.0;
 let currentJob = null;
 let isSaved = false;
 
@@ -33,7 +33,7 @@ function setupCurrentYear() {
 
 async function loadJobDetails(jobId) {
     try {
-        const res = await fetch(`${API_BASE}/jobs/${jobId}?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/jobs/${jobId}`);
         if (!res.ok) throw new Error('Job opening not found');
         const data = await res.json();
         currentJob = data.job;
@@ -152,7 +152,7 @@ function renderJobDetails(job) {
 
 async function checkIsSaved(jobId) {
     try {
-        const res = await fetch(`${API_BASE}/jobs/saved?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/jobs/saved`);
         if (res.ok) {
             const data = await res.json();
             const savedJobs = data.saved_jobs || [];
@@ -188,7 +188,7 @@ function setupActionListeners(jobId) {
                 const res = await fetch(`${API_BASE}/jobs/${jobId}/save`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ student_id: STUDENT_ID })
+                    body: JSON.stringify({})
                 });
                 const data = await res.json();
                 isSaved = data.saved;
@@ -215,7 +215,6 @@ function setupActionListeners(jobId) {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        student_id: STUDENT_ID,
                         job_id: currentJob.id,
                         company_name: currentJob.company,
                         job_title: currentJob.title,

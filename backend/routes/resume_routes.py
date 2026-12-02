@@ -1,5 +1,6 @@
 import os
 from flask import Blueprint, request, jsonify, send_file
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.resume_service import resume_service
 from backend.services.resume_ai_service import resume_ai_service
@@ -13,7 +14,9 @@ def get_academic_profile():
     Returns authentic academic records and CGPA for the authenticated student.
     Zero fabricated data; acts as single source of truth for resume education details.
     """
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     profile, err = resume_service.get_academic_profile(student.id)
     if err:
         return jsonify({"success": False, "error": err}), 400
@@ -21,26 +24,34 @@ def get_academic_profile():
 
 @resume_bp.route("/default", methods=["GET"])
 def get_default_resume():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     resume = resume_service.get_or_create_default_resume(student.id)
     return jsonify({"success": True, "data": resume.to_dict(), "resume": resume.to_dict()})
 
 @resume_bp.route("", methods=["GET"])
 def list_resumes():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     resumes = resume_service.list_resumes(student.id)
     return jsonify({"success": True, "count": len(resumes), "resumes": resumes, "data": resumes})
 
 @resume_bp.route("/create", methods=["POST"])
 def create_resume():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     data = request.get_json() or {}
     resume = resume_service.create_resume(student.id, data)
     return jsonify({"success": True, "resume_id": resume.id, "resume": resume.to_dict(), "data": resume.to_dict()})
 
 @resume_bp.route("/upload", methods=["POST"])
 def upload_resume():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     if "file" not in request.files and "resume_file" not in request.files:
         return jsonify({"success": False, "error": "No file uploaded"}), 400
 
@@ -54,7 +65,9 @@ def upload_resume():
 
 @resume_bp.route("/<int:resume_id>", methods=["GET"])
 def get_resume(resume_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     resume = resume_service.get_resume(resume_id, student.id)
     if not resume:
         return jsonify({"success": False, "error": "Resume not found"}), 404
@@ -62,7 +75,9 @@ def get_resume(resume_id):
 
 @resume_bp.route("/<int:resume_id>", methods=["PUT"])
 def update_resume(resume_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     data = request.get_json() or {}
     resume, err = resume_service.update_resume(resume_id, student.id, data)
     if err:
@@ -71,7 +86,9 @@ def update_resume(resume_id):
 
 @resume_bp.route("/<int:resume_id>", methods=["DELETE"])
 def delete_resume(resume_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     ok, msg = resume_service.delete_resume(resume_id, student.id)
     if not ok:
         return jsonify({"success": False, "error": msg}), 400
@@ -87,10 +104,12 @@ def ai_enhance():
     Enhances an individual resume section (summary, project bullet, experience, skills, achievement).
     Never invents facts, fake companies, or fabricated metrics.
     """
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     payload = request.get_json() or {}
     section_type = payload.get("section_type", "summary")
-    text = payload.get("text", "").strip()
+    text = (payload.get("text") or payload.get("original_text") or payload.get("content") or "").strip()
     target_role = payload.get("target_role") or "Software Engineer"
 
     if not text:
@@ -121,7 +140,9 @@ def ai_curate():
     Step 3: ATS Review
     Step 4: Final Review with individual actionable suggestions
     """
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     payload = request.get_json() or {}
     resume_data = payload.get("resume_data") or {}
     target_role = payload.get("target_role") or resume_data.get("target_role") or "Software Engineer"
@@ -163,7 +184,9 @@ def ai_regenerate_section():
     style_variant = payload.get("style_variant", "technical")
     target_role = payload.get("target_role", "Software Engineer")
 
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     acad_profile, _ = resume_service.get_academic_profile(student.id)
 
     student_context = {
@@ -191,7 +214,9 @@ def export_pdf_post():
     Generates a professional, selectable-text A4 PDF of the resume matching
     the selected template (modern, minimal, technical).
     """
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     payload = request.get_json() or {}
     resume_data = payload.get("resume_data") or payload
     template = payload.get("template") or resume_data.get("template") or "modern"
@@ -210,7 +235,9 @@ def export_pdf_post():
 
 @resume_bp.route("/<int:resume_id>/export-pdf", methods=["GET"])
 def export_pdf_by_id(resume_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     resume = resume_service.get_resume(resume_id, student.id)
     if not resume:
         return jsonify({"success": False, "error": "Resume not found"}), 404

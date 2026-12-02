@@ -127,8 +127,10 @@ class JobService:
 
         # Fetch saved job IDs for this student
         saved_job_ids = set()
-        student_cgpa = 7.06
+        student_cgpa = 0.0
         if student_id:
+            from backend.services.academic_service import academic_service
+            student_cgpa = academic_service.get_student_cgpa(student_id)
             saved_records = SavedJob.query.filter_by(student_id=student_id).all()
             saved_job_ids = {r.job_id for r in saved_records}
             student = Student.query.get(student_id)
@@ -171,7 +173,8 @@ class JobService:
             d["is_saved"] = (saved is not None)
             student = Student.query.get(student_id)
             if student:
-                cgpa = student.current_cgpa or 7.06
+                from backend.services.academic_service import academic_service
+                cgpa = academic_service.get_student_cgpa(student.id)
                 d["student_cgpa"] = cgpa
                 d["is_cgpa_eligible"] = (cgpa >= job.min_cgpa)
                 d["cgpa_gap"] = max(0.0, round(job.min_cgpa - cgpa, 2))
@@ -182,7 +185,8 @@ class JobService:
         cls.ensure_jooble_jobs_loaded()
         student = Student.query.get(student_id)
         role = student.career_role if student and student.career_role else "Software Engineer"
-        cgpa = student.current_cgpa if student and student.current_cgpa else 7.06
+        from backend.services.academic_service import academic_service
+        cgpa = academic_service.get_student_cgpa(student.id) if student else 0.0
 
         # Map role keywords
         role_map = {

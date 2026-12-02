@@ -273,9 +273,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Read historical SGPAs if recorded
         const profile = JSON.parse(localStorage.getItem("gradewise_profile")) || {};
-        let sem1Sgpa = parseFloat(localStorage.getItem("sem1_sgpa")) || parseFloat(profile.sem1_sgpa) || 7.44;
-        let sem2Sgpa = parseFloat(localStorage.getItem("sem2_sgpa")) || parseFloat(profile.sem2_sgpa) || 6.80;
-        let sem3Sgpa = parseFloat(localStorage.getItem("sem3_sgpa")) || parseFloat(profile.sem3_sgpa) || 9.36;
+        let sem1Sgpa = parseFloat(localStorage.getItem("sem1_sgpa")) || parseFloat(profile.sem1_sgpa) || 0;
+        let sem2Sgpa = parseFloat(localStorage.getItem("sem2_sgpa")) || parseFloat(profile.sem2_sgpa) || 0;
+        let sem3Sgpa = parseFloat(localStorage.getItem("sem3_sgpa")) || parseFloat(profile.sem3_sgpa) || 0;
 
         const sem1Cr = parseFloat(localStorage.getItem("sem1_credits")) || 18.0;
         const sem2Cr = parseFloat(localStorage.getItem("sem2_credits")) || 27.0;
@@ -406,12 +406,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resetBtn = document.getElementById("reset-btn");
     if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
+        resetBtn.addEventListener("click", async () => {
+            if (typeof window !== "undefined" && typeof window.confirm === "function") {
+                if (!window.confirm("Are you sure you want to reset all Semester 4 marks?")) return;
+            }
             savedData = {};
             localStorage.removeItem("cgpa_data_sem4");
+            localStorage.removeItem("sem4_sgpa");
             document.querySelectorAll(".subject-card input").forEach(input => {
                 input.value = "";
             });
+            if (window.GradeWiseAuth) {
+                await window.GradeWiseAuth.resetSemesterOnServer(4);
+            }
             calculateAll();
         });
     }

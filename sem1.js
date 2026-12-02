@@ -502,12 +502,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const resetBtn = document.getElementById("reset-btn");
     if (resetBtn) {
-        resetBtn.addEventListener("click", () => {
+        resetBtn.addEventListener("click", async () => {
+            if (typeof window !== "undefined" && typeof window.confirm === "function") {
+                if (!window.confirm("Are you sure you want to reset all Semester 1 marks?")) return;
+            }
             savedData = {};
             localStorage.removeItem("cgpa_data_sem1");
+            localStorage.removeItem("sem1_sgpa");
             document.querySelectorAll(".subject-card input").forEach(input => {
                 input.value = "";
             });
+            if (window.GradeWiseAuth) {
+                await window.GradeWiseAuth.resetSemesterOnServer(1);
+            }
             calculateAll();
         });
     }

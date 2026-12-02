@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile — GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .gw-profile-wrap { max-width: 680px; margin: 36px auto; padding: 0 18px; }
+        .gw-profile-card {
+            background: #ffffff;
+            border: 2px solid var(--color-cloud-gray);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 6px 0 var(--color-cloud-gray);
+        }
+        .gw-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 600px) { .gw-grid-2 { grid-template-columns: 1fr; } }
+        .gw-field { margin-bottom: 14px; }
+        .gw-field label {
+            display: block; font-size: 12px; font-weight: 800; color: #475569;
+            margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .gw-field input, .gw-field select {
+            width: 100%; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 12px;
+            font-family: inherit; font-size: 14px; box-sizing: border-box; background: #fff;
+        }
+        .gw-status-msg { display: none; margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 13px; }
+    </style>
+</head>
+<body class="light-mode">
+    <header class="lpu-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-area" style="text-decoration: none;">
+                <img src="logo.png" alt="GradeWise AI Logo" class="main-logo">
+                <div class="title-area">
+                    <h1>GradeWise AI</h1>
+                </div>
+            </a>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link"><i class="fas fa-home"></i> Semesters</a>
+                <a href="copilot.html" class="nav-link nav-pill-copilot"><i class="fas fa-robot"></i> Gradebudy</a>
+                <a href="timetable.html" class="nav-link nav-pill-timetable"><i class="fas fa-calendar-alt"></i> Timetable</a>
+                <a href="career/career.html" class="nav-link nav-pill-career"><i class="fas fa-briefcase"></i> Career Hub</a>
+                <button type="button" id="logout-btn" class="nav-link" style="border:none; cursor:pointer; background:#fee2e2; color:#b91c1c;"><i class="fas fa-sign-out-alt"></i> Log Out</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="gw-profile-wrap">
+        <div class="gw-profile-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+                <div>
+                    <h2 style="font-family:'Baloo 2',sans-serif; margin:0;">Student Profile</h2>
+                    <p id="profile-email-display" style="margin:2px 0 0 0; color:var(--color-graphite); font-size:13.5px;"></p>
+                </div>
+                <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:8px 14px; text-align:right;">
+                    <span style="font-size:11px; font-weight:800; color:#15803d; display:block;">VERIFIED CGPA</span>
+                    <strong id="profile-cgpa-display" style="font-size:20px; color:#166534;">0.00</strong>
+                </div>
+            </div>
+
+            <div class="gw-status-msg" id="profile-status"></div>
+
+            <form id="profile-form">
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="pf-name">Full Name</label>
+                        <input type="text" id="pf-name" required>
+                    </div>
+                    <div class="gw-field">
+                        <label for="pf-university">University</label>
+                        <input type="text" id="pf-university">
+                    </div>
+                </div>
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="pf-degree">Degree</label>
+                        <input type="text" id="pf-degree">
+                    </div>
+                    <div class="gw-field">
+                        <label for="pf-specialization">Specialization</label>
+                        <input type="text" id="pf-specialization">
+                    </div>
+                </div>
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="pf-semester">Current Semester</label>
+                        <select id="pf-semester">
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                        </select>
+                    </div>
+                    <div class="gw-field">
+                        <label for="pf-grad-year">Graduation Year</label>
+                        <input type="number" id="pf-grad-year" min="2024" max="2035">
+                    </div>
+                </div>
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="pf-role">Target Career Role</label>
+                        <select id="pf-role">
+                            <option value="Full Stack Software Engineer">Full Stack Software Engineer</option>
+                            <option value="AI & Machine Learning Engineer">AI & Machine Learning Engineer</option>
+                            <option value="Cloud & DevOps Engineer">Cloud & DevOps Engineer</option>
+                            <option value="Data Scientist / Data Analyst">Data Scientist / Data Analyst</option>
+                            <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                        </select>
+                    </div>
+                    <div class="gw-field">
+                        <label for="pf-target-cgpa">Target CGPA</label>
+                        <input type="number" id="pf-target-cgpa" step="0.01" min="0" max="10">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="pf-save-btn">
+                    <i class="fas fa-save"></i> Save Profile Changes
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="auth-guard.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = await window.GradeWiseAuth.checkSession(true);
+            if (!user) return;
+
+            document.getElementById("profile-email-display").textContent = user.email || "";
+            document.getElementById("profile-cgpa-display").textContent = Number(user.current_cgpa || 0).toFixed(2);
+            document.getElementById("pf-name").value = user.full_name || user.name || "";
+            document.getElementById("pf-university").value = user.university || "";
+            document.getElementById("pf-degree").value = user.degree || "";
+            document.getElementById("pf-specialization").value = user.specialization || "";
+            document.getElementById("pf-semester").value = String(user.current_semester || 3);
+            document.getElementById("pf-grad-year").value = user.graduation_year || 2029;
+            if (user.career_role) document.getElementById("pf-role").value = user.career_role;
+            document.getElementById("pf-target-cgpa").value = user.target_cgpa ?? 9.0;
+
+            document.getElementById("logout-btn").addEventListener("click", () => window.GradeWiseAuth.logout());
+
+            document.getElementById("profile-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const statusEl = document.getElementById("profile-status");
+                const btn = document.getElementById("pf-save-btn");
+                btn.disabled = true;
+
+                try {
+                    const res = await fetch(`${window.GradeWiseAuth.API_BASE}/auth/profile`, {
+                        method: "PUT",
+                        credentials: "include",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-Token": window.GradeWiseAuth.getCsrfToken(),
+                        },
+                        body: JSON.stringify({
+                            full_name: document.getElementById("pf-name").value.trim(),
+                            university: document.getElementById("pf-university").value.trim(),
+                            degree: document.getElementById("pf-degree").value.trim(),
+                            specialization: document.getElementById("pf-specialization").value.trim(),
+                            current_semester: parseInt(document.getElementById("pf-semester").value, 10),
+                            graduation_year: parseInt(document.getElementById("pf-grad-year").value, 10),
+                            career_role: document.getElementById("pf-role").value,
+                            target_cgpa: parseFloat(document.getElementById("pf-target-cgpa").value),
+                        }),
+                    });
+                    const json = await res.json();
+                    if (!res.ok || !json.success) throw new Error(json.error || "Update failed");
+                    statusEl.style.display = "block";
+                    statusEl.style.background = "#dcfce7";
+                    statusEl.style.color = "#15803d";
+                    statusEl.textContent = "Profile saved to database.";
+                } catch (err) {
+                    statusEl.style.display = "block";
+                    statusEl.style.background = "#fee2e2";
+                    statusEl.style.color = "#b91c1c";
+                    statusEl.textContent = err.message;
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

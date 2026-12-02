@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.career_service import career_service
 from backend.database.db import db
@@ -7,7 +8,9 @@ career_bp = Blueprint("career", __name__, url_prefix="/api/career")
 
 @career_bp.route("/dashboard", methods=["GET"])
 def get_career_dashboard():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     data = career_service.get_dashboard_data(student.id)
     return jsonify({
         "success": True,
@@ -28,13 +31,17 @@ def get_career_dashboard():
 
 @career_bp.route("/profile", methods=["GET"])
 def get_career_profile():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     profile = career_service.get_or_create_career_profile(student.id)
     return jsonify({"success": True, "data": profile.to_dict()})
 
 @career_bp.route("/profile", methods=["PUT", "POST"])
 def update_career_profile():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     profile = career_service.get_or_create_career_profile(student.id)
     data = request.get_json() or {}
 
@@ -67,7 +74,9 @@ def update_career_profile():
 
 @career_bp.route("/recommendations", methods=["GET"])
 def get_career_recommendations():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     profile = career_service.get_or_create_career_profile(student.id)
     score = career_service.calculate_readiness_score(student.id)
     recs = career_service.generate_career_recommendations(student, profile, score)

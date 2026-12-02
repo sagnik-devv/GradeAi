@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.job_service import job_service
 
@@ -6,7 +7,9 @@ job_bp = Blueprint("jobs", __name__, url_prefix="/api/jobs")
 
 @job_bp.route("", methods=["GET"])
 def get_jobs():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     query = request.args.get("query", "").strip() or None
     category = request.args.get("category", "").strip() or None
     location = request.args.get("location", "").strip() or None
@@ -14,7 +17,7 @@ def get_jobs():
     employment_type = request.args.get("employment_type", "").strip() or None
     experience_level = request.args.get("experience_level", "").strip() or None
     page = int(request.args.get("page", 1))
-    per_page = int(request.args.get("per_page", 12))
+    per_page = int(request.args.get("per_page") or request.args.get("limit") or 12)
 
     data = job_service.list_jobs(
         query=query,
@@ -47,12 +50,22 @@ def sync_live_jobs():
     limit = int(request.args.get("limit") or req_json.get("limit") or 20)
 
     try:
+        from backend.integrations.job_providers.jooble_provider import jooble_provider
         new_count, jobs = job_service.sync_jooble_jobs(query=query, category=category, location=location, limit=limit)
+        if not jobs and jooble_provider.last_error:
+            return jsonify({
+                "success": False,
+                "error": jooble_provider.last_error,
+                "new_added": 0,
+                "total_returned": 0,
+                "provider": "Jooble API",
+                "jobs": []
+            }), 200
         return jsonify({
             "success": True,
             "new_added": new_count,
             "total_returned": len(jobs),
-            "provider": "Jooble API (in.jooble.org)",
+            "provider": "Jooble API",
             "jobs": jobs,
             "data": jobs
         })
@@ -68,20 +81,26 @@ def sync_live_jobs():
 
 @job_bp.route("/recommended", methods=["GET"])
 def get_recommended_jobs():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     limit = int(request.args.get("limit", 6))
     jobs = job_service.get_recommended_jobs(student.id, limit=limit)
     return jsonify({"success": True, "count": len(jobs), "jobs": jobs, "data": jobs})
 
 @job_bp.route("/saved", methods=["GET"])
 def get_saved_jobs():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     saved = job_service.get_saved_jobs(student.id)
     return jsonify({"success": True, "count": len(saved), "saved_jobs": saved, "data": saved})
 
 @job_bp.route("/<job_id>", methods=["GET"])
 def get_job_detail(job_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     job = job_service.get_job_by_id(job_id, student_id=student.id)
     if not job:
         return jsonify({"success": False, "error": "Job not found"}), 404
@@ -90,7 +109,9 @@ def get_job_detail(job_id):
 @job_bp.route("/<job_id>/save", methods=["POST"])
 @job_bp.route("/<job_id>/bookmark", methods=["POST"])
 def toggle_save_job(job_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     # Check if already saved
     saved_list = job_service.get_saved_jobs(student.id)
     is_already_saved = any(str(j.get("id")) == str(job_id) for j in saved_list)
@@ -106,7 +127,9 @@ def toggle_save_job(job_id):
 
 @job_bp.route("/<job_id>/bookmark", methods=["DELETE"])
 def unbookmark_job(job_id):
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     ok, msg = job_service.unbookmark_job(student.id, job_id)
     if not ok:
         return jsonify({"success": False, "error": msg}), 400

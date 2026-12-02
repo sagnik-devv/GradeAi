@@ -104,7 +104,7 @@ function setupModalHandlers() {
 
 async function loadApplicationsData() {
     try {
-        const res = await fetch(`${API_BASE}/applications?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/applications`);
         if (!res.ok) throw new Error('Failed to load applications');
         const data = await res.json();
         applications = data.applications || [];
@@ -121,7 +121,7 @@ async function loadApplicationsData() {
 
 async function loadAnalytics() {
     try {
-        const res = await fetch(`${API_BASE}/applications/analytics?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/applications/analytics`);
         if (res.ok) {
             const data = await res.json();
             const analytics = data.analytics || {};
@@ -300,7 +300,6 @@ async function deleteApplicationItem(appId) {
 
 async function submitNewApplication() {
     const payload = {
-        student_id: STUDENT_ID,
         company_name: document.getElementById('m-company').value.trim(),
         job_title: document.getElementById('m-role').value.trim(),
         status: document.getElementById('m-status').value,

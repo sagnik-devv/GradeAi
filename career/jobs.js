@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const API_BASE = '/api';
 const STUDENT_ID = 1;
-const STUDENT_CGPA = 7.06;
+let STUDENT_CGPA = 0.0;
 
 let currentFilter = {
     query: '',
@@ -30,6 +30,15 @@ let allSavedJobIds = new Set();
 async function initJobFinder() {
     setupCurrentYear();
     setupEventListeners();
+    try {
+        const cgpaRes = await fetch(`${API_BASE}/academic/cgpa`);
+        if (cgpaRes.ok) {
+            const cgpaData = await cgpaRes.json();
+            STUDENT_CGPA = parseFloat(cgpaData.current_cgpa || 0.0) || 0.0;
+        }
+    } catch (e) {
+        console.warn('Unable to load student CGPA:', e);
+    }
     await fetchSavedJobIds();
     await fetchAndRenderJobs();
     // Background fetch of initial live Jooble jobs
@@ -209,7 +218,7 @@ function setupEventListeners() {
 
 async function fetchSavedJobIds() {
     try {
-        const res = await fetch(`${API_BASE}/jobs/saved?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/jobs/saved`);
         if (res.ok) {
             const data = await res.json();
             const savedJobs = data.saved_jobs || [];
@@ -237,7 +246,6 @@ async function fetchAndRenderJobs() {
 
     try {
         const queryParams = new URLSearchParams({
-            student_id: STUDENT_ID,
             category: currentFilter.category,
             query: currentFilter.query,
             location: currentFilter.location,
@@ -246,6 +254,10 @@ async function fetchAndRenderJobs() {
         });
 
         const res = await fetch(`${API_BASE}/jobs?${queryParams.toString()}`);
+        if (res.status === 401) {
+            window.location.href = '/login.html';
+            return;
+        }
         if (!res.ok) throw new Error('Failed to fetch jobs');
         const data = await res.json();
 
@@ -392,7 +404,7 @@ async function toggleSaveJob(jobId, btn) {
         const res = await fetch(`${API_BASE}/jobs/${jobId}/save`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ student_id: STUDENT_ID })
+            body: JSON.stringify({})
         });
         const data = await res.json();
         
@@ -445,10 +457,16 @@ async function syncJoobleJobs(showFeedback = false, queryOverride = null, catego
 
         if (res.ok) {
             const data = await res.json();
+            if (data.success === false) {
+                if (showFeedback) {
+                    showToast(data.error || 'Jooble API connection issue', 'error');
+                }
+                return;
+            }
             const count = data.total_returned || (data.jobs ? data.jobs.length : 0);
             const added = data.new_added || 0;
             if (showFeedback) {
-                showToast(`Synced ${count} live jobs via Jooble India (${added} new indexed)!`, 'success');
+                showToast(`Synced ${count} live jobs via Jooble (${added} new indexed)!`, 'success');
             }
             await fetchAndRenderJobs();
         } else {

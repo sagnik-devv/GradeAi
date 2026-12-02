@@ -1,7 +1,9 @@
 import re
 import html
 import json
+import hashlib
 import urllib.request
+import urllib.parse
 import urllib.error
 from datetime import datetime
 from backend.config import Config
@@ -20,10 +22,11 @@ COMMON_TECH_SKILLS = [
 class JoobleJobProvider(BaseJobProvider):
     def __init__(self, api_key=None, base_url=None):
         self.api_key = api_key or Config.JOOBLE_API_KEY
-        self.base_url = base_url or getattr(Config, "JOOBLE_API_URL", f"https://in.jooble.org/api/{self.api_key}")
+        self.base_url = base_url or getattr(Config, "JOOBLE_API_URL", f"https://jooble.org/api/{self.api_key}")
+        self.last_error = None
 
     def get_provider_name(self) -> str:
-        return "Jooble Real-Time Job Feed (India)"
+        return "Jooble Real-Time Job Feed"
 
     def clean_text(self, text: str) -> str:
         if not text:
@@ -127,87 +130,112 @@ class JoobleJobProvider(BaseJobProvider):
             "page": int(page)
         }
 
+        self.last_error = None
+        candidate_urls = [self.base_url]
+        if "://jooble.org/api/" in self.base_url:
+            candidate_urls.append(self.base_url.replace("://jooble.org/api/", "://in.jooble.org/api/"))
+        elif "://in.jooble.org/api/" in self.base_url:
+            candidate_urls.append(self.base_url.replace("://in.jooble.org/api/", "://jooble.org/api/"))
+
+        raw_jobs = None
+        last_exc = None
+        for endpoint in candidate_urls:
+            try:
+                req = urllib.request.Request(
+                    endpoint,
+                    data=json.dumps(payload).encode("utf-8"),
+                    headers={
+                        "Content-Type": "application/json",
+                        "Accept": "application/json",
+                        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+                    }
+                )
+                with urllib.request.urlopen(req, timeout=12) as resp:
+                    if resp.status == 200:
+                        data = json.loads(resp.read().decode("utf-8"))
+                        raw_jobs = data.get("jobs", [])
+                        self.base_url = endpoint
+                        break
+            except urllib.error.HTTPError as e:
+                last_exc = e
+                if e.code == 403:
+                    continue
+                break
+            except Exception as e:
+                last_exc = e
+                break
+
+        if raw_jobs is None:
+            self.last_error = str(last_exc) if last_exc else "Jooble API request failed"
+            print(f"[JoobleJobProvider] Notice: Failed to fetch live jobs ({self.last_error}). Falling back gracefully.")
+            return []
+
+        formatted_jobs = []
         try:
-            req = urllib.request.Request(
-                self.base_url,
-                data=json.dumps(payload).encode("utf-8"),
-                headers={
-                    "Content-Type": "application/json",
-                    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-                }
-            )
+            for item in raw_jobs[:limit]:
+                raw_title = item.get("title", "Software Engineer")
+                clean_title = self.clean_text(raw_title)
+                company = self.clean_text(item.get("company", "Tech Employer"))
+                snippet = self.clean_text(item.get("snippet", ""))
+                loc = self.clean_text(item.get("location", "India"))
+                job_type = item.get("type", "Full-time")
+                salary = self.clean_text(item.get("salary", ""))
+                if not salary:
+                    salary = "Competitive / Industry Standard"
 
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                if resp.status != 200:
-                    return []
-                data = json.loads(resp.read().decode("utf-8"))
-                raw_jobs = data.get("jobs", [])
+                skills = self.extract_skills(snippet, clean_title)
+                job_category = self.categorize_job(clean_title)
+                work_mode = self.determine_work_mode(loc, snippet, clean_title)
+                raw_id = str(item.get("id", "") or "").strip()
+                if not raw_id:
+                    raw_id = hashlib.md5(f"{clean_title}_{company}_{loc}".encode("utf-8")).hexdigest()[:12]
+                unique_id = f"JOOBLE-{raw_id}"
 
-                formatted_jobs = []
-                for item in raw_jobs[:limit]:
-                    raw_title = item.get("title", "Software Engineer")
-                    clean_title = self.clean_text(raw_title)
-                    company = self.clean_text(item.get("company", "Tech Employer"))
-                    snippet = self.clean_text(item.get("snippet", ""))
-                    loc = self.clean_text(item.get("location", "India"))
-                    job_type = item.get("type", "Full-time")
-                    salary = self.clean_text(item.get("salary", ""))
-                    if not salary:
-                        salary = "Competitive / Industry Standard"
+                # Clean updated date
+                updated_str = item.get("updated", "")
+                posted_date = updated_str[:10] if updated_str else datetime.utcnow().strftime("%Y-%m-%d")
 
-                    skills = self.extract_skills(snippet, clean_title)
-                    job_category = self.categorize_job(clean_title)
-                    work_mode = self.determine_work_mode(loc, snippet, clean_title)
-                    raw_id = str(item.get("id", "") or "").strip()
-                    if not raw_id:
-                        import hashlib
-                        raw_id = hashlib.md5(f"{clean_title}_{company}_{loc}".encode("utf-8")).hexdigest()[:12]
-                    unique_id = f"JOOBLE-{raw_id}"
+                formatted_jobs.append({
+                    "job_id": unique_id,
+                    "company_name": company,
+                    "company_logo": f"https://ui-avatars.com/api/?name={urllib.parse.quote(company)}&background=0284c7&color=fff&bold=true",
+                    "title": clean_title,
+                    "category": job_category,
+                    "description": snippet or f"Exciting tech career opportunity at {company}.",
+                    "responsibilities": [
+                        f"Contribute to engineering development for {clean_title} workstreams.",
+                        "Collaborate with multi-disciplinary technology squads on architecture and code reviews.",
+                        "Implement scalable, maintainable solutions utilizing modern software engineering practices."
+                    ],
+                    "qualifications": [
+                        "Bachelor's degree in Computer Science, IT, or related technical disciplines.",
+                        "Strong problem-solving foundation in data structures and modern programming.",
+                        "Self-driven mindset with effective technical communication skills."
+                    ],
+                    "location": loc,
+                    "work_mode": work_mode,
+                    "employment_type": job_type or "Full-time",
+                    "experience_level": "Entry Level / Campus Eligible",
+                    "salary_range": salary,
+                    "stipend": "",
+                    "skills": skills,
+                    "min_cgpa": 6.5,
+                    "max_active_backlogs": 0,
+                    "eligible_branches": ["CSE", "IT", "ECE"],
+                    "eligible_degrees": ["B.Tech", "MCA", "M.Tech"],
+                    "application_deadline": "Open until filled",
+                    "source_url": item.get("link", "https://jooble.org"),
+                    "is_verified": True,
+                    "is_demo": False,
+                    "posted_date": posted_date,
+                    "provider_source": "Jooble Live Feed"
+                })
 
-                    # Clean updated date
-                    updated_str = item.get("updated", "")
-                    posted_date = updated_str[:10] if updated_str else datetime.utcnow().strftime("%Y-%m-%d")
-
-                    formatted_jobs.append({
-                        "job_id": unique_id,
-                        "company_name": company,
-                        "company_logo": f"https://ui-avatars.com/api/?name={urllib.parse.quote(company)}&background=0284c7&color=fff&bold=true",
-                        "title": clean_title,
-                        "category": job_category,
-                        "description": snippet or f"Exciting tech career opportunity at {company}.",
-                        "responsibilities": [
-                            f"Contribute to engineering development for {clean_title} workstreams.",
-                            "Collaborate with multi-disciplinary technology squads on architecture and code reviews.",
-                            "Implement scalable, maintainable solutions utilizing modern software engineering practices."
-                        ],
-                        "qualifications": [
-                            "Bachelor's degree in Computer Science, IT, or related technical disciplines.",
-                            "Strong problem-solving foundation in data structures and modern programming.",
-                            "Self-driven mindset with effective technical communication skills."
-                        ],
-                        "location": loc,
-                        "work_mode": work_mode,
-                        "employment_type": job_type or "Full-time",
-                        "experience_level": "Entry Level / Campus Eligible",
-                        "salary_range": salary,
-                        "stipend": "",
-                        "skills": skills,
-                        "min_cgpa": 6.5,
-                        "max_active_backlogs": 0,
-                        "eligible_branches": ["CSE", "IT", "ECE"],
-                        "eligible_degrees": ["B.Tech", "MCA", "M.Tech"],
-                        "application_deadline": "Open until filled",
-                        "source_url": item.get("link", "https://in.jooble.org"),
-                        "is_verified": True,
-                        "is_demo": False,
-                        "posted_date": posted_date,
-                        "provider_source": "Jooble Live Feed"
-                    })
-
-                return formatted_jobs
+            return formatted_jobs
 
         except Exception as e:
-            print(f"[JoobleJobProvider] Notice: Failed to fetch live jobs ({e}). Falling back gracefully.")
+            self.last_error = str(e)
+            print(f"[JoobleJobProvider] Notice: Failed to parse live jobs ({e}). Falling back gracefully.")
             return []
 
 jooble_provider = JoobleJobProvider()

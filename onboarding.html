@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome &amp; Onboarding — GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .gw-onboard-wrap { max-width: 620px; margin: 40px auto; padding: 0 18px; }
+        .gw-onboard-card {
+            background: #ffffff;
+            border: 2px solid var(--color-cloud-gray);
+            border-radius: 22px;
+            padding: 30px 28px;
+            box-shadow: 0 6px 0 var(--color-cloud-gray);
+        }
+        .gw-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        @media (max-width: 600px) { .gw-grid-2 { grid-template-columns: 1fr; } }
+        .gw-field { margin-bottom: 14px; }
+        .gw-field label {
+            display: block; font-size: 12px; font-weight: 800; color: #475569;
+            margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px;
+        }
+        .gw-field input, .gw-field select {
+            width: 100%; padding: 10px 14px; border: 2px solid #cbd5e1; border-radius: 12px;
+            font-family: inherit; font-size: 14px; box-sizing: border-box; background: #fff;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <header class="lpu-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-area" style="text-decoration: none;">
+                <img src="logo.png" alt="GradeWise AI Logo" class="main-logo">
+                <div class="title-area">
+                    <h1>GradeWise AI</h1>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="gw-onboard-wrap">
+        <div class="gw-onboard-card">
+            <span class="hero-badge"><i class="fas fa-sparkles"></i> Optional Academic Setup</span>
+            <h2 style="font-family: 'Baloo 2', sans-serif; margin: 10px 0 6px 0;">Personalize Your Academic Profile</h2>
+            <p style="color: var(--color-graphite); font-size: 14px; margin: 0 0 22px 0;">
+                Add your university and target role so Gradebudy, Timetable, and Career Hub tailor recommendations for you. You can skip and update this anytime.
+            </p>
+
+            <form id="onboarding-form">
+                <div class="gw-field">
+                    <label for="ob-university">University</label>
+                    <input type="text" id="ob-university" placeholder="e.g. Lovely Professional University (LPU)">
+                </div>
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="ob-degree">Degree</label>
+                        <input type="text" id="ob-degree" placeholder="e.g. Bachelor of Technology">
+                    </div>
+                    <div class="gw-field">
+                        <label for="ob-specialization">Specialization</label>
+                        <input type="text" id="ob-specialization" placeholder="e.g. B.Tech (CSE - AI and ML)">
+                    </div>
+                </div>
+                <div class="gw-grid-2">
+                    <div class="gw-field">
+                        <label for="ob-semester">Current Semester</label>
+                        <select id="ob-semester">
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3" selected>3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                        </select>
+                    </div>
+                    <div class="gw-field">
+                        <label for="ob-grad-year">Graduation Year</label>
+                        <input type="number" id="ob-grad-year" min="2024" max="2035" value="2029">
+                    </div>
+                </div>
+                <div class="gw-field">
+                    <label for="ob-role">Target Career Role</label>
+                    <select id="ob-role">
+                        <option value="Full Stack Software Engineer">Full Stack Software Engineer</option>
+                        <option value="AI & Machine Learning Engineer">AI & Machine Learning Engineer</option>
+                        <option value="Cloud & DevOps Engineer">Cloud & DevOps Engineer</option>
+                        <option value="Data Scientist / Data Analyst">Data Scientist / Data Analyst</option>
+                        <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; flex-wrap: wrap;">
+                    <a href="index.html" class="btn btn-outline" style="text-decoration: none;">Skip for Now</a>
+                    <button type="submit" class="btn btn-primary" id="ob-save-btn">
+                        <i class="fas fa-check"></i> Save &amp; Continue to Dashboard
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="auth-guard.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const user = await window.GradeWiseAuth.checkSession(true);
+            if (!user) return;
+            document.getElementById("ob-university").value = user.university || "";
+            document.getElementById("ob-degree").value = user.degree || "";
+            document.getElementById("ob-specialization").value = user.specialization || "";
+            document.getElementById("ob-semester").value = String(user.current_semester || 3);
+            document.getElementById("ob-grad-year").value = user.graduation_year || 2029;
+            if (user.career_role) document.getElementById("ob-role").value = user.career_role;
+
+            document.getElementById("onboarding-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById("ob-save-btn");
+                btn.disabled = true;
+                const res = await fetch(`${window.GradeWiseAuth.API_BASE}/auth/onboarding`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-Token": window.GradeWiseAuth.getCsrfToken(),
+                    },
+                    body: JSON.stringify({
+                        university: document.getElementById("ob-university").value.trim(),
+                        degree: document.getElementById("ob-degree").value.trim(),
+                        specialization: document.getElementById("ob-specialization").value.trim(),
+                        current_semester: parseInt(document.getElementById("ob-semester").value, 10),
+                        graduation_year: parseInt(document.getElementById("ob-grad-year").value, 10),
+                        career_role: document.getElementById("ob-role").value,
+                    }),
+                });
+                if (res.ok) {
+                    window.location.href = "index.html";
+                } else {
+                    btn.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

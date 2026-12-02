@@ -55,10 +55,14 @@ class SubjectRecord(db.Model):
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
     def is_failed(self):
-        """Returns True if subject is an uncleared failed course."""
+        """Returns True if subject is an uncleared failed course (ignores untouched 0-mark drafts)."""
+        if self.result_status == "in_progress" or self.grade == "--":
+            return False
         if self.is_backlog or self.result_status in ["failed", "backlog"]:
             return True
-        if self.grade in ["F", "E"] or (self.grade_points == 0.0 and self.total_marks < 40.0 and self.grade != "--"):
+        if (self.total_marks or 0.0) <= 0.0:
+            return False
+        if self.grade in ["F", "E"] or (self.grade_points == 0.0 and self.total_marks < 40.0):
             return True
         return False
 
@@ -96,4 +100,37 @@ class SubjectRecord(db.Model):
             "attempts": self.attempts or 1,
             "components": self.get_components()
         }
+
+
+class AcademicPerformance(db.Model):
+    """
+    Centralized per-user table storing authoritative CGPA, completed credits,
+    and per-semester SGPAs recalculated from SemesterRecord.
+    """
+    __tablename__ = "academic_performance"
+
+    id = db.Column(db.Integer, primary_key=True)
+    student_id = db.Column(db.Integer, db.ForeignKey("students.id", ondelete="CASCADE"), unique=True, nullable=False, index=True)
+    current_cgpa = db.Column(db.Float, default=0.0, nullable=False)
+    completed_credits = db.Column(db.Float, default=0.0, nullable=False)
+    sem1_sgpa = db.Column(db.Float, default=0.0)
+    sem2_sgpa = db.Column(db.Float, default=0.0)
+    sem3_sgpa = db.Column(db.Float, default=0.0)
+    sem4_sgpa = db.Column(db.Float, default=0.0)
+    calculation_version = db.Column(db.String(20), default="v2.0")
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    def to_dict(self):
+        return {
+            "student_id": self.student_id,
+            "current_cgpa": round(self.current_cgpa or 0.0, 2),
+            "completed_credits": round(self.completed_credits or 0.0, 1),
+            "sem1_sgpa": round(self.sem1_sgpa or 0.0, 2),
+            "sem2_sgpa": round(self.sem2_sgpa or 0.0, 2),
+            "sem3_sgpa": round(self.sem3_sgpa or 0.0, 2),
+            "sem4_sgpa": round(self.sem4_sgpa or 0.0, 2),
+            "calculation_version": self.calculation_version,
+            "updated_at": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
 

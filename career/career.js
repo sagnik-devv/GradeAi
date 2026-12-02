@@ -27,7 +27,7 @@ function setupCurrentYear() {
  */
 async function loadCareerDashboard() {
     try {
-        const response = await fetch(`${API_BASE}/career/dashboard?student_id=${STUDENT_ID}`);
+        const response = await fetch(`${API_BASE}/career/dashboard`);
         if (!response.ok) {
             throw new Error(`Failed to load dashboard: ${response.statusText}`);
         }
@@ -40,7 +40,7 @@ async function loadCareerDashboard() {
         renderRecentApplications(data.recent_applications);
         renderActiveResume(data.active_resume);
         renderUpcomingDeadlines(data.upcoming_deadlines);
-        renderCareerRoadmap(data.recommendations);
+        renderCareerRoadmap(data.recommendations || data.career_recommendations);
 
     } catch (error) {
         console.error('Error loading career dashboard:', error);
@@ -66,7 +66,7 @@ function renderHeroProfile(student, readiness) {
 
     const cgpaEl = document.getElementById('hero-student-cgpa');
     if (cgpaEl) {
-        cgpaEl.innerHTML = `<i class="fas fa-award"></i> Current CGPA: ${Number(student.current_cgpa || 7.06).toFixed(2)}`;
+        cgpaEl.innerHTML = `<i class="fas fa-award"></i> Current CGPA: ${Number(student.current_cgpa || 0).toFixed(2)}`;
     }
 
     const progEl = document.getElementById('hero-student-program');
@@ -368,7 +368,7 @@ async function toggleSaveJobHub(jobId, buttonEl) {
         const response = await fetch(`${API_BASE}/jobs/${jobId}/save`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ student_id: STUDENT_ID })
+            body: JSON.stringify({})
         });
         const result = await response.json();
         

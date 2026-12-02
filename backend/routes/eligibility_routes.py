@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify
+from backend.utils.auth_utils import require_authenticated_student
 from backend.services.academic_service import academic_service
 from backend.services.eligibility_service import eligibility_service
 
@@ -18,14 +19,16 @@ def get_company(company_id):
 
 @eligibility_bp.route("/check", methods=["GET", "POST"])
 def check_eligibility():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     data = eligibility_service.check_all_eligibility(student.id)
     
     # Create normalized evaluations list for frontend cards & comparison
     evaluations = []
     results = data.get("results", [])
     student_profile = data.get("student_profile", {})
-    student_cgpa = student_profile.get("cgpa", 7.06)
+    student_cgpa = student_profile.get("cgpa", 0.0)
 
     for r in results:
         roles = r.get("evaluated_roles", [])
@@ -67,7 +70,9 @@ def check_eligibility():
 
 @eligibility_bp.route("/compare", methods=["GET", "POST"])
 def compare_companies():
-    student = academic_service.get_or_create_default_student()
+    student, err_resp = require_authenticated_student()
+    if err_resp:
+        return err_resp
     req_data = request.get_json() if request.is_json else {}
     company_ids = req_data.get("company_ids") if req_data else None
     data = eligibility_service.compare_companies(student.id, company_ids=company_ids)

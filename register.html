@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — GradeWise AI</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=6">
+    <style>
+        .gw-auth-wrap {
+            max-width: 480px;
+            margin: 44px auto;
+            padding: 0 18px;
+        }
+        .gw-auth-card {
+            background: #ffffff;
+            border: 2px solid var(--color-cloud-gray);
+            border-radius: 22px;
+            padding: 32px 28px;
+            box-shadow: 0 6px 0 var(--color-cloud-gray);
+        }
+        .gw-auth-card h2 {
+            font-family: 'Baloo 2', sans-serif;
+            margin: 0 0 6px 0;
+            font-size: 28px;
+            color: var(--color-almost-black);
+        }
+        .gw-auth-sub {
+            color: var(--color-graphite);
+            font-size: 14px;
+            margin: 0 0 22px 0;
+        }
+        .gw-field {
+            margin-bottom: 14px;
+        }
+        .gw-field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: #475569;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .gw-field input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .gw-field input:focus {
+            border-color: var(--color-duo-green);
+        }
+        .gw-error-box {
+            display: none;
+            background: #fee2e2;
+            border: 1.5px solid #fecaca;
+            color: #b91c1c;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <header class="lpu-header">
+        <div class="header-container">
+            <a href="landing.html" class="logo-area" style="text-decoration: none;">
+                <img src="logo.png" alt="GradeWise AI Logo" class="main-logo">
+                <div class="title-area">
+                    <h1>GradeWise AI</h1>
+                </div>
+            </a>
+            <nav class="header-nav">
+                <a href="landing.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+                <a href="login.html" class="nav-link"><i class="fas fa-right-to-bracket"></i> Login</a>
+                <a href="register.html" class="nav-link active" style="background-color: var(--color-duo-green); color: #fff;"><i class="fas fa-user-plus"></i> Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="gw-auth-wrap">
+        <div class="gw-auth-card">
+            <h2>Create Your Account</h2>
+            <p class="gw-auth-sub">Start tracking your SGPA, CGPA, study timetable, and placements in one place.</p>
+
+            <div class="gw-error-box" id="reg-error"></div>
+
+            <form id="register-form">
+                <div class="gw-field">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" required minlength="2" placeholder="Enter your full name" autocomplete="name">
+                </div>
+                <div class="gw-field">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="you@university.edu" autocomplete="email">
+                </div>
+                <div class="gw-field">
+                    <label for="reg-password">Password (min 8 characters)</label>
+                    <input type="password" id="reg-password" required minlength="8" placeholder="Create a strong password" autocomplete="new-password">
+                </div>
+                <div class="gw-field">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" required minlength="8" placeholder="Re-enter your password" autocomplete="new-password">
+                </div>
+                <button type="submit" id="reg-submit-btn" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 6px;">
+                    <i class="fas fa-rocket"></i> Create Account
+                </button>
+            </form>
+
+            <p style="text-align: center; font-size: 13.5px; color: var(--color-graphite); margin: 18px 0 0 0;">
+                Already have an account? <a href="login.html" style="color: #7e22ce; font-weight: 800;">Sign in</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE = window.location.protocol.startsWith("http") ? `${window.location.origin}/api` : "http://127.0.0.1:5001/api";
+        const form = document.getElementById("register-form");
+        const errBox = document.getElementById("reg-error");
+        const btn = document.getElementById("reg-submit-btn");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errBox.style.display = "none";
+
+            const password = document.getElementById("reg-password").value;
+            const confirm = document.getElementById("reg-confirm").value;
+            if (password !== confirm) {
+                errBox.textContent = "Passwords do not match.";
+                errBox.style.display = "block";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+
+            try {
+                const res = await fetch(`${API_BASE}/auth/register`, {
+                    method: "POST",
+                    credentials: "include",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        full_name: document.getElementById("reg-name").value.trim(),
+                        email: document.getElementById("reg-email").value.trim(),
+                        password,
+                        confirm_password: confirm,
+                    }),
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.error || "Registration failed.");
+                }
+                window.location.href = "onboarding.html";
+            } catch (err) {
+                errBox.textContent = err.message;
+                errBox.style.display = "block";
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-rocket"></i> Create Account';
+            }
+        });
+    </script>
+</body>
+</html>

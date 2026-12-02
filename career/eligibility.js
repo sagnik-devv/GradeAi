@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const API_BASE = '/api';
 const STUDENT_ID = 1;
-const DEFAULT_CGPA = 7.06;
+const DEFAULT_CGPA = 0.0;
 let currentCgpa = DEFAULT_CGPA;
 let allEvaluations = [];
 let activeFilter = 'all';
@@ -46,7 +46,7 @@ function setupSimulationListeners() {
             if (simInput) simInput.value = DEFAULT_CGPA.toFixed(2);
             document.getElementById('profile-cgpa-val').textContent = DEFAULT_CGPA.toFixed(2);
             recalculateClientEligibility();
-            showToast('Reset to verified academic CGPA (7.06)', 'info');
+            showToast('Reset to verified academic CGPA', 'info');
         });
     }
 }
@@ -65,7 +65,7 @@ function setupFilterListeners() {
 
 async function loadEligibilityData() {
     try {
-        const res = await fetch(`${API_BASE}/eligibility/check?student_id=${STUDENT_ID}`);
+        const res = await fetch(`${API_BASE}/eligibility/check`);
         if (!res.ok) throw new Error('Failed to load eligibility data');
         const data = await res.json();
 

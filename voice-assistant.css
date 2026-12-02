@@ -1,0 +1,618 @@
+/* ==========================================================================
+   GradeWise Voice — Floating AI Voice Assistant Styles
+   Tagline: Your academic life, one conversation away.
+   Choreography: Idle Greeting -> Orb + Searching Pill -> Frosted Response Sheet
+   Colors: GradeWise Green (#58cc02 / #10b981) & Purple (#7e22ce / #a855f7)
+   ========================================================================== */
+
+.gw-voice-root {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1060;
+    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.gw-voice-root.gw-has-gradebudy {
+    right: 222px;
+}
+
+/* Floating Launcher Orb Button */
+.gw-voice-trigger {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, 0.85);
+    background: linear-gradient(135deg, #58cc02 0%, #10b981 48%, #7e22ce 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(126, 34, 206, 0.34), 0 4px 12px rgba(88, 204, 2, 0.28);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    outline: none;
+}
+
+.gw-voice-trigger:hover,
+.gw-voice-trigger:focus-visible {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(126, 34, 206, 0.42), 0 6px 16px rgba(88, 204, 2, 0.35);
+}
+
+.gw-voice-trigger-pulse {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(88, 204, 2, 0.55);
+    animation: gwVoicePulse 2.4s ease-out infinite;
+    pointer-events: none;
+}
+
+.gw-voice-tooltip {
+    position: absolute;
+    right: 70px;
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+}
+
+.gw-voice-trigger:hover .gw-voice-tooltip,
+.gw-voice-trigger:focus-visible .gw-voice-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}
+
+/* Main Voice Panel — Dark Obsidian + GradeWise Green/Purple Bottom Aura */
+.gw-voice-panel {
+    position: fixed;
+    bottom: 94px;
+    right: 24px;
+    width: 390px;
+    max-width: calc(100vw - 28px);
+    height: min(600px, calc(100vh - 118px));
+    background:
+        radial-gradient(ellipse 110% 44% at 50% 102%, rgba(88, 204, 2, 0.42) 0%, rgba(126, 34, 206, 0.46) 44%, rgba(6, 9, 19, 0.98) 78%),
+        #060913;
+    border: 1.5px solid rgba(168, 85, 247, 0.4);
+    border-radius: 28px;
+    box-shadow: 0 26px 60px rgba(3, 7, 18, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
+    z-index: 1065;
+    color: #f8fafc;
+}
+
+.gw-voice-panel.gw-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.92) translateY(14px);
+    pointer-events: none;
+}
+
+.gw-voice-panel.gw-minimized {
+    height: auto !important;
+}
+
+.gw-voice-panel.gw-minimized .gw-voice-viewport {
+    display: none;
+}
+
+/* Compact Top Bar */
+.gw-voice-header {
+    padding: 14px 18px 8px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 5;
+}
+
+.gw-voice-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gw-voice-brand h4 {
+    margin: 0;
+    font-family: 'Baloo 2', 'Nunito Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: 0.2px;
+}
+
+.gw-mic-perm-pill {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(226, 232, 240, 0.8);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 2px 8px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gw-voice-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gw-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.16s ease;
+}
+
+.gw-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+}
+
+.gw-icon-btn.gw-active {
+    background: rgba(239, 68, 68, 0.28);
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+}
+
+/* Main Stage Viewport */
+.gw-voice-viewport {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px 20px 20px;
+    overflow: hidden;
+}
+
+/* Central Flowing Plasma Orb */
+.gw-orb-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    transition: opacity 0.35s ease, transform 0.35s ease, filter 0.35s ease;
+}
+
+.gw-voice-panel[data-view="response"] .gw-orb-stage {
+    opacity: 0.28;
+    transform: scale(0.86) translateY(-10px);
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+.gw-orb-wrap {
+    position: relative;
+    width: 152px;
+    height: 152px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gw-orb-aura {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(88, 204, 2, 0.25) 0%, rgba(168, 85, 247, 0.28) 52%, transparent 72%);
+    filter: blur(14px);
+    pointer-events: none;
+}
+
+.gw-orb {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    background: transparent;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gw-orb:hover,
+.gw-orb:focus-visible {
+    transform: scale(1.04);
+}
+
+.gw-orb-canvas {
+    width: 144px;
+    height: 144px;
+    border-radius: 50%;
+    display: block;
+}
+
+/* Center Greeting ("Hello Student / How can I help you today?") */
+.gw-greeting-block {
+    text-align: center;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    margin: 4px 0 8px 0;
+}
+
+.gw-greeting-name {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(226, 232, 240, 0.72);
+}
+
+.gw-greeting-headline {
+    margin: 0;
+    font-family: 'Baloo 2', 'Nunito Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #ffffff;
+}
+
+.gw-greeting-headline span {
+    font-weight: 600;
+    color: rgba(248, 250, 252, 0.88);
+}
+
+/* Hide greeting in searching/thinking or response view */
+.gw-voice-panel[data-view="searching"] .gw-greeting-block,
+.gw-voice-panel[data-view="response"] .gw-greeting-block {
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* "Great! Here is what I found" transition text */
+.gw-found-banner {
+    opacity: 0;
+    transform: translateY(6px);
+    text-align: center;
+    font-family: 'Baloo 2', 'Nunito Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+    height: 0;
+    overflow: hidden;
+}
+
+.gw-voice-panel[data-view="found"] .gw-found-banner {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+    margin: 8px 0;
+}
+
+/* Bottom Frosted "Ask anything..." Input Pill (Idle / Listening) */
+.gw-ask-pill {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 6px 8px 6px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 6;
+}
+
+.gw-ask-pill:focus-within {
+    border-color: rgba(88, 204, 2, 0.75);
+}
+
+.gw-ask-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    min-width: 0;
+}
+
+.gw-ask-input::placeholder {
+    color: rgba(226, 232, 240, 0.65);
+}
+
+.gw-pill-mic-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.gw-pill-mic-btn:hover {
+    background: rgba(88, 204, 2, 0.45);
+    transform: scale(1.06);
+}
+
+.gw-pill-mic-btn.gw-recording {
+    background: #58cc02;
+    box-shadow: 0 0 16px rgba(88, 204, 2, 0.7);
+    animation: gwMicPulse 1.1s ease-in-out infinite;
+}
+
+/* Searching / Thinking Frosted Pill (00:04-00:06 in reference) */
+.gw-searching-pill {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.26);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    margin-bottom: 12px;
+}
+
+.gw-voice-panel[data-view="searching"] .gw-searching-pill,
+.gw-voice-panel[data-view="found"] .gw-searching-pill {
+    display: inline-flex;
+}
+
+.gw-voice-panel[data-view="searching"] .gw-ask-pill,
+.gw-voice-panel[data-view="found"] .gw-ask-pill {
+    display: none;
+}
+
+.gw-pill-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.gw-pill-dots span {
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #86efac;
+    animation: gwDotPulse 1.1s ease-in-out infinite;
+}
+
+.gw-pill-dots span:nth-child(2) {
+    animation-delay: 0.25s;
+    background: #d8b4fe;
+}
+
+/* Frosted Glass Response Sheet Overlay (00:07-00:10 in reference) */
+.gw-response-sheet {
+    position: absolute;
+    inset: 14px 16px 74px 16px;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.32s ease;
+    z-index: 4;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.gw-voice-panel[data-view="response"] .gw-response-sheet {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.gw-sheet-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.gw-sheet-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f8fafc;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gw-sheet-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.gw-sheet-btn.gw-stop-btn {
+    background: rgba(239, 68, 68, 0.28);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #fecaca;
+}
+
+.gw-sheet-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.gw-history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 2px;
+}
+
+.gw-msg {
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.gw-msg.gw-user {
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    max-width: 85%;
+    font-weight: 700;
+}
+
+.gw-msg.gw-bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #e2e8f0;
+    max-width: 96%;
+}
+
+.gw-confirm-card {
+    margin-top: 8px;
+    padding: 10px;
+    background: rgba(126, 34, 206, 0.24);
+    border: 1px solid rgba(216, 180, 254, 0.4);
+    border-radius: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.gw-ctrl-btn {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gw-ctrl-btn.gw-primary {
+    background: #58cc02;
+    border-color: #46a302;
+}
+
+/* Gradebudy Inline Mic Button */
+.gradebudy-mic-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #d8b4fe;
+    background: #faf5ff;
+    color: #7e22ce;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+
+.gradebudy-mic-btn:hover {
+    background: #f3e8ff;
+    transform: translateY(-1px);
+}
+
+.gradebudy-mic-btn.recording {
+    background: #58cc02;
+    border-color: #46a302;
+    color: #ffffff;
+    animation: gwMicPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes gwVoicePulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    70% { transform: scale(1.24); opacity: 0; }
+    100% { transform: scale(1.24); opacity: 0; }
+}
+
+@keyframes gwMicPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes gwDotPulse {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.25); }
+}
+
+@media (max-width: 640px) {
+    .gw-voice-root { bottom: 18px; right: 16px; }
+    .gw-voice-root.gw-has-gradebudy { right: 16px; bottom: 84px; }
+    .gw-voice-panel {
+        right: 14px;
+        bottom: 84px;
+        width: calc(100vw - 28px);
+        height: min(560px, calc(100vh - 110px));
+    }
+    .gw-voice-root.gw-has-gradebudy .gw-voice-panel { bottom: 150px; }
+}

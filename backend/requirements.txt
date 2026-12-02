@@ -10,3 +10,5 @@ google-genai>=0.1.0
 python-dotenv>=1.0.0
 reportlab>=4.0.0
 gunicorn>=21.2.0
+psycopg2-binary>=2.9.9
+Flask-Migrate>=4.0.7

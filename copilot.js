@@ -348,10 +348,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // 5. Official recorded defaults if still undefined
         if (targetSem > 1 && state.onboardingPrevSgpas["1"] === undefined) {
-            state.onboardingPrevSgpas["1"] = 7.44;
+            state.onboardingPrevSgpas["1"] = 0;
         }
         if (targetSem > 2 && state.onboardingPrevSgpas["2"] === undefined) {
-            state.onboardingPrevSgpas["2"] = 6.80;
+            state.onboardingPrevSgpas["2"] = 0;
         }
     }
 
