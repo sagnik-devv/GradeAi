@@ -67,20 +67,27 @@ def voice_query():
     if err_resp:
         return err_resp
 
-    payload = request.get_json(silent=True) or {}
-    user_message = payload.get("message", "")
-    session_history = payload.get("session_history")
+    try:
+        payload = request.get_json(silent=True) or {}
+        user_message = payload.get("message", "")
+        session_history = payload.get("session_history")
 
-    result = voice_service.process_voice_query(
-        user_message,
-        session_history=session_history,
-        student=student,
-    )
-    if not result.get("success"):
-        status = result.pop("status_code", 400)
-        return jsonify(result), status
+        result = voice_service.process_voice_query(
+            user_message,
+            session_history=session_history,
+            student=student,
+        )
+        if not result.get("success"):
+            status = result.pop("status_code", 400)
+            return jsonify(result), status
 
-    return jsonify(result)
+        return jsonify(result)
+    except Exception as exc:
+        logger.exception("Unhandled error in /api/voice/query")
+        return jsonify({
+            "success": False,
+            "error": f"Voice assistant encountered an error: {exc}",
+        }), 500
 
 
 @voice_bp.route("/confirm-action", methods=["POST"])

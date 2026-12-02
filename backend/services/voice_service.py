@@ -212,16 +212,16 @@ class VoiceService:
             )
 
         if "career" in domains:
-            elig_res = eligibility_service.evaluate_all_companies(student.id)
-            companies = elig_res.get("companies", []) if isinstance(elig_res, dict) else []
-            eligible_names = [c.get("name") for c in companies if c.get("is_eligible")][:6]
-            ineligible_names = [f"{c.get('name')} ({c.get('reason', 'criteria not met')})" for c in companies if not c.get("is_eligible")][:4]
+            elig_res = eligibility_service.check_all_eligibility(student.id)
+            companies = elig_res.get("results", []) if isinstance(elig_res, dict) else []
+            eligible_names = [c.get("name") for c in companies if c.get("overall_status") in ("Eligible", "Conditionally Eligible")][:6]
+            ineligible_names = [f"{c.get('name')} ({c.get('overall_status', 'Not Eligible')})" for c in companies if c.get("overall_status") == "Not Eligible"][:4]
 
             resume = Resume.query.filter_by(student_id=student.id).first()
             resume_line = f"Latest Resume Title: {resume.title}" if resume else "No resume saved yet."
 
             jobs = Job.query.order_by(Job.id.desc()).limit(5).all()
-            jobs_line = ", ".join(f"{j.title} @ {j.company}" for j in jobs) if jobs else "No live jobs synced yet."
+            jobs_line = ", ".join(f"{j.title} @ {j.company_name}" for j in jobs) if jobs else "No live jobs synced yet."
 
             context_parts.append(
                 f"=== CAREER & PLACEMENT ===\n"

@@ -503,6 +503,15 @@
         }
     }
 
+    async function parseJsonSafe(res, fallbackMsg) {
+        const text = await res.text();
+        try {
+            return JSON.parse(text);
+        } catch (_) {
+            throw new Error(res.ok ? fallbackMsg : `${fallbackMsg} (HTTP ${res.status})`);
+        }
+    }
+
     async function transcribeAudioViaBackend(blob, mimeType) {
         setViewMode("searching");
         setUIState("processing", "Transcribing...");
@@ -512,7 +521,7 @@
 
         try {
             const res = await fetch(`${API_BASE}/voice/transcribe`, { method: "POST", body: formData });
-            const data = await res.json();
+            const data = await parseJsonSafe(res, "Transcription failed.");
             if (!res.ok || !data.success) throw new Error(data.error || "Transcription failed.");
             const transcript = (data.transcript || "").trim();
             if (!transcript) {
@@ -546,7 +555,7 @@
                     session_history: state.sessionHistory.slice(-6),
                 }),
             });
-            const data = await res.json();
+            const data = await parseJsonSafe(res, "Failed to reach GradeWise Voice.");
             if (!res.ok || !data.success) throw new Error(data.error || "Failed to reach GradeWise Voice.");
 
             // Brief "Great! Here is what I found" transition matching the reference choreography
@@ -583,7 +592,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ action_id: actionId, confirmed: true }),
             });
-            const data = await res.json();
+            const data = await parseJsonSafe(res, "Could not complete action.");
             if (!res.ok || !data.success) throw new Error(data.error || "Could not complete action.");
             setViewMode("response");
             appendMessage("bot", data.display_text);
